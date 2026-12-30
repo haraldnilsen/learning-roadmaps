@@ -36,6 +36,20 @@ header,
   padding: 12px max(16px, calc((100% - 980px) / 2));
   justify-content: space-between;
 }
+nav {
+  display: flex;
+  gap: 16px;
+  font: 600 14px system-ui;
+}
+nav a {
+  color: var(--ink);
+  padding: 6px 0;
+  text-underline-offset: 4px;
+}
+nav a[aria-current] {
+  color: var(--rust);
+  text-decoration-thickness: 3px;
+}
 small {
   font-size: 12px;
   font-weight: 750;
@@ -132,7 +146,7 @@ path {
   position: absolute;
   display: grid;
   place-items: center;
-  font: 600 17px/1.14 var(--pen);
+  font: 600 16px/1.08 var(--pen);
   border: 2px solid;
   border-radius: 6px 12px 5px 10px / 10px 5px 9px 4px;
   box-shadow: 2px 3px var(--ink);
@@ -141,7 +155,7 @@ path {
   padding: 5px 9px;
 }
 .node.stage {
-  font-size: 21px;
+  font-size: 18px;
   background: var(--yellow);
 }
 .node.learning {

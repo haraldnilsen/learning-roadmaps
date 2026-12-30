@@ -1,22 +1,26 @@
 # Learning roadmaps
 
-[Åpne det interaktive kartet for System Design](https://haraldnilsen.github.io/learning-roadmaps/). Du skal tegne en nyhetsbrevtjeneste og følge en påmelding fra første klikk til e-posten er sendt.
+[UX Design](https://haraldnilsen.github.io/learning-roadmaps/?kart=ux-design) · [Software Design](https://haraldnilsen.github.io/learning-roadmaps/?kart=software-design)
 
-| Steg                 | Spørsmål du skal kunne svare på                 |
-| -------------------- | ----------------------------------------------- |
-| 1. System Context    | Hvem bruker tjenesten?                          |
-| 2. Module Boundaries | Hvem avgjør om en leser skal få brevet?         |
-| 3. Data Modeling     | Hva hindrer doble abonnementer?                 |
-| 4. Request Flow      | Hva kan vente til leseren har fått svar?        |
-| 5. Failure Recovery  | Hva gjør vi når e-postleverandøren ikke svarer? |
+Velg et emne i kartet for å se læringsmål, en øvelse og lesestoff. Du kan bytte kart øverst på siden.
 
-[![System Design med læringsstatus](https://haraldnilsen.github.io/learning-roadmaps/system-design.svg)](https://haraldnilsen.github.io/learning-roadmaps/)
+## UX Design
+
+Undersøk hva leserne trenger, tegn en påmelding til et nyhetsbrev og test om folk forstår hva de får. De åtte stegene forenkler [UX-kartet fra roadmap.sh](https://roadmap.sh/ux-design) og bruker blant annet veiledere fra Nielsen Norman Group, GOV.UK og W3C.
+
+[Se læringsstatus for UX Design](https://haraldnilsen.github.io/learning-roadmaps/ux-design.svg) · [Rediger emnene](roadmaps/ux-design.yaml)
+
+## Software Design
+
+Følg [Khalil Stemmlers ni steg](https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/) fra lesbar kode til arkitektur. Du øver blant annet på å håndtere doble påmeldinger og bytte e-postleverandør uten å endre reglene for hvem som får brevet.
+
+[Se læringsstatus for Software Design](https://haraldnilsen.github.io/learning-roadmaps/software-design.svg) · [Rediger emnene](roadmaps/software-design.yaml)
 
 ## Publisering
 
 Repoet og nettsiden er offentlige. Alle kan lese notatene og Git-historikken. Bruk fiktive eksempler når du lærer av arbeid som ikke kan deles.
 
-Når du pusher til `main`, bygger GitHub Actions nettsiden og SVG-bildet fra [system-design.yaml](roadmaps/system-design.yaml). Følg [publiseringen](https://github.com/haraldnilsen/learning-roadmaps/actions/workflows/publish.yml) hvis endringene ikke vises.
+Når du pusher til `main`, bygger GitHub Actions nettsiden og ett SVG-bilde per kart i [kartlisten](roadmaps/index.ts). Følg [publiseringen](https://github.com/haraldnilsen/learning-roadmaps/actions/workflows/publish.yml) hvis endringene ikke vises.
 
 Kjør disse kommandoene fra roten av repoet med Bun 1.3.1 for å lage samme bygg lokalt.
 
@@ -35,7 +39,7 @@ Codex og Claude Code deler [instruksjoner for læringsøkter](AGENTS.md). Når d
 
 Hvis du allerede vet hva du vil lære, kan du velge emne selv.
 
-> Jeg vil øve på Unique Constraints. Hjelp meg å finne et tilfelle der løsningen min kan svikte.
+> Jeg vil øve på Invariants. Hjelp meg å finne et tilfelle der løsningen min kan svikte.
 
 Når du er ferdig, kan du be agenten oppsummere.
 
@@ -47,7 +51,7 @@ Søk etter `status: learning` for å finne igjen det du øver på. Bruk `planned
 
 ## Rediger et kart
 
-Hver YAML-fil i `roadmaps/` beskriver ett fag. Les `stages` i rekkefølge. Legg underemner i `children` under emnet de tilhører. Du kan fortsette med flere nivåer. Hovedstegene hører til selve kartet.
+Hver YAML-fil i `roadmaps/` beskriver ett fag. Legg nye kart til i [kartlisten](roadmaps/index.ts) og lenk til dem øverst her med `?kart=<id>`. Les `stages` i rekkefølge. Legg underemner i `children` under emnet de tilhører. Du kan fortsette med flere nivåer. Hovedstegene hører til selve kartet.
 
 Gi hvert emne en unik, stabil `id`. Bruk `prerequisites` for å vise til tidligere emner du trenger å forstå. [Skjemaet](schemas/roadmap.schema.json) kontrollerer felter og struktur. Sjekk selv at ID-er er unike og at referansene finnes.
 

@@ -1,0 +1,358 @@
+# yaml-language-server: $schema=../schemas/roadmap.schema.json
+id: ux-design
+title: UX Design
+stages:
+  - id: human-behavior
+    title: Human Behavior
+    status: planned
+    goal: Forstå hva som påvirker et valg.
+    explanation: En leser på vei til jobb har kanskje bare noen sekunder til å forstå tilbudet om et nyhetsbrev.
+    exercise: Se på en påmeldingsside i fem sekunder. Lukk den og skriv hva du tror du får.
+    resources:
+      - title: roadmap.sh · UX Design
+        url: https://roadmap.sh/ux-design
+    children:
+      - id: attention-memory
+        title: Attention & Memory
+        status: planned
+        goal: Reduser det leseren må huske.
+        explanation: Et synlig eksempel gjør det lettere å kjenne igjen et brev enn å huske navnet fra en tidligere side.
+        exercise: Vis en prøveutgave ved valget. Hva slipper leseren å slå opp?
+        resources:
+          - title: Nielsen Norman Group · 10 Usability Heuristics for User Interface Design
+            url: https://www.nngroup.com/articles/ten-usability-heuristics/
+        prerequisites:
+          - human-behavior
+      - id: mental-models
+        title: Mental Models
+        status: planned
+        goal: Oppdag forventninger til en handling.
+        explanation: «Følg» kan bety varsler i appen for én person og e-post for en annen.
+        exercise: Spør to personer hva de tror skjer når de trykker «Følg». Skriv en tydeligere tekst.
+        resources:
+          - title: Nielsen Norman Group · 10 Usability Heuristics for User Interface Design
+            url: https://www.nngroup.com/articles/ten-usability-heuristics/
+        prerequisites:
+          - human-behavior
+      - id: habits-defaults
+        title: Habits & Defaults
+        status: planned
+        goal: Vurder hvordan standardvalg påvirker atferd.
+        explanation: Det er lett å godta et forhåndsvalg uten å legge merke til det. En vane kan også gjøre at en leser overser en ny innstilling.
+        exercise: Tegn et valg av frekvens som viser konsekvensen og lar leseren ombestemme seg.
+        resources:
+          - title: roadmap.sh · UX Design
+            url: https://roadmap.sh/ux-design
+        prerequisites:
+          - human-behavior
+  - id: user-research
+    title: User Research
+    status: planned
+    goal: Finn ut hva lesere faktisk prøver å gjøre.
+    explanation: Et spørsmål om tidligere erfaringer gir andre svar enn et spørsmål om en tenkt funksjon.
+    exercise: Skriv ned én antakelse om hvorfor lesere melder seg av. Velg en metode som kan vise at den er feil.
+    resources:
+      - title: roadmap.sh · UX Design
+        url: https://roadmap.sh/ux-design
+      - title: Nielsen Norman Group · When to Use Which User-Experience Research Methods
+        url: https://www.nngroup.com/articles/which-ux-research-methods/
+    prerequisites:
+      - human-behavior
+    children:
+      - id: interviews
+        title: Interviews
+        status: planned
+        goal: Still åpne spørsmål om konkrete hendelser.
+        explanation: Når du spør om sist gang noe skjedde, får du detaljer om situasjonen og valgene underveis.
+        exercise: Bytt ut «Ville du brukt pauseknappen?» med et spørsmål om siste gang innboksen ble full.
+        resources:
+          - title: GOV.UK · Learning about users and their needs
+            url: https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs
+        prerequisites:
+          - user-research
+      - id: observation
+        title: Observation
+        status: planned
+        goal: Skill observasjon fra tolkning.
+        explanation: «Hun åpnet menyen tre ganger» er en observasjon. «Hun var forvirret» er en mulig forklaring.
+        exercise: Se noen finne et tidligere brev i en testkonto. Skriv hva du så og to mulige forklaringer.
+        resources:
+          - title: GOV.UK · Using moderated usability testing
+            url: https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing
+        prerequisites:
+          - user-research
+      - id: user-needs
+        title: User Needs
+        status: planned
+        goal: Beskriv behovet bak et løsningsforslag.
+        explanation: Et ønske om flere varsler kan handle om å få med seg én frist.
+        exercise: Formuler behovet uten å nevne varsel. Finn to løsninger og noter hva du fortsatt må undersøke.
+        resources:
+          - title: GOV.UK · Learning about users and their needs
+            url: https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs
+        prerequisites:
+          - user-research
+  - id: product-understanding
+    title: Product Understanding
+    status: planned
+    goal: Knytt et brukerbehov til et målbart resultat.
+    explanation: Flere påmeldinger sier lite om leserne får det de forventet.
+    exercise: Velg en målgruppe for morgenbrevet. Hvordan kan du oppdage om løftet på siden stemmer?
+    resources:
+      - title: roadmap.sh · UX Design
+        url: https://roadmap.sh/ux-design
+    prerequisites:
+      - user-research
+    children:
+      - id: target-users
+        title: Target Users
+        status: planned
+        goal: Avgrens hvem du designer for.
+        explanation: En situasjon kan skille grupper bedre enn alder. En pendler og en helgeleser har ulik tid til rådighet.
+        exercise: Beskriv én situasjon du har observert. Merk antakelsene du ennå ikke har undersøkt.
+        resources:
+          - title: GOV.UK · Learning about users and their needs
+            url: https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs
+        prerequisites:
+          - product-understanding
+      - id: journey-mapping
+        title: Journey Mapping
+        status: planned
+        goal: Se hele forløpet på tvers av kanaler.
+        explanation: Påmeldingen fortsetter i innboksen etter at leseren forlater nettstedet.
+        exercise: Tegn veien fra artikkel til første brev. Marker hvor en manglende e-post kan stoppe leseren.
+        resources:
+          - title: Nielsen Norman Group · Journey Mapping 101
+            url: https://www.nngroup.com/articles/journey-mapping-101/
+        prerequisites:
+          - product-understanding
+          - user-needs
+      - id: success-metrics
+        title: Success Metrics
+        status: planned
+        goal: Velg et mål som kan avsløre en dårlig løsning.
+        explanation: En stor knapp kan gi flere klikk samtidig som flere melder seg av med én gang.
+        exercise: Definer hva du vil telle den første uken og hva som ville fått deg til å endre løsningen.
+        resources:
+          - title: roadmap.sh · UX Design
+            url: https://roadmap.sh/ux-design
+        prerequisites:
+          - product-understanding
+  - id: information-architecture
+    title: Information Architecture
+    status: planned
+    goal: Organiser innhold slik at leseren finner fram.
+    explanation: Navn og grupper i navigasjonen hjelper leseren å forutsi hvor et valg ligger.
+    exercise: Lag en meny for nyhetsbrev, varsler og kontoinnstillinger. Be en leser finne avmelding.
+    resources:
+      - title: roadmap.sh · UX Design
+        url: https://roadmap.sh/ux-design
+      - title: Nielsen Norman Group · Card Sorting
+        url: https://www.nngroup.com/articles/card-sorting-definition/
+    prerequisites:
+      - product-understanding
+    children:
+      - id: card-sorting
+        title: Card Sorting
+        status: planned
+        goal: Finn ut hvordan leserne grupperer innhold.
+        explanation: Når deltakerne sorterer kort og navngir gruppene, ser du hvilke begreper som hører sammen for dem.
+        exercise: Skriv seks innstillinger på kort. Sammenlign gruppene to personer lager.
+        resources:
+          - title: Nielsen Norman Group · Card Sorting
+            url: https://www.nngroup.com/articles/card-sorting-definition/
+        prerequisites:
+          - information-architecture
+      - id: labels-navigation
+        title: Labels & Navigation
+        status: planned
+        goal: Test om en lenke gir riktige forventninger.
+        explanation: En merkelapp fungerer når leseren kan forutsi hva neste side inneholder.
+        exercise: Vis bare menyteksten. Spør hvor en leser vil endre hvor ofte brevet kommer.
+        resources:
+          - title: W3C · Designing for Web Accessibility
+            url: https://www.w3.org/WAI/tips/designing/
+        prerequisites:
+          - information-architecture
+          - card-sorting
+      - id: user-flows
+        title: User Flows
+        status: planned
+        goal: Tegn alternative veier gjennom en oppgave.
+        explanation: En flyt viser handlinger og valg i produktet, også når et steg mislykkes.
+        exercise: Tegn påmelding for en ny leser og en som allerede abonnerer. Hvor møtes de to løpene?
+        resources:
+          - title: roadmap.sh · UX Design
+            url: https://roadmap.sh/ux-design
+        prerequisites:
+          - information-architecture
+  - id: interaction-design
+    title: Interaction Design
+    status: planned
+    goal: Gi tydelige svar på det brukeren gjør.
+    explanation: Et klikk kan starte en prosess som tar tid. Grensesnittet må vise hva som skjer underveis.
+    exercise: Tegn skjemaet før klikk, mens det sender og etter at svaret kommer.
+    resources:
+      - title: roadmap.sh · UX Design
+        url: https://roadmap.sh/ux-design
+      - title: Nielsen Norman Group · 10 Usability Heuristics for User Interface Design
+        url: https://www.nngroup.com/articles/ten-usability-heuristics/
+    prerequisites:
+      - information-architecture
+    children:
+      - id: calls-to-action
+        title: Calls to Action
+        status: planned
+        goal: Fortell hva knappen gjør.
+        explanation: Når neste steg er en e-post med en lenke, kan «Ferdig» gi inntrykk av at alt er gjort.
+        exercise: Skriv knappetekst og kvittering som gjør neste steg tydelig.
+        resources:
+          - title: W3C · Forms Tutorial
+            url: https://www.w3.org/WAI/tutorials/forms/
+        prerequisites:
+          - interaction-design
+      - id: feedback-states
+        title: Feedback & States
+        status: planned
+        goal: Vis forskjellen på venter, sendt og bekreftet.
+        explanation: Leseren trenger beskjed om hva systemet har gjort og hva som gjenstår.
+        exercise: Skriv tre korte statusmeldinger. Hva får en skjermleserbruker vite når status endres?
+        resources:
+          - title: W3C · Forms Tutorial
+            url: https://www.w3.org/WAI/tutorials/forms/
+        prerequisites:
+          - interaction-design
+          - user-flows
+      - id: error-recovery
+        title: Error Recovery
+        status: planned
+        goal: Gjør det mulig å rette en feil.
+        explanation: En konkret feilmelding ved feltet hjelper leseren å rette adressen uten å fylle ut alt på nytt.
+        exercise: Tegn feil adresse og nettverksbrudd hver for seg. Behold valgene som fortsatt er gyldige.
+        resources:
+          - title: W3C · Forms Tutorial
+            url: https://www.w3.org/WAI/tutorials/forms/
+        prerequisites:
+          - interaction-design
+  - id: visual-design
+    title: Visual Design
+    status: planned
+    goal: Bruk visuelle virkemidler til å vise hva som er viktig.
+    explanation: Størrelse, plass og kontrast påvirker hvor leseren ser først.
+    exercise: Tegn påmeldingssiden i gråtoner. Be noen peke på tittelen, frekvensen og neste handling.
+    resources:
+      - title: roadmap.sh · UX Design
+        url: https://roadmap.sh/ux-design
+      - title: W3C · Designing for Web Accessibility
+        url: https://www.w3.org/WAI/tips/designing/
+    prerequisites:
+      - interaction-design
+    children:
+      - id: hierarchy-typography
+        title: Hierarchy & Typography
+        status: planned
+        goal: Gjør en side lett å skumme.
+        explanation: Overskrifter og avstand viser hva som hører sammen. En lang tittel kan endre rekkefølgen øyet følger.
+        exercise: Prøv dobbel tekststørrelse og et langt brevnavn på mobil. Juster linjebrudd og avstand.
+        resources:
+          - title: W3C · Designing for Web Accessibility
+            url: https://www.w3.org/WAI/tips/designing/
+        prerequisites:
+          - visual-design
+      - id: color-contrast
+        title: Color & Contrast
+        status: planned
+        goal: Formidle informasjon uten å være avhengig av farge.
+        explanation: En rød ramme alene forklarer ikke hva som må rettes.
+        exercise: Sjekk kontrasten i en feilmelding og legg til tekst som også fungerer i gråtoner.
+        resources:
+          - title: W3C · Designing for Web Accessibility
+            url: https://www.w3.org/WAI/tips/designing/
+        prerequisites:
+          - visual-design
+      - id: accessible-layout
+        title: Accessible Layout
+        status: planned
+        goal: Bevar rekkefølge og fokus på ulike skjermer.
+        explanation: En visuell omplassering kan skille det øyet følger fra det tastaturet følger.
+        exercise: Gå gjennom skjemaet med Tab på smal og bred skjerm. Marker hvor fokus blir vanskelig å se.
+        resources:
+          - title: W3C · Designing for Web Accessibility
+            url: https://www.w3.org/WAI/tips/designing/
+        prerequisites:
+          - visual-design
+          - hierarchy-typography
+  - id: prototyping
+    title: Prototyping
+    status: planned
+    goal: Velg den enkleste prototypen som kan besvare spørsmålet ditt.
+    explanation: Papir kan avklare rekkefølge. Et fungerende skjema kan avdekke problemer med tastaturbruk.
+    exercise: Velg én usikkerhet og skriv hva prototypen må kunne for å undersøke den.
+    resources:
+      - title: roadmap.sh · UX Design
+        url: https://roadmap.sh/ux-design
+      - title: GOV.UK · Making prototypes
+        url: https://www.gov.uk/service-manual/design/making-prototypes
+    prerequisites:
+      - visual-design
+    children:
+      - id: wireframes
+        title: Wireframes
+        status: planned
+        goal: Prøv flere plasseringer før du velger detaljer.
+        explanation: En grov skisse gjør det billig å flytte innhold og sammenligne oppsett.
+        exercise: Skisser to mobilvarianter med prøveutgaven over og under skjemaet. Hva får plass uten å rulle?
+        resources:
+          - title: GOV.UK · Making prototypes
+            url: https://www.gov.uk/service-manual/design/making-prototypes
+        prerequisites:
+          - prototyping
+      - id: figma-prototype
+        title: Figma Prototype
+        status: planned
+        goal: Koble skjermer til en klikkbar oppgave.
+        explanation: En klikkbar modell viser overganger før du har bygd tjenesten.
+        exercise: Koble skjema, feil og kvittering i Figma. La en annen person finne veien tilbake og rette adressen.
+        resources:
+          - title: Figma · Guide to prototyping in Figma
+            url: https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma
+        prerequisites:
+          - prototyping
+          - wireframes
+  - id: usability-testing
+    title: Usability Testing
+    status: planned
+    goal: Finn hvor folk står fast uten å lede dem.
+    explanation: Når en deltaker prøver å løse en realistisk oppgave, ser du hvilke deler som krever hjelp.
+    exercise: Gi noen prototypen og be dem få lokale nyheter hver fredag. Vent før du hjelper.
+    resources:
+      - title: roadmap.sh · UX Design
+        url: https://roadmap.sh/ux-design
+      - title: GOV.UK · Using moderated usability testing
+        url: https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing
+    prerequisites:
+      - prototyping
+    children:
+      - id: test-tasks
+        title: Test Tasks
+        status: planned
+        goal: Gi deltakeren et mål uten å røpe veien.
+        explanation: Ord fra knappene kan gi bort løsningen og skjule problemer med navigasjonen.
+        exercise: Skriv om «Trykk på Pause» til en situasjon der leseren skal på ferie.
+        resources:
+          - title: GOV.UK · Using moderated usability testing
+            url: https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing
+        prerequisites:
+          - usability-testing
+      - id: findings-iteration
+        title: Findings & Iteration
+        status: planned
+        goal: Velg en endring og undersøk om den hjelper.
+        explanation: Et gjentatt hinder er et godt sted å begynne. En ny test kan vise om endringen virket.
+        exercise: Noter hvor deltakeren stoppet, endre én detalj og prøv samme oppgave med en ny person.
+        resources:
+          - title: GOV.UK · Using moderated usability testing
+            url: https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing
+        prerequisites:
+          - usability-testing
+          - test-tasks

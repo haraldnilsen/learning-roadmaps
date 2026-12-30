@@ -1,4 +1,12 @@
-import roadmap from "../roadmaps/system-design.yaml";
+import { roadmaps } from "../roadmaps";
+
+const selected = new URLSearchParams(location.search).get("kart");
+const roadmap = roadmaps.find((map) => map.id === selected) ?? roadmaps[0];
+for (const map of roadmaps) {
+  const link = append("a", document.querySelector("nav"), map.title);
+  link.href = "?kart=" + map.id;
+  if (map === roadmap) link.setAttribute("aria-current", "page");
+}
 
 const el = (id) => document.getElementById(id);
 const viewport = document.querySelector("main");
@@ -251,8 +259,15 @@ function layout() {
   sheet.style.height = height + "px";
   zoom(Math.min(1, viewport.clientWidth / width));
 }
+function minimumZoom() {
+  return Math.min(
+    0.15,
+    viewport.clientHeight / height,
+    viewport.clientWidth / width,
+  );
+}
 function zoom(value) {
-  const next = Math.min(2.5, Math.max(0.15, value));
+  const next = Math.min(2.5, Math.max(minimumZoom(), value));
   const ratio = next / scale;
   const cx =
     width * scale <= viewport.clientWidth
@@ -264,7 +279,7 @@ function zoom(value) {
   viewport.scrollLeft = cx - viewport.clientWidth / 2;
   viewport.scrollTop = cy - viewport.clientHeight / 2;
   el("more").disabled = scale >= 2.5;
-  el("less").disabled = scale <= 0.15;
+  el("less").disabled = scale <= minimumZoom();
 }
 el("more").onclick = () => zoom(scale * 1.25);
 el("less").onclick = () => zoom(scale / 1.25);

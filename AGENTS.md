@@ -5,7 +5,7 @@ Bruk denne arbeidsmåten når jeg ber om en læringsøkt eller vil knytte en opp
 ## Start en økt
 
 1. Les de relevante YAML-filene i `roadmaps/` i dette repoet. Hvis du jobber fra et annet repo, bruk stien til læringskartene jeg har oppgitt. Si fra hvis du mangler tilgang.
-2. Ta utgangspunkt i oppgaven eller konseptet jeg har valgt. Hvis jeg er usikker, foreslå ett emne og forklar kort hvorfor det passer. Vis stien i kartet, for eksempel `System Design → Data Modeling → Unique Constraints`. Sjekk forkunnskaper og tidligere notater.
+2. Ta utgangspunkt i oppgaven eller konseptet jeg har valgt. Hvis jeg er usikker, foreslå ett emne og forklar kort hvorfor det passer. Vis stien i kartet, for eksempel `Software Design → Enterprise Patterns → Invariants`. Sjekk forkunnskaper og tidligere notater.
 3. Hvis ingenting passer, foreslå hvor et nytt emne hører hjemme. La meg velge før vi legger det inn.
 4. Gi meg ett konkret spørsmål fra oppgaven. La meg forklare hva systemet skal gjøre og hvilken løsning jeg vurderer. Vent på svaret før du foreslår en løsning, med mindre jeg ber deg vise den.
 
