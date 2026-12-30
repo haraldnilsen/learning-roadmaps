@@ -1,10 +1,11 @@
 import { roadmaps } from "../roadmaps";
 
-const selected = new URLSearchParams(location.search).get("kart");
+const params = new URLSearchParams(location.search);
+const selected = params.get("map") ?? params.get("kart");
 const roadmap = roadmaps.find((map) => map.id === selected) ?? roadmaps[0];
 for (const map of roadmaps) {
   const link = append("a", document.querySelector("nav"), map.title);
-  link.href = "?kart=" + map.id;
+  link.href = "?map=" + map.id;
   if (map === roadmap) link.setAttribute("aria-current", "page");
 }
 
@@ -14,9 +15,9 @@ const sheet = el("map");
 const svg = sheet.querySelector("svg");
 const dialog = document.querySelector("dialog");
 const labels = {
-  planned: "Vil lære",
-  learning: "Øver på",
-  understood: "Kan forklare",
+  planned: "Planned",
+  learning: "Practicing",
+  understood: "Mastered",
 };
 const entries = [];
 const byId = new Map();
@@ -37,7 +38,7 @@ function register(topic, parent, stage) {
   button.setAttribute("aria-label", topic.title + ", " + labels[topic.status]);
   if (!parent) {
     button.classList.add("stage");
-    append("small", button, "STEG " + String(stage + 1).padStart(2, "0"));
+    append("small", button, "STEP " + String(stage + 1).padStart(2, "0"));
   }
   if (topic.status !== "planned")
     append("b", button, topic.status === "learning" ? "◐" : "✓");
@@ -48,18 +49,61 @@ function register(topic, parent, stage) {
   return entry;
 }
 const stages = roadmap.stages.map((topic, i) => register(topic, null, i));
-document.title = roadmap.title + " · Læringskart";
+document.title = roadmap.title + " · Learning Roadmaps";
 document.querySelector("h1").textContent = roadmap.title;
 document.querySelector("output").textContent =
   entries.filter((e) => e.topic.status !== "understood").length +
-  " av " +
+  " of " +
   entries.length +
-  " gjenstår";
+  " remaining";
+
+const checks = new Map();
+function showMastery(parent, topic) {
+  const list = append("fieldset", parent);
+  append("legend", list, "Mastery checklist");
+  const hint = append("small", list, "Checks are saved in this browser. Confirm mastery in a learning session to update the topic status.");
+  const groups = {
+    theory: "Theory",
+    practice: "Practice",
+    judgment: "Judgment",
+    transfer: "Apply in a new situation",
+    question: "Interview question",
+  };
+  function storageWarning() {
+    hint.textContent = "Browser storage is blocked. Checks last until you reload the page.";
+  }
+  for (const [group, title] of Object.entries(groups)) {
+    append("strong", list, title);
+    const items = group === "question" ? [topic.mastery.question] : topic.mastery[group];
+    for (const text of items) {
+      const key = ["learning-roadmaps", roadmap.id, topic.id, group, text].join(":");
+      const label = append("label", list);
+      const box = append("input", label);
+      box.type = "checkbox";
+      append("span", label, text);
+      try {
+        box.checked = checks.get(key) ?? localStorage.getItem(key) === "1";
+      } catch {
+        box.checked = checks.get(key) ?? false;
+        storageWarning();
+      }
+      box.onchange = () => {
+        checks.set(key, box.checked);
+        try {
+          if (box.checked) localStorage.setItem(key, "1");
+          else localStorage.removeItem(key);
+        } catch {
+          storageWarning();
+        }
+      };
+    }
+  }
+}
 
 function openTopic(entry) {
   const { topic, parent, index, stage } = entry;
   el("trail").textContent =
-    "Steg " +
+    "Step " +
     (stage + 1) +
     (parent ? " / " + parent.topic.title : "") +
     " · " +
@@ -77,15 +121,16 @@ function openTopic(entry) {
     a.target = "_blank";
     a.rel = "noopener noreferrer";
   }
-  section("Læringsmål", topic.goal);
+  section("Learning goal", topic.goal);
   append("p", details, topic.explanation);
-  section("Prøv selv", topic.exercise);
+  section("Exercise", topic.exercise);
+  if (topic.mastery) showMastery(details, topic);
   if (topic.prerequisites?.length) {
-    append("h3", details, "Forkunnskaper");
+    append("h3", details, "Prerequisites");
     for (const id of topic.prerequisites) {
       const target = byId.get(id);
       if (!target) {
-        append("p", details, "Ukjent emne: " + id);
+        append("p", details, "Unknown topic: " + id);
         continue;
       }
       const jump = append("button", details, target.topic.title);
@@ -93,13 +138,13 @@ function openTopic(entry) {
       jump.onclick = () => openTopic(target);
     }
   }
-  append("h3", details, "Læringsressurser");
+  append("h3", details, "Learning resources");
   for (const resource of topic.resources)
     if (resource.url.startsWith("https://")) link(resource.title, resource.url);
-  if (topic.projects?.length) section("Prosjekter", topic.projects.join(", "));
+  if (topic.projects?.length) section("Projects", topic.projects.join(", "));
   if (topic.notes)
     link(
-      "Eget notat på GitHub",
+      "My notes on GitHub",
       "https://github.com/haraldnilsen/learning-roadmaps/blob/main/" +
         topic.notes,
     );

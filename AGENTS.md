@@ -1,31 +1,49 @@
-# Arbeid med læringskartene
+# Working with the learning roadmaps
 
-Bruk denne arbeidsmåten når jeg ber om en læringsøkt eller vil knytte en oppgave til et kart. For andre oppgaver kan du gå rett til det jeg ber om.
+Use this workflow when I ask for a learning session or want to connect a task to a roadmap. For other tasks, go straight to my request.
 
-## Start en økt
+## Start a session
 
-1. Les de relevante YAML-filene i `roadmaps/` i dette repoet. Hvis du jobber fra et annet repo, bruk stien til læringskartene jeg har oppgitt. Si fra hvis du mangler tilgang.
-2. Ta utgangspunkt i oppgaven eller konseptet jeg har valgt. Hvis jeg er usikker, foreslå ett emne og forklar kort hvorfor det passer. Vis stien i kartet, for eksempel `Software Design → Enterprise Patterns → Invariants`. Sjekk forkunnskaper og tidligere notater.
-3. Hvis ingenting passer, foreslå hvor et nytt emne hører hjemme. La meg velge før vi legger det inn.
-4. Gi meg ett konkret spørsmål fra oppgaven. La meg forklare hva systemet skal gjøre og hvilken løsning jeg vurderer. Vent på svaret før du foreslår en løsning, med mindre jeg ber deg vise den.
+1. Read the relevant YAML files under `roadmaps/` in this repository. If you are working in a different repository, use the roadmap path I provided. Tell me if you cannot access it.
+2. Start with the task or concept I chose. If I am unsure, suggest one topic and briefly explain why it fits. Show its path, for example `Software Design → Enterprise Patterns → Invariants`. Check prerequisites and earlier notes.
+3. If no topic fits, suggest where a new one could go. Let me choose before adding it.
+4. Ask one concrete question about the task. Let me explain what the system should do and what solution I am considering. Wait for my answer before suggesting a solution unless I ask you to show one.
 
-## Underveis
+## During the session
 
-Tilpass øvelsen til prosjektet. La meg ta avgjørelser om domenet og brukeropplevelsen. Hjelp meg med å undersøke alternativer, finne et moteksempel eller skrive en test. Ta ett spørsmål om gangen. Følg reglene i repoet der du endrer kode.
+Adapt the exercise to the project. Let me make decisions about the domain and user experience. Help me investigate alternatives, find a counterexample, or write a test. Ask one question at a time. Follow the rules of the repository you are editing.
 
-## Avslutt eller registrer tidligere arbeid
+## Wrap up or record earlier work
 
-Be meg forklare én avveining med et konkret eksempel hvis jeg ikke allerede har gjort det. Oppsummer det jeg har vist at jeg forstår, og foreslå hva jeg kan øve på neste gang.
+Ask me to explain one trade-off with a concrete example if I have yet to do so. Summarize what I demonstrated and suggest what I could practice next.
 
-Vis hvilke felt og notater du foreslår å endre. Vent med å skrive til jeg har godkjent endringene. Hvis jeg allerede har bedt om en spesifikk endring, utfør den uten å spørre på nytt.
+Show me the fields and notes you propose to change. Wait for my approval before writing them. If I have already requested a specific change, make it without asking again.
 
-- Bruk `planned` for det jeg vil lære og `learning` for det jeg øver på. Sett `understood` bare når jeg selv bekrefter det. At en oppgave er ferdig, sier ikke hvor mye jeg har lært.
-- Endre bare avtalte emner. La status på overordnede emner og søsken stå.
-- Bevar tidligere notater. Legg nye erfaringer under dato i filen angitt av `notes`. For første notat følger du `notes/README.md` og legger filstien på emnet.
-- Bruk bare prosjektnavn jeg har godkjent for deling. Utelat interne lenker, personopplysninger, hemmeligheter og privat kildekode.
+- Use `planned` for topics I want to learn and `learning` for topics I am practicing. Set `understood` only when I confirm it myself.
+- Edit the agreed topics. Keep the status of parent and sibling topics as it is.
+- Preserve earlier notes. Add new observations under a date in the file referenced by `notes`. For a first note, follow `notes/README.md` and add the file path to the topic.
+- Use only project names I have approved for sharing. Omit internal links, personal data, secrets, and private source code.
 
-## Kontroller endringer
+## Validate changes
 
-Bruk engelske konseptnavn og norsk forklaring. Følg `schemas/roadmap.schema.json`. Behold eksisterende ID-er. Legg nye underemner i `children` hos riktig forelder. Hvert nytt hovedsteg skal ha en begrunnet plass i rekkefølgen.
+Write concept names, goals, explanations, exercises, and mastery criteria in English using established technical terms. Follow `schemas/roadmap.schema.json`. Preserve existing IDs. Put new subtopics in `children` under the correct parent. Explain each new stage's place in the sequence.
 
-Les endrede YAML-filer med en YAML-parser. Sjekk at ID-ene er unike i kartet, at alle forkunnskaper peker til tidligere emner, og at notatfilene finnes. Kontroller ressursenes titler og HTTPS-lenker. Se gjennom Git-diffen og kjør `git diff --check` i læringsrepoet. Oppgi hva du sjekket og eventuelle mangler. Følg mine instrukser om commit og push.
+Parse changed YAML files with a YAML parser. Check that IDs are unique within each roadmap, prerequisites point to earlier topics, and referenced note files exist. Check resource titles and HTTPS links. Review the Git diff and run `git diff --check` in the roadmap repository. Report what you checked and any gaps. Follow my instructions about commits and pushes.
+
+## Mastery requirements
+
+Add a concrete, realistic `goal`, a relevant `exercise`, and complete `mastery` together for every new stage and subtopic. Use Clean Code and Invariants as examples. Describe what I need to demonstrate and how to tell when I have succeeded. For stages, ask me to combine skills in an end-to-end task. Assess each topic separately.
+
+Write at least one observable “I can” criterion in each list and tailor it to the topic.
+
+- `theory` asks me to explain the concept in my own words and give a concrete example.
+- `practice` asks me to complete a realistic task independently and verify the result.
+- `judgment` asks me to justify a choice, consider an alternative, and explain a consequence.
+- `transfer` asks me to apply the skill in a new situation. Choose an unfamiliar variant for the assessment.
+- `question` is one realistic interview question. Ask me to answer it and explain my reasoning.
+
+When I start practicing, agree on a realistic deadline and what I will demonstrate by then. Record the deadline in an approved note. During assessment I may consult documentation. I will reason through the task and solve it independently, without AI-generated answers or guidance. Ask one question at a time. If I need help solving it, continue as practice and try a new variant later.
+
+Summarize what I demonstrated for each criterion, what remains, and what I can confidently tell an employer. Suggest `understood` only once I have demonstrated every criterion and answered the interview question. Wait for my explicit confirmation. Ask for the evidence behind any checked box. Suggest a new task after about 14 days. Repetition is optional.
+
+During rollout, only existing IDs on the schema's exception list are exempt from `mastery`. Remove an ID when you add its criteria. Keep the list limited to the existing exceptions. Agree on the criteria before assessing an older topic.

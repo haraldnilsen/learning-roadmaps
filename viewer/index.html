@@ -1,39 +1,39 @@
 <!doctype html>
-<html lang="nb">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Læringskart</title>
+    <title>Learning Roadmaps</title>
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./roadmap.js"></script>
   </head>
   <body>
     <header>
       <div>
-        <nav aria-label="Velg læringskart"></nav>
+        <nav aria-label="Select a roadmap"></nav>
         <h1></h1>
       </div>
       <div class="tools">
-        <button id="less" aria-label="Zoom ut">−</button
-        ><button id="fit">Hele kartet</button
-        ><button id="more" aria-label="Zoom inn">+</button>
+        <button id="less" aria-label="Zoom out">−</button
+        ><button id="fit">Fit map</button
+        ><button id="more" aria-label="Zoom in">+</button>
       </div>
     </header>
     <div class="legend">
-      <span>Vil lære</span><span>Øver på</span><span>Kan forklare</span
+      <span>Planned</span><span>Practicing</span><span>Mastered</span
       ><output></output>
     </div>
-    <main aria-label="Læringskart">
+    <main aria-label="Learning Roadmaps">
       <div id="map"><svg aria-hidden="true"></svg></div>
-      <noscript>Slå på JavaScript for å se kartet.</noscript>
+      <noscript>Enable JavaScript to view the roadmap.</noscript>
     </main>
     <dialog aria-labelledby="topic">
-      <form method="dialog"><button aria-label="Lukk">×</button></form>
+      <form method="dialog"><button aria-label="Close">×</button></form>
       <small id="trail"></small>
       <h2 id="topic"></h2>
       <div id="details"></div>
       <footer>
-        <button id="prev">← Forrige</button><button id="next">Neste →</button>
+        <button id="prev">← Previous</button><button id="next">Next →</button>
       </footer>
     </dialog>
   </body>

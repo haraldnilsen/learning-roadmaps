@@ -5,9 +5,19 @@ stages:
   - id: clean-code
     title: Clean Code
     status: planned
-    goal: Gjør en regel lett å lese og endre.
-    explanation: Den neste som endrer koden, må se hva som skjer når en leser melder seg av.
-    exercise: Skriv en avmeldingsfunksjon og be en kollega forklare den uten hjelp.
+    goal: "I can make an unsubscribe rule easier to read without changing its behavior."
+    explanation: "The next person to edit the code needs to see what happens when a reader unsubscribes."
+    exercise: "Write tests for an active subscriber and someone who has already unsubscribed. Simplify the code and rerun the tests."
+    mastery:
+      theory:
+        - "I can explain with a before-and-after example how a name makes a rule clearer."
+      practice:
+        - "I can simplify the unsubscribe code and show that both tests pass before and after the change."
+      judgment:
+        - "I can compare extracting a function with keeping the condition in place and explain which version is easier to follow here."
+      transfer:
+        - "I can refactor an unfamiliar function and use tests to show that it still produces the same result."
+      question: "A colleague has split a short rule into six functions. How would you decide whether the change makes the rule easier to understand?"
     resources:
       - title: Khalil Stemmler · How to Learn Software Design and Architecture
         url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -15,9 +25,19 @@ stages:
       - id: developer-empathy
         title: Developer Empathy
         status: planned
-        goal: Finn ut hvilke begreper teamet bruker.
-        explanation: En redaktør kan mene noe annet med «aktiv» enn utvikleren som lager rapporten.
-        exercise: Be to personer definere en aktiv abonnent. Skriv ett eksempel de er enige om.
+        goal: "I can clarify an ambiguous domain term and agree on examples that another developer can turn into tests."
+        explanation: "An editor may interpret “active” differently from the developer building a report."
+        exercise: "Ask two teammates what counts as an active subscriber. Compare how they classify a pending signup and a paused subscription. Record the agreed examples, flag any unresolved case, and ask a third person to apply the definition."
+        mastery:
+          theory:
+            - "I can explain how two interpretations of a domain term can produce different reports from the same data."
+          practice:
+            - "I can document agreed examples and one boundary case, then check whether another developer applies the definition consistently."
+          judgment:
+            - "I can explain when a shared term is enough and when two definitions deserve distinct names tied to their use cases."
+          transfer:
+            - "I can take an unfamiliar term from a ticket and turn conflicting interpretations into examples for review."
+          question: "An editor counts paused subscribers as active, while the delivery report excludes them. What would you ask before naming the fields or changing a query?"
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -26,9 +46,19 @@ stages:
       - id: naming-conventions
         title: Naming & Conventions
         status: planned
-        goal: La navn og formatering vise hensikten.
-        explanation: Et presist navn som canReceiveIssue forklarer mer enn flag. Felles formatering gjør selve endringen synlig i en diff.
-        exercise: Gi tre variabler domenenavn og formater koden. Hvilken kommentar kan du fjerne?
+        goal: "I can rename identifiers using domain language and use the project formatter so a reviewer can see what the code means and what changed."
+        explanation: "A name such as canReceiveIssue conveys more than flag. Consistent formatting makes the actual change easier to spot in a diff."
+        exercise: "Rename three vague identifiers in a recipient-selection function, including one boolean. Run the formatter and existing tests, then ask a reviewer to describe the rule from the diff."
+        mastery:
+          theory:
+            - "I can explain how a domain-specific name clarifies a decision and how consistent formatting reduces unrelated diff noise."
+          practice:
+            - "I can produce a diff with three clearer names and show that the existing tests still pass."
+          judgment:
+            - "I can compare two plausible names and justify which one describes the actual condition with fewer misleading implications."
+          transfer:
+            - "I can identify a misleading identifier in an unfamiliar module and rename it while preserving external callers."
+          question: "A boolean named isActive is false for paused subscribers, but the domain also uses “active” for billing. How would you choose a clearer name?"
         resources:
           - title: Martin Fowler · Refactoring Catalog
             url: https://refactoring.com/catalog/
@@ -37,9 +67,19 @@ stages:
       - id: small-functions
         title: Small Functions
         status: planned
-        goal: Avgrens en funksjon til én oppgave.
-        explanation: Når du skiller ut en beregning, kan du gi regelen et navn og teste den alene.
-        exercise: Trekk ut valget av mottakere fra funksjonen som sender brevet.
+        goal: "I can extract recipient selection into a focused function and verify the behavior at its new boundary and in the calling flow."
+        explanation: "Extracting a calculation gives you a place to name the rule and test it independently."
+        exercise: "Extract recipient selection from the newsletter sender. Test the extracted function with eligible, ineligible, and empty input, then rerun the tests for sending."
+        mastery:
+          theory:
+            - "I can explain how a coherent responsibility and clear inputs and outputs make a function easier to understand and test."
+          practice:
+            - "I can extract a function with explicit inputs and test its boundary cases while keeping the calling flow working."
+          judgment:
+            - "I can justify extracting a rule or keeping it inline based on readability, cohesion, and the cost of following another call."
+          transfer:
+            - "I can identify an extraction boundary in an unfamiliar function and use a behavior test to confirm the refactor."
+          question: "A colleague proposes splitting a short function because it is 25 lines. What would you examine before choosing an extraction?"
         resources:
           - title: Martin Fowler · Refactoring Catalog
             url: https://refactoring.com/catalog/
@@ -48,9 +88,19 @@ stages:
       - id: pure-functions
         title: Pure Functions
         status: planned
-        goal: Skill beregning fra sideeffekter.
-        explanation: En ren funksjon gir samme resultat for samme argumenter og endrer ingenting utenfor seg selv.
-        exercise: Send tidspunktet inn som argument og flytt e-postkallet ut av beregningen.
+        goal: "I can isolate recipient selection from the clock and email delivery, and test it with fixed inputs."
+        explanation: "A pure function returns the same result for the same inputs and has no side effects."
+        exercise: "Pass the reference time into recipient selection and keep email delivery in the caller. Test a reader on either side of the cutoff and verify that the input collection stays unchanged."
+        mastery:
+          theory:
+            - "I can explain how reading the clock, mutating an input, or sending email makes a function impure."
+          practice:
+            - "I can demonstrate repeatable results for fixed inputs and verify that the selection function leaves inputs unchanged and never invokes the sender."
+          judgment:
+            - "I can justify which operations belong in the pure calculation and where the caller should handle side effects."
+          transfer:
+            - "I can isolate a pure calculation from an unfamiliar workflow that currently reads external state or mutates its input."
+          question: "A recipient filter reads the current time internally and sorts its input array in place. How would you make its result reproducible without changing the selection rule?"
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -59,9 +109,19 @@ stages:
       - id: null-safety
         title: Null Safety
         status: planned
-        goal: Håndter manglende verdier eksplisitt.
-        explanation: En valgfri bekreftelsesdato krever at du tar stilling til hva fravær betyr.
-        exercise: Slå på strictNullChecks og håndter en manglende dato uten å bruke !.
+        goal: "I can model a missing confirmation date explicitly and verify how recipient selection handles confirmed and pending subscribers."
+        explanation: "An optional confirmation date forces you to decide what its absence means."
+        exercise: "Enable strictNullChecks in a small TypeScript fixture. Model the missing date, narrow it before use without a non-null assertion, and test both confirmed and pending subscribers."
+        mastery:
+          theory:
+            - "I can explain what strict null checking detects and how narrowing establishes that a value is present."
+          practice:
+            - "I can type-check the implementation and show tests for a real confirmation date and an absent one."
+          judgment:
+            - "I can explain when an optional field is sufficient and when a discriminated union better represents the allowed subscription states."
+          transfer:
+            - "I can handle an unfamiliar nullable field at a boundary and test the business behavior when it is missing."
+          question: "A signup imported from an older system has no confirmation date. How would you model the value and decide what downstream code should do with it?"
         resources:
           - title: TypeScript · Everyday Types
             url: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
@@ -70,9 +130,19 @@ stages:
       - id: automated-tests
         title: Automated Tests
         status: planned
-        goal: Beskytt en regel når koden endres.
-        explanation: En test som beskriver synlig oppførsel kan fortsatt brukes etter at du flytter koden.
-        exercise: Test avmelding to ganger. Endre regelen med vilje og se at testen feiler før du retter den.
+        goal: "I can write a behavior test for repeated unsubscribe requests that detects a regression and still passes after a refactor."
+        explanation: "A test of observable behavior should still apply after you move the code."
+        exercise: "Test the first and second unsubscribe requests through the public entry point. Deliberately make the second request change the outcome, observe the test failure, restore the rule, and refactor the implementation."
+        mastery:
+          theory:
+            - "I can explain how a test of observable behavior differs from a test tied to implementation details."
+          practice:
+            - "I can show that the test detects a deliberately introduced regression and passes after restoring and refactoring the rule."
+          judgment:
+            - "I can justify which state changes and side effects to assert and where a faster unit test or a broader integration test would help."
+          transfer:
+            - "I can write a regression test for an unfamiliar feature that remains valid when the implementation changes."
+          question: "An unsubscribe test passes even after the code sends a second confirmation email. What would you assert to catch that regression?"
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -81,9 +151,19 @@ stages:
       - id: code-smells-refactoring
         title: Code Smells & Refactoring
         status: planned
-        goal: Kjenn igjen en løsning som gjør endringer dyre.
-        explanation: Gjentatte vilkår er et tegn på at én regel kan ha spredd seg. Refaktorering bevarer oppførselen.
-        exercise: Finn to kopier av samme vilkår. Samle dem og kjør testene før og etter.
+        goal: "I can identify duplicated business logic and refactor it in a way that preserves behavior."
+        explanation: "Repeated conditions may mean a single rule has spread across the codebase. Refactoring preserves behavior."
+        exercise: "Find a duplicated subscription condition. Check whether both call sites express the same rule, establish behavior tests, consolidate the rule if appropriate, and compare the before-and-after results."
+        mastery:
+          theory:
+            - "I can explain why duplicated conditions may signal duplicated knowledge and how similar expressions can still represent different rules."
+          practice:
+            - "I can show the original tests passing, make a focused refactor, and show the same tests passing afterward."
+          judgment:
+            - "I can justify whether to consolidate the conditions by explaining how the two rules are likely to change."
+          transfer:
+            - "I can choose a small behavior-preserving refactor for a different code smell in an unfamiliar module."
+          question: "Two conditions are identical today, but one controls email eligibility and the other controls a billing report. What evidence would justify extracting a shared rule?"
         resources:
           - title: Martin Fowler · Refactoring Catalog
             url: https://refactoring.com/catalog/
@@ -93,9 +173,9 @@ stages:
   - id: programming-paradigms
     title: Programming Paradigms
     status: planned
-    goal: Velg programmeringsform etter oppgaven.
-    explanation: En utsending kan kombinere en løkke, en ren funksjon og et utskiftbart objekt.
-    exercise: Marker de tre delene i en funksjon som sender ukebrevet.
+    goal: "Choose a programming paradigm to suit the task."
+    explanation: "Sending a newsletter can combine a loop, a pure function, and a replaceable object."
+    exercise: "Identify the three parts in a function that sends the weekly newsletter."
     resources:
       - title: Khalil Stemmler · How to Learn Software Design and Architecture
         url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -105,9 +185,9 @@ stages:
       - id: structured-programming
         title: Structured Programming
         status: planned
-        goal: Gjør kontrollflyten tydelig.
-        explanation: Sekvens, valg og løkker viser hvilke steg som kjøres og når de stopper.
-        exercise: Skriv en løkke som hopper over avmeldte lesere. Følg tre lesere for hånd.
+        goal: "Make control flow easy to follow."
+        explanation: "Sequence, selection, and iteration show which steps run and when they stop."
+        exercise: "Write a loop that skips unsubscribed readers. Trace three readers through it by hand."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -116,9 +196,9 @@ stages:
       - id: functional-programming
         title: Functional Programming
         status: planned
-        goal: Bygg en beregning av mindre funksjoner.
-        explanation: Når hvert steg returnerer en ny verdi, kan du undersøke mellomresultatene uten å endre inndata.
-        exercise: Bruk filter og map til å lage en adresseliste. Sjekk at originalen er uendret.
+        goal: "Compose a calculation from smaller functions."
+        explanation: "When each step returns a new value, you can inspect intermediate results without mutating the inputs."
+        exercise: "Use filter and map to build a list of addresses. Check that the original collection is unchanged."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -128,9 +208,9 @@ stages:
       - id: objects-collaboration
         title: Objects & Collaboration
         status: planned
-        goal: Fordel ansvar mellom objekter.
-        explanation: Et objekt kan utføre en oppgave for et annet gjennom en liten kontrakt.
-        exercise: La en utsending be en avsender om å levere brevet. Bytt ut avsenderen i en test.
+        goal: "Distribute responsibilities among collaborating objects."
+        explanation: "One object can perform a task for another through a small contract."
+        exercise: "Have a newsletter job ask a sender to deliver an issue. Replace the sender in a test."
         resources:
           - title: TypeScript · Classes
             url: https://www.typescriptlang.org/docs/handbook/2/classes.html
@@ -139,9 +219,9 @@ stages:
       - id: hybrid-design
         title: Hybrid Design
         status: planned
-        goal: Kombiner formene i én arbeidsflyt.
-        explanation: En ren kjerne velger mottakere mens koden rundt håndterer lagring og levering.
-        exercise: Tegn grensen og vis hvor en nettverksfeil håndteres.
+        goal: "Combine paradigms in one workflow."
+        explanation: "A functional core selects recipients while the surrounding code handles storage and delivery."
+        exercise: "Draw the boundary and show where a network failure is handled."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -150,9 +230,9 @@ stages:
   - id: object-oriented-programming
     title: Object-Oriented Programming
     status: planned
-    goal: Samle tilstand og regler i en modell.
-    explanation: Et abonnement kan selv avgjøre hvilke endringer som er lovlige.
-    exercise: Modeller påmelding, bekreftelse og avmelding uten database.
+    goal: "Group state and the rules that govern it in a model."
+    explanation: "A subscription object can enforce which state transitions are allowed."
+    exercise: "Model signup, confirmation, and unsubscribe without a database."
     resources:
       - title: Khalil Stemmler · How to Learn Software Design and Architecture
         url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -164,9 +244,9 @@ stages:
       - id: encapsulation
         title: Encapsulation
         status: planned
-        goal: Hindre ulovlige tilstandsendringer.
-        explanation: Et privat statusfelt lar metodene kontrollere overgangene.
-        exercise: Prøv å aktivere et abonnement uten bekreftelse. Steng den snarveien.
+        goal: "Prevent invalid state transitions."
+        explanation: "A private status field lets methods control transitions."
+        exercise: "Try to activate a subscription without confirmation. Close that shortcut."
         resources:
           - title: TypeScript · Classes
             url: https://www.typescriptlang.org/docs/handbook/2/classes.html
@@ -175,9 +255,9 @@ stages:
       - id: abstraction
         title: Abstraction
         status: planned
-        goal: Beskriv hva en tjeneste skal tilby.
-        explanation: Et grensesnitt beskriver hva kalleren trenger. En abstrakt klasse kan også dele kode.
-        exercise: Skriv en kontrakt for levering og begrunn om implementasjonene trenger en felles baseklasse.
+        goal: "Describe what a service provides to its callers."
+        explanation: "An interface describes what callers need. An abstract class can also share implementation code."
+        exercise: "Write a delivery contract and justify whether the implementations need a shared base class."
         resources:
           - title: TypeScript · Classes
             url: https://www.typescriptlang.org/docs/handbook/2/classes.html
@@ -186,9 +266,9 @@ stages:
       - id: inheritance
         title: Inheritance
         status: planned
-        goal: Vurder om en undertype kan arve oppførsel.
-        explanation: En underklasse arver antakelser fra basen. De kan bli feil for en ny variant.
-        exercise: Lag en baseklasse for brev. Finn en antakelse et hastevarsel bryter.
+        goal: "Assess whether a subtype can inherit behavior safely."
+        explanation: "A subclass inherits assumptions from its base class. Those assumptions may fail for a new variant."
+        exercise: "Create a base class for newsletters. Identify an assumption a breaking-news alert would violate."
         resources:
           - title: TypeScript · Classes
             url: https://www.typescriptlang.org/docs/handbook/2/classes.html
@@ -197,9 +277,9 @@ stages:
       - id: polymorphism
         title: Polymorphism
         status: planned
-        goal: Bytt implementasjon bak samme kontrakt.
-        explanation: Kalleren kan bruke ulike avsendere så lenge begge oppfyller den samme avtalen.
-        exercise: Kjør samme test med en lokal avsender og en simulert leverandør.
+        goal: "Swap implementations behind the same contract."
+        explanation: "A caller can use different senders if both honor the same contract."
+        exercise: "Run the same test with a local sender and a simulated provider."
         resources:
           - title: TypeScript · Classes
             url: https://www.typescriptlang.org/docs/handbook/2/classes.html
@@ -209,9 +289,9 @@ stages:
       - id: domain-modeling
         title: Domain Modeling
         status: planned
-        goal: Oversett fagspråk til kode.
-        explanation: En modell som følger språket i redaksjonen gjør det lettere å oppdage misforståelser i reglene.
-        exercise: Skriv en historie om en planlagt utgave og gi modellens metoder de samme verbene.
+        goal: "Express domain language in code."
+        explanation: "A model that uses the editorial team's terms makes misunderstandings about the rules easier to spot."
+        exercise: "Write a short story about a scheduled issue and use the same verbs for the model's methods."
         resources:
           - title: Martin Fowler · Bounded Context
             url: https://martinfowler.com/bliki/BoundedContext.html
@@ -220,9 +300,9 @@ stages:
   - id: design-principles
     title: Design Principles
     status: planned
-    goal: Begrunn en endring med et konkret problem.
-    explanation: Prinsipper hjelper deg å se hvilke endringer som påvirker flere deler av koden.
-    exercise: Velg en ny leverandør og tell hvilke filer du må endre før og etter ombygging.
+    goal: "Justify a design change using a concrete problem."
+    explanation: "Design principles help you see which changes affect multiple parts of the code."
+    exercise: "Choose a new provider and count the files you need to change before and after restructuring."
     resources:
       - title: Khalil Stemmler · How to Learn Software Design and Architecture
         url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -232,9 +312,9 @@ stages:
       - id: composition-over-inheritance
         title: Composition over Inheritance
         status: planned
-        goal: Sett sammen utskiftbare deler.
-        explanation: Når brevtype og kanal varierer uavhengig, kan arv gi én klasse per kombinasjon.
-        exercise: Kombiner to brevtyper med to kanaler uten fire underklasser.
+        goal: "Assemble interchangeable parts."
+        explanation: "When newsletters and channels vary independently, inheritance can create a separate class for every combination."
+        exercise: "Combine two newsletter types with two channels without creating four subclasses."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -244,9 +324,9 @@ stages:
       - id: encapsulate-what-varies
         title: Encapsulate What Varies
         status: planned
-        goal: Isoler én regel som endres ofte.
-        explanation: En egen regel for sendetid lar redaksjonen endre tidsplanen uten å påvirke levering.
-        exercise: Bytt fra fast klokkeslett til leserens foretrukne tid. Vis hvor endringen stopper.
+        goal: "Isolate a rule that changes frequently."
+        explanation: "A separate send-time rule lets editors change the schedule without affecting delivery."
+        exercise: "Change a fixed send time to the reader's preferred time. Show where the change stops."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -255,9 +335,9 @@ stages:
       - id: program-to-interfaces
         title: Program to Interfaces
         status: planned
-        goal: Begrens hva kalleren kjenner til.
-        explanation: En kontrakt kan skjule leverandørens egne felter og feilkoder.
-        exercise: Erstatt leverandørtypen i en funksjon med det minste grensesnittet den bruker.
+        goal: "Limit what a caller knows about its dependencies."
+        explanation: "A contract can hide provider-specific fields and error codes."
+        exercise: "Replace a provider type in a function with the smallest interface the function uses."
         resources:
           - title: TypeScript · Classes
             url: https://www.typescriptlang.org/docs/handbook/2/classes.html
@@ -266,9 +346,9 @@ stages:
       - id: hollywood-principle
         title: Hollywood Principle
         status: planned
-        goal: Forklar hvem som styrer programflyten.
-        explanation: Ved inversjon av kontroll kaller rammeverket funksjonen din når noe skjer.
-        exercise: Registrer en hendelsesbehandler og tegn hvem som kaller hvem ved et klikk.
+        goal: "Explain who controls program flow."
+        explanation: "With inversion of control, the framework calls your function when an event occurs."
+        exercise: "Register an event handler and diagram who calls whom when someone clicks."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -277,9 +357,9 @@ stages:
       - id: single-responsibility
         title: Single Responsibility
         status: planned
-        goal: Finn én grunn til endring per modul.
-        explanation: Layout og valg av mottakere endres ofte av ulike personer. Dette er S i SOLID.
-        exercise: Flytt HTML ut av mottakerregelen og test begge hver for seg.
+        goal: "Identify one reason for a module to change."
+        explanation: "Layout and recipient selection often change for different stakeholders. This is the S in SOLID."
+        exercise: "Move HTML out of the recipient rule and test the two independently."
         resources:
           - title: DigitalOcean · SOLID Principles
             url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
@@ -288,9 +368,9 @@ stages:
       - id: open-closed
         title: Open/Closed
         status: planned
-        goal: Utvid en stabil algoritme med ny oppførsel.
-        explanation: En regel som sendes inn som argument kan utvide et filter uten å endre løkken.
-        exercise: Legg til et språkfilter uten å endre eksisterende filtre.
+        goal: "Extend a stable algorithm with new behavior."
+        explanation: "Passing a rule as an argument can extend a filter without changing the loop."
+        exercise: "Add a language filter without changing the existing filters."
         resources:
           - title: DigitalOcean · SOLID Principles
             url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
@@ -300,9 +380,9 @@ stages:
       - id: liskov-substitution
         title: Liskov Substitution
         status: planned
-        goal: Bevar løftene i en kontrakt.
-        explanation: En erstatning som krever mer av kalleren kan bryte kode som virket før.
-        exercise: Test en avsender som plutselig krever HTML mot kontrakten for ren tekst.
+        goal: "Preserve the promises of a contract."
+        explanation: "A replacement that demands more from its caller can break code that already worked."
+        exercise: "Test a sender that requires HTML against a contract for plain-text messages."
         resources:
           - title: DigitalOcean · SOLID Principles
             url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
@@ -312,9 +392,9 @@ stages:
       - id: interface-segregation
         title: Interface Segregation
         status: planned
-        goal: Gi hver klient en liten kontrakt.
-        explanation: En rapport trenger lesetilgang selv om lageret også tilbyr sletting.
-        exercise: Del et stort lagergrensesnitt og vis hva rapporten fortsatt kan gjøre.
+        goal: "Give each client a focused contract."
+        explanation: "A reporting client needs to read data even when the underlying store also supports deletion."
+        exercise: "Split a large storage interface and show what the report can still do."
         resources:
           - title: DigitalOcean · SOLID Principles
             url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
@@ -323,9 +403,9 @@ stages:
       - id: dependency-inversion
         title: Dependency Inversion
         status: planned
-        goal: La behovene i kjernen styre kontrakten.
-        explanation: Kjernen kan definere hva den trenger fra lagring. Databasekoden implementerer avtalen.
-        exercise: Flytt kontrakten inn til brukstilfellet og tegn importpilene på nytt.
+        goal: "Let the core's needs define the contract."
+        explanation: "The core can define what it needs from storage. Database code implements that contract."
+        exercise: "Move the contract into the use case and redraw the import arrows."
         resources:
           - title: DigitalOcean · SOLID Principles
             url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
@@ -335,9 +415,9 @@ stages:
       - id: dry
         title: DRY
         status: planned
-        goal: Unngå flere kilder til samme regel.
-        explanation: Lik kode kan uttrykke ulike regler. Samle kunnskap som må endres samtidig.
-        exercise: Sammenlign frist for påmelding og frist for redigering. Bør de dele konstant?
+        goal: "Avoid multiple sources of truth for the same rule."
+        explanation: "Identical code can express different rules. Centralize knowledge that must change together."
+        exercise: "Compare the signup and editing deadlines. Should they share a constant?"
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -346,9 +426,9 @@ stages:
       - id: yagni
         title: YAGNI
         status: planned
-        goal: Utsett fleksibilitet til du kan vise behovet.
-        explanation: En ubrukt utvidelse må fortsatt forstås og vedlikeholdes.
-        exercise: Fjern støtte for en tenkt tredjekanal. Hvilket faktisk krav ble vanskeligere?
+        goal: "Defer flexibility until you can demonstrate the need."
+        explanation: "An unused extension point still takes time to understand and maintain."
+        exercise: "Remove support for a hypothetical third channel. Which real requirement became harder to meet?"
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -357,9 +437,9 @@ stages:
   - id: design-patterns
     title: Design Patterns
     status: planned
-    goal: Velg et mønster ut fra problemet det løser.
-    explanation: Mønstre beskriver vanlige valg om opprettelse, struktur og samarbeid mellom objekter.
-    exercise: Tegn én løsning med og én uten mønster. Hvilken endring blir lettere, og hva koster det?
+    goal: "Choose a pattern based on the problem it solves."
+    explanation: "Patterns describe recurring decisions about how objects are created, structured, and made to collaborate."
+    exercise: "Sketch one solution with the pattern and one without it. Which change becomes easier, and at what cost?"
     resources:
       - title: Khalil Stemmler · How to Learn Software Design and Architecture
         url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -371,9 +451,9 @@ stages:
       - id: creational-patterns
         title: Creational Patterns
         status: planned
-        goal: Plasser ansvaret for å opprette objekter.
-        explanation: Opprettelsen kan styre levetid, velge en familie av objekter eller kopiere en mal.
-        exercise: Velg en teknikk for å opprette et nytt brev fra en gammel utgave.
+        goal: "Assign responsibility for creating objects."
+        explanation: "Creation logic can manage an object's lifetime, select a family of objects, or copy a template."
+        exercise: "Choose a technique for creating a new newsletter issue from an old one."
         resources:
           - title: Refactoring.Guru · The Catalog of Design Patterns
             url: https://refactoring.guru/design-patterns/catalog
@@ -382,9 +462,9 @@ stages:
       - id: singleton
         title: Singleton
         status: planned
-        goal: Vurder konsekvensene av én delt instans.
-        explanation: En felles instans kan dele tilstand mellom tester og skjule avhengigheter.
-        exercise: Kjør to tester med ulik konfigurasjon i motsatt rekkefølge. Prøv så å sende inn instansen.
+        goal: "Assess the consequences of a single shared instance."
+        explanation: "A shared instance can leak state across tests and hide dependencies."
+        exercise: "Run two tests with different configurations in reverse order. Then try passing the instance in."
         resources:
           - title: Refactoring.Guru · Singleton
             url: https://refactoring.guru/design-patterns/singleton
@@ -394,9 +474,9 @@ stages:
       - id: abstract-factory
         title: Abstract Factory
         status: planned
-        goal: Lag familier av deler som passer sammen.
-        explanation: En fabrikk kan levere både overskrift og bunntekst for samme publikasjon.
-        exercise: Lag to publikasjoner og vis hvordan du unngår å blande profilene.
+        goal: "Create families of compatible components."
+        explanation: "A factory can provide both the header and footer for the same publication."
+        exercise: "Set up two publications and show how you prevent their branding from being mixed."
         resources:
           - title: Refactoring.Guru · Abstract Factory
             url: https://refactoring.guru/design-patterns/abstract-factory
@@ -406,9 +486,9 @@ stages:
       - id: prototype
         title: Prototype
         status: planned
-        goal: Opprett en variant ved å kopiere.
-        explanation: En grunn kopi kan dele underliggende lister med originalen.
-        exercise: Kopier en utgave og rediger artikkellisten. Sjekk om originalen også endret seg.
+        goal: "Create a variant by copying an existing object."
+        explanation: "A shallow copy can share nested lists with the original."
+        exercise: "Copy an issue and edit its article list. Check whether the original changed too."
         resources:
           - title: Refactoring.Guru · Prototype
             url: https://refactoring.guru/design-patterns/prototype
@@ -418,9 +498,9 @@ stages:
       - id: structural-patterns
         title: Structural Patterns
         status: planned
-        goal: Koble objekter uten å blande ansvar.
-        explanation: Strukturelle mønstre påvirker hvilke deler som kjenner til hverandre.
-        exercise: Tegn avhengighetene mellom brev, kanal og leverandør.
+        goal: "Connect objects while keeping their responsibilities clear."
+        explanation: "Structural patterns affect which parts know about one another."
+        exercise: "Draw the dependencies among a newsletter, a channel, and a provider."
         resources:
           - title: Refactoring.Guru · The Catalog of Design Patterns
             url: https://refactoring.guru/design-patterns/catalog
@@ -429,9 +509,9 @@ stages:
       - id: adapter
         title: Adapter
         status: planned
-        goal: Oversett mellom to grensesnitt.
-        explanation: En adapter kan gjøre leverandørens svar om til feil som resten av koden forstår.
-        exercise: Oversett to ulike svarformater til samme leveringsresultat.
+        goal: "Translate between two interfaces."
+        explanation: "An adapter can map provider responses to errors the rest of the code understands."
+        exercise: "Map two different response formats to the same delivery result type."
         resources:
           - title: Refactoring.Guru · Adapter
             url: https://refactoring.guru/design-patterns/adapter
@@ -441,9 +521,9 @@ stages:
       - id: bridge
         title: Bridge
         status: planned
-        goal: La to dimensjoner utvikle seg uavhengig.
-        explanation: En brevtype kan bruke en separat gjengiver. Begge kan få nye varianter.
-        exercise: Legg til både en ny brevtype og et nytt format. Tell klassene du måtte lage.
+        goal: "Let two dimensions evolve independently."
+        explanation: "A newsletter type can use a separate renderer. Both can gain new variants."
+        exercise: "Add a new newsletter type and a new format. Count how many classes you needed."
         resources:
           - title: Refactoring.Guru · Bridge
             url: https://refactoring.guru/design-patterns/bridge
@@ -453,9 +533,9 @@ stages:
       - id: decorator
         title: Decorator
         status: planned
-        goal: Legg til oppførsel rundt et eksisterende kall.
-        explanation: En dekoratør følger samme kontrakt som objektet den pakker inn.
-        exercise: Kombiner tidsmåling med nye forsøk. Hvilken rekkefølge måler hele jobben?
+        goal: "Add behavior around an existing call."
+        explanation: "A decorator honors the same contract as the object it wraps."
+        exercise: "Combine timing with retries. Which order measures the entire operation?"
         resources:
           - title: Refactoring.Guru · Decorator
             url: https://refactoring.guru/design-patterns/decorator
@@ -465,9 +545,9 @@ stages:
       - id: behavioral-patterns
         title: Behavioral Patterns
         status: planned
-        goal: Bestem hvordan objekter samarbeider.
-        explanation: En fast algoritme, en koordinator og et abonnement på endringer fordeler kontroll ulikt.
-        exercise: Tegn hvem som får vite at en utgave er klar.
+        goal: "Decide how objects collaborate."
+        explanation: "A fixed algorithm, a coordinator, and subscriptions to changes distribute control in different ways."
+        exercise: "Draw who finds out when a newsletter issue is ready."
         resources:
           - title: Refactoring.Guru · The Catalog of Design Patterns
             url: https://refactoring.guru/design-patterns/catalog
@@ -476,9 +556,9 @@ stages:
       - id: template-method
         title: Template Method
         status: planned
-        goal: La underklasser fylle ut faste steg.
-        explanation: Basen styrer rekkefølgen mens enkelte steg kan variere.
-        exercise: La to brevtyper velge innhold selv, men alltid validere før levering.
+        goal: "Let subclasses supply steps in a fixed algorithm."
+        explanation: "The base class controls the sequence while individual steps can vary."
+        exercise: "Let two newsletter types select their own content while always validating before delivery."
         resources:
           - title: Refactoring.Guru · Template Method
             url: https://refactoring.guru/design-patterns/template-method
@@ -488,9 +568,9 @@ stages:
       - id: mediator
         title: Mediator
         status: planned
-        goal: Samle koordinering av flere deltakere.
-        explanation: En koordinator kan hindre at alle feltene i en editor må kjenne hverandre.
-        exercise: La valg av kanal påvirke forhåndsvisning og tegnbegrensning via én koordinator.
+        goal: "Centralize coordination among participants."
+        explanation: "A mediator can keep all the fields in an editor from needing to know about each other."
+        exercise: "Route a channel selection through one mediator so it updates the preview and character limit."
         resources:
           - title: Refactoring.Guru · Mediator
             url: https://refactoring.guru/design-patterns/mediator
@@ -500,9 +580,9 @@ stages:
       - id: observer
         title: Observer
         status: planned
-        goal: Varsle flere mottakere om en endring.
-        explanation: Observatører registrerer seg hos en kilde og kan kobles fra igjen.
-        exercise: Koble til en teller og en logg. Fjern telleren og kontroller neste varsel.
+        goal: "Notify multiple recipients about a change."
+        explanation: "Observers subscribe to a source and can unsubscribe later."
+        exercise: "Attach a counter and a logger. Remove the counter and check the next notification."
         resources:
           - title: Refactoring.Guru · Observer
             url: https://refactoring.guru/design-patterns/observer
@@ -512,9 +592,9 @@ stages:
       - id: pattern-trade-offs
         title: Pattern Trade-offs
         status: planned
-        goal: Oppdag når et mønster koster mer enn det gir.
-        explanation: En ekstra klasse kan skjule en enkel regel hvis det bare finnes én variant.
-        exercise: Bytt ut en fabrikk med en funksjon. Beskriv når du ville innført fabrikken igjen.
+        goal: "Recognize when a pattern costs more than it delivers."
+        explanation: "An extra class can obscure a simple rule when only one variant exists."
+        exercise: "Replace a factory with a function. Describe when you would bring the factory back."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -524,9 +604,9 @@ stages:
   - id: architectural-principles
     title: Architectural Principles
     status: planned
-    goal: Velg hvor avhengighetene skal gå.
-    explanation: Når mange moduler avhenger av én pakke, kan en liten endring få stor rekkevidde.
-    exercise: Tegn importene mellom redigering, abonnement og utsending. Marker den mest risikable endringen.
+    goal: "Choose the direction in which dependencies should point."
+    explanation: "When many modules depend on one package, a small change can have a wide impact."
+    exercise: "Draw the imports among editing, subscriptions, and delivery. Mark the riskiest change."
     resources:
       - title: Khalil Stemmler · How to Learn Software Design and Architecture
         url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -538,9 +618,9 @@ stages:
       - id: stable-abstractions
         title: Stable Abstractions
         status: planned
-        goal: Vurder hvilke deler som bør være abstrakte.
-        explanation: En pakke med mange brukere er tung å endre. Stabile kontrakter kan gi rom for nye implementasjoner.
-        exercise: Finn en mye brukt konkret leverandørklasse og skisser en smal kontrakt for den.
+        goal: "Assess which parts should be abstract."
+        explanation: "A package with many dependents can be hard to change. Stable contracts leave room for new implementations."
+        exercise: "Find a widely used concrete provider class and sketch a narrow contract for it."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -549,9 +629,9 @@ stages:
       - id: stable-dependencies
         title: Stable Dependencies
         status: planned
-        goal: La avhengigheter peke mot stabile deler.
-        explanation: En pakke som mange trenger bør være forsiktig med å avhenge av en detalj som byttes ofte.
-        exercise: Tell inngående og utgående avhengigheter og vurder om én pil bør snus.
+        goal: "Point dependencies toward more stable packages."
+        explanation: "A package that many others depend on should be cautious about relying on details that change frequently."
+        exercise: "Count incoming and outgoing dependencies and assess whether to reverse one relationship."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -560,9 +640,9 @@ stages:
       - id: acyclic-dependencies
         title: Acyclic Dependencies
         status: planned
-        goal: Bryt sirkler mellom moduler.
-        explanation: Når A bruker B og B bruker A, kan det bli vanskelig å teste dem hver for seg.
-        exercise: Bryt en sirkel mellom påmelding og utsending ved å flytte en kontrakt.
+        goal: "Break dependency cycles between modules."
+        explanation: "When A depends on B and B depends on A, testing the two in isolation can become harder."
+        exercise: "Break a cycle between signup and delivery by moving a contract."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -571,9 +651,9 @@ stages:
       - id: policy-vs-detail
         title: Policy vs. Detail
         status: planned
-        goal: Skill forretningsregler fra tekniske valg.
-        explanation: Kravet om bekreftelse gjelder selv om e-postleverandøren byttes.
-        exercise: Test at ubekreftede lesere utelates uten å starte en database eller e-postklient.
+        goal: "Separate business policy from technical details."
+        explanation: "The confirmation requirement still applies after you switch email providers."
+        exercise: "Test that unconfirmed readers are excluded without starting a database or an email client."
         resources:
           - title: Robert C. Martin · The Clean Architecture
             url: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
@@ -582,9 +662,9 @@ stages:
       - id: boundaries-subdomains
         title: Boundaries & Subdomains
         status: planned
-        goal: Finn hvor en modell slutter å passe.
-        explanation: En utgave består av artikler i redaksjonen og av leveringsjobber hos avsenderen.
-        exercise: Definer hva utsending trenger å vite om en utgave og hva som kan bli igjen i redaksjonen.
+        goal: "Identify where a domain model stops fitting."
+        explanation: "An issue contains articles in the editorial model and delivery jobs in the sender's model."
+        exercise: "Define what delivery needs to know about an issue and what can stay inside the editorial system."
         resources:
           - title: Martin Fowler · Bounded Context
             url: https://martinfowler.com/bliki/BoundedContext.html
@@ -593,9 +673,9 @@ stages:
   - id: architectural-styles
     title: Architectural Styles
     status: planned
-    goal: Velg struktur etter krav til systemet.
-    explanation: Kodeinndeling, meldingstrafikk og drift er ulike valg som kan kombineres.
-    exercise: Sammenlign et lite ukebrev med en tjeneste for hastevarsler. Hvilke krav påvirker strukturen?
+    goal: "Choose a structure based on system requirements."
+    explanation: "Code organization, messaging, and deployment are distinct decisions that can be combined."
+    exercise: "Compare a small weekly newsletter with a breaking-news alert service. Which requirements influence the structure?"
     resources:
       - title: Khalil Stemmler · How to Learn Software Design and Architecture
         url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -605,9 +685,9 @@ stages:
       - id: component-based-design
         title: Component-Based Design
         status: planned
-        goal: Del funksjonalitet etter ansvar.
-        explanation: En komponent skjuler interne valg bak et avgrenset grensesnitt.
-        exercise: Gi abonnement et offentlig grensesnitt. Hvilke tabeller kan forbli private?
+        goal: "Divide functionality by responsibility."
+        explanation: "A component hides internal decisions behind a focused interface."
+        exercise: "Give subscriptions a public interface. Which tables can stay private?"
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -616,9 +696,9 @@ stages:
       - id: monolithic-architecture
         title: Monolithic Architecture
         status: planned
-        goal: Skill intern inndeling fra utrulling.
-        explanation: Flere selvstendige moduler kan bygges og rulles ut som ett program.
-        exercise: Tegn en modulær monolitt. Hva må rulles ut ved en endring i editoren?
+        goal: "Distinguish internal modules from deployment units."
+        explanation: "Several distinct modules can be built and deployed as one application."
+        exercise: "Diagram a modular monolith. What must be deployed when the editor changes?"
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -627,9 +707,9 @@ stages:
       - id: layered-architecture
         title: Layered Architecture
         status: planned
-        goal: Plasser kode etter rolle.
-        explanation: Applikasjonslaget styrer oppgaven, domenet avgjør reglene og infrastrukturen utfører tekniske operasjoner.
-        exercise: Følg en bekreftelse gjennom lagene og merk av hvor regelen testes.
+        goal: "Assign code to layers according to its role."
+        explanation: "The application layer coordinates the task, the domain layer enforces the rules, and infrastructure handles technical operations."
+        exercise: "Trace a subscription confirmation through the layers and mark where the rule is tested."
         resources:
           - title: Robert C. Martin · The Clean Architecture
             url: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
@@ -638,9 +718,9 @@ stages:
       - id: event-driven-architecture
         title: Event-Driven Architecture
         status: planned
-        goal: Reager på en endring etter at den har skjedd.
-        explanation: En hendelse beskriver et faktum. Mottakerne kan behandle det på forskjellige tidspunkt.
-        exercise: Beskriv hva som skjer hvis en bekreftelse mottas to ganger eller for sent.
+        goal: "React to a change after it has occurred."
+        explanation: "An event records a fact. Consumers may process it at different times."
+        exercise: "Describe what happens if a confirmation event arrives twice or arrives late."
         resources:
           - title: Microsoft · Event-driven architecture style
             url: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven
@@ -649,9 +729,9 @@ stages:
       - id: publish-subscribe
         title: Publish-Subscribe
         status: planned
-        goal: Fordel en melding til uavhengige abonnenter.
-        explanation: En formidler kan gi hvert abonnement en kopi av meldingen uten at avsenderen kjenner mottakerne.
-        exercise: La analyse og velkomstbrev abonnere hver for seg. Hva skjer når analyse stopper?
+        goal: "Distribute a message to independent subscribers."
+        explanation: "A broker can deliver a copy to each subscription without the publisher knowing the recipients."
+        exercise: "Let analytics and welcome emails subscribe independently. What happens if analytics stops?"
         resources:
           - title: Microsoft · Publisher-Subscriber pattern
             url: https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber
@@ -661,9 +741,9 @@ stages:
       - id: distributed-systems
         title: Distributed Systems
         status: planned
-        goal: Planlegg for delvise feil.
-        explanation: En tjeneste kan ha fullført en jobb selv om svaret forsvinner på nettverket.
-        exercise: Tegn et tidsavbrudd etter levering. Hvordan undersøker du utfallet før et nytt forsøk?
+        goal: "Plan for partial failures."
+        explanation: "A service may complete an operation even if its response is lost in transit."
+        exercise: "Diagram a timeout after delivery. How would you determine the outcome before retrying?"
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -672,9 +752,9 @@ stages:
       - id: client-server
         title: Client-Server
         status: planned
-        goal: Fordel arbeid mellom klient og tjener.
-        explanation: Nettleseren kan gi rask tilbakemelding. Tjeneren må selv håndheve reglene.
-        exercise: Send en tom adresse utenom skjemaet i en lokal test og sjekk svaret.
+        goal: "Divide work between client and server."
+        explanation: "The browser can give quick feedback. The server must enforce the rules itself."
+        exercise: "In a local test, send an empty address outside the form and check the response."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -683,9 +763,9 @@ stages:
       - id: peer-to-peer
         title: Peer-to-Peer
         status: planned
-        goal: Forklar hva likestilte deltakere deler.
-        explanation: Hver deltaker kan både be om og tilby data til andre.
-        exercise: Tegn tre redaktører som deler utkast direkte. Hva skjer når to endrer samme avsnitt uten nett?
+        goal: "Explain what peers share with one another."
+        explanation: "Each participant can both request and provide data."
+        exercise: "Diagram three editors sharing drafts directly. What happens if two edit the same paragraph offline?"
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -694,9 +774,9 @@ stages:
   - id: architectural-patterns
     title: Architectural Patterns
     status: planned
-    goal: Gjør en arkitekturstil konkret.
-    explanation: Et mønster kan beskrive hvordan du fordeler ansvar eller bevarer historikk.
-    exercise: Vis hvor du ville lagt en regel for avmelding og hvordan du ville vist historikken.
+    goal: "Make an architectural style concrete."
+    explanation: "A pattern can describe how to distribute responsibilities or preserve history."
+    exercise: "Show where you would place an unsubscribe rule and how you would display the history."
     resources:
       - title: Khalil Stemmler · How to Learn Software Design and Architecture
         url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -706,9 +786,9 @@ stages:
       - id: domain-driven-design
         title: Domain-Driven Design
         status: planned
-        goal: Bygg en modell rundt faglige begreper.
-        explanation: Utviklere og fagfolk utvikler et felles språk innenfor en avgrenset kontekst. Samme ord kan ha en annen betydning utenfor den.
-        exercise: Be en redaktør beskrive «publisert». Sammenlign med hva utsendingstjenesten mener.
+        goal: "Build a model around domain concepts."
+        explanation: "Developers and domain experts develop a ubiquitous language within a bounded context. The same term can mean something different elsewhere."
+        exercise: "Ask an editor what “published” means. Compare it with what the delivery service means by the term."
         resources:
           - title: Martin Fowler · Domain Driven Design
             url: https://martinfowler.com/bliki/DomainDrivenDesign.html
@@ -720,9 +800,9 @@ stages:
       - id: model-view-controller
         title: Model-View-Controller
         status: planned
-        goal: Fordel ansvar for ett skjermbilde.
-        explanation: Kontrolleren tolker handlingen, modellen håndterer tilstanden og visningen presenterer resultatet.
-        exercise: Tegn en avmelding i MVC. Hvor skal regelen ligge hvis et API også tilbyr avmelding?
+        goal: "Distribute responsibilities for one screen."
+        explanation: "The controller interprets an action, the model handles state, and the view presents the result."
+        exercise: "Diagram an unsubscribe action in MVC. Where should the rule live if an API also supports unsubscribing?"
         resources:
           - title: Martin Fowler · Patterns of Enterprise Application Architecture
             url: https://martinfowler.com/eaaCatalog/
@@ -731,9 +811,9 @@ stages:
       - id: event-sourcing
         title: Event Sourcing
         status: planned
-        goal: Gjenskap tilstand fra historikk.
-        explanation: En ordnet hendelseslogg er kilden til tilstanden. Et øyeblikksbilde kan spare arbeid ved innlasting.
-        exercise: Spill av påmelding, bekreftelse og avmelding. Finn status rett før siste hendelse.
+        goal: "Reconstruct state from history."
+        explanation: "An ordered event stream is the source of state. A snapshot can reduce the work needed to load it."
+        exercise: "Replay signup, confirmation, and unsubscribe. Find the state just before the last event."
         resources:
           - title: Martin Fowler · Event Sourcing
             url: https://martinfowler.com/eaaDev/EventSourcing.html
@@ -743,9 +823,9 @@ stages:
   - id: enterprise-patterns
     title: Enterprise Patterns
     status: planned
-    goal: Gi hver forretningsregel et tydelig hjem.
-    explanation: Når flere grensesnitt bruker de samme reglene, trenger teamet en avtale om hvor de ligger.
-    exercise: Fordel ansvar for påmelding mellom kontroller, domene og lagring. Test regelen uten skjermbilde.
+    goal: "Give every business rule a clear home."
+    explanation: "When multiple interfaces use the same rules, the team needs to agree on where those rules live."
+    exercise: "Assign signup responsibilities to the controller, domain, and storage. Test the rule without a UI."
     resources:
       - title: Khalil Stemmler · How to Learn Software Design and Architecture
         url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -757,9 +837,9 @@ stages:
       - id: validation
         title: Validation
         status: planned
-        goal: Skill feil i format fra brudd på en regel.
-        explanation: En gyldig adresse kan tilhøre en leser som allerede abonnerer.
-        exercise: Lag ett ugyldig skjema og én gyldig forespørsel som bryter en regel. Hvem oppdager hver feil?
+        goal: "Distinguish invalid input from a business rule violation."
+        explanation: "A correctly formatted address may belong to an existing subscriber."
+        exercise: "Create an invalid form submission and a valid request that violates a business rule. Which component catches each problem?"
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -768,9 +848,9 @@ stages:
       - id: entities
         title: Entities
         status: planned
-        goal: Følg samme objekt gjennom endringer.
-        explanation: Et abonnement beholder identiteten sin selv når leseren skifter adresse.
-        exercise: Bytt adressen og vis at leveringshistorikken fortsatt gjelder samme abonnement.
+        goal: "Track the same object through changes."
+        explanation: "A subscription keeps its identity when the reader changes their address."
+        exercise: "Change the address and show that delivery history still belongs to the same subscription."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -779,9 +859,9 @@ stages:
       - id: value-objects
         title: Value Objects
         status: planned
-        goal: Sammenlign etter verdi.
-        explanation: To like verdier kan brukes om hverandre. En konstruktør kan avvise ugyldige kombinasjoner.
-        exercise: Lag et tidsrom som avviser sluttdato før start. Test likhet mellom to instanser.
+        goal: "Compare objects by value."
+        explanation: "Equal values can be used interchangeably. A constructor can reject invalid combinations."
+        exercise: "Create a date range that rejects an end date before its start. Test equality between two instances."
         resources:
           - title: Martin Fowler · Value Object
             url: https://martinfowler.com/bliki/ValueObject.html
@@ -790,9 +870,19 @@ stages:
       - id: invariants
         title: Invariants
         status: planned
-        goal: Beskytt en regel ved alle endringer.
-        explanation: En invariant må gjelde etter hver gyldige operasjon, også når flere kall kommer samtidig.
-        exercise: Prøv to samtidige påmeldinger. Vis hvor en unik begrensning kan hindre duplikater.
+        goal: "I can ensure that a reader has at most one active subscription per newsletter, including during concurrent signups."
+        explanation: "An invariant must hold after every valid operation, including concurrent calls."
+        exercise: "Start two signups at the same time for the same reader and newsletter. Check the stored result, then try a different newsletter."
+        mastery:
+          theory:
+            - "I can explain why two calls can pass the same preliminary check and still create duplicates."
+          practice:
+            - "I can test that concurrent attempts produce one active subscription and that subscribing to a different newsletter is still allowed."
+          judgment:
+            - "I can compare an application-level check with a database uniqueness constraint and explain how I would handle a conflict."
+          transfer:
+            - "I can identify an invariant in an unfamiliar domain and write a test that exposes a violation during concurrent changes."
+          question: "How would you allow someone to resubscribe after unsubscribing, preserve the history, and prevent two active subscriptions?"
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
@@ -802,9 +892,9 @@ stages:
       - id: business-logic
         title: Business Logic
         status: planned
-        goal: Samle beslutninger i domenet.
-        explanation: Regelen for hvem som mottar en utgave kan være felles for forhåndsvisning og faktisk levering.
-        exercise: Lag en beslutningstabell for pause, bekreftelse og avmelding. Skriv én test per rad.
+        goal: "Keep business decisions in the domain."
+        explanation: "Preview and delivery can share the rule for who should receive an issue."
+        exercise: "Build a decision table for pause, confirmation, and unsubscribe. Write one test per row."
         resources:
           - title: Martin Fowler · Patterns of Enterprise Application Architecture
             url: https://martinfowler.com/eaaCatalog/
@@ -813,9 +903,9 @@ stages:
       - id: use-cases
         title: Use Cases
         status: planned
-        goal: Koordiner én brukerhandling.
-        explanation: Et brukstilfelle henter data, ber modellen utføre en regel og lagrer utfallet.
-        exercise: Skriv stegene i «bekreft påmelding». Hva skjer hvis lagring feiler?
+        goal: "Coordinate an individual user action."
+        explanation: "A use case retrieves data, asks the model to apply a rule, and saves the outcome."
+        exercise: "Write the steps for confirming a subscription. What happens if saving fails?"
         resources:
           - title: Robert C. Martin · The Clean Architecture
             url: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
@@ -824,9 +914,9 @@ stages:
       - id: domain-events
         title: Domain Events
         status: planned
-        goal: Gjør en viktig endring synlig.
-        explanation: En domenehendelse gir andre deler av systemet beskjed om noe som allerede har skjedd.
-        exercise: Beskriv SubscriptionConfirmed med minst mulig data. Når er det trygt å varsle andre?
+        goal: "Make an important domain change visible."
+        explanation: "A domain event tells other parts of the system about something that has already happened."
+        exercise: "Describe SubscriptionConfirmed with the smallest useful payload. When is it safe to notify consumers?"
         resources:
           - title: Martin Fowler · Domain Event
             url: https://martinfowler.com/eaaDev/DomainEvent.html
@@ -836,9 +926,9 @@ stages:
       - id: complex-queries
         title: Complex Queries
         status: planned
-        goal: Tilpass lesing til spørsmålet.
-        explanation: En rapport kan hente et aggregert resultat direkte uten å bygge hvert abonnement som objekt.
-        exercise: Lag en spørring for aktive lesere per brev og test et brev uten abonnenter.
+        goal: "Shape reads around the question they answer."
+        explanation: "A report can retrieve an aggregate directly without constructing an object for every subscription."
+        exercise: "Query active readers per newsletter and test a newsletter with no subscribers."
         resources:
           - title: Martin Fowler · Patterns of Enterprise Application Architecture
             url: https://martinfowler.com/eaaCatalog/
@@ -847,9 +937,9 @@ stages:
       - id: object-relational-mapping
         title: Object-Relational Mapping
         status: planned
-        goal: Skill lagringsstruktur fra fagmodell.
-        explanation: En ORM oversetter mellom objekter og tabeller. Den avgjør ikke hvor reglene bør ligge.
-        exercise: Skisser hvordan et tidsrom lagres i to kolonner. Hva skjer ved ugyldige data?
+        goal: "Separate storage structure from the domain model."
+        explanation: "An ORM maps objects to tables. The domain still needs an explicit home for its rules."
+        exercise: "Sketch how to store a date range in two columns. What happens if the stored values are invalid?"
         resources:
           - title: Martin Fowler · Patterns of Enterprise Application Architecture
             url: https://martinfowler.com/eaaCatalog/
@@ -858,9 +948,9 @@ stages:
       - id: repository
         title: Repository
         status: planned
-        goal: Gi domenekoden et avgrenset grensesnitt mot lageret.
-        explanation: Et repository kan skjule hvordan en modell hentes og lagres.
-        exercise: Lag et minnelager og et databaselager. Kjør samme kontraktstest mot begge.
+        goal: "Give domain code a focused interface to persistence."
+        explanation: "A repository can hide how a model is loaded and saved."
+        exercise: "Build in-memory and database repositories. Run the same contract test against both."
         resources:
           - title: Martin Fowler · Patterns of Enterprise Application Architecture
             url: https://martinfowler.com/eaaCatalog/

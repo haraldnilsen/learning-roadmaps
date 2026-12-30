@@ -1,65 +1,74 @@
-# Learning roadmaps
+# Learning Roadmaps
 
-[UX Design](https://haraldnilsen.github.io/learning-roadmaps/?kart=ux-design) · [Software Design](https://haraldnilsen.github.io/learning-roadmaps/?kart=software-design)
+[UX Design](https://haraldnilsen.github.io/learning-roadmaps/?map=ux-design) · [Software Design](https://haraldnilsen.github.io/learning-roadmaps/?map=software-design)
 
-Velg et emne i kartet for å se læringsmål, en øvelse og lesestoff. Du kan bytte kart øverst på siden.
+Select a topic to see its learning goal, an exercise, and resources. Switch roadmaps at the top of the page.
 
 ## UX Design
 
-Undersøk hva leserne trenger, tegn en påmelding til et nyhetsbrev og test om folk forstår hva de får. De åtte stegene forenkler [UX-kartet fra roadmap.sh](https://roadmap.sh/ux-design) og bruker blant annet veiledere fra Nielsen Norman Group, GOV.UK og W3C.
+Investigate what readers need, design a newsletter signup flow, and test whether readers understand what they will receive. The eight stages simplify the [UX roadmap on roadmap.sh](https://roadmap.sh/ux-design) and draw on guidance from Nielsen Norman Group, GOV.UK, and W3C.
 
-[Se læringsstatus for UX Design](https://haraldnilsen.github.io/learning-roadmaps/ux-design.svg) · [Rediger emnene](roadmaps/ux-design.yaml)
+[View UX Design progress](https://haraldnilsen.github.io/learning-roadmaps/ux-design.svg) · [Edit UX Design topics](roadmaps/ux-design.yaml)
 
 ## Software Design
 
-Følg [Khalil Stemmlers ni steg](https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/) fra lesbar kode til arkitektur. Du øver blant annet på å håndtere doble påmeldinger og bytte e-postleverandør uten å endre reglene for hvem som får brevet.
+Follow [Khalil Stemmler's nine stages](https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/) from readable code to architecture. Practice handling duplicate signups and switching email providers while preserving recipient eligibility rules.
 
-[Se læringsstatus for Software Design](https://haraldnilsen.github.io/learning-roadmaps/software-design.svg) · [Rediger emnene](roadmaps/software-design.yaml)
+[View Software Design progress](https://haraldnilsen.github.io/learning-roadmaps/software-design.svg) · [Edit Software Design topics](roadmaps/software-design.yaml)
 
-## Publisering
+## Publishing and local preview
 
-Repoet og nettsiden er offentlige. Alle kan lese notatene og Git-historikken. Bruk fiktive eksempler når du lærer av arbeid som ikke kan deles.
+The repository and website are public. Anyone can read the notes and Git history. Use fictional examples when learning from work you cannot share.
 
-Når du pusher til `main`, bygger GitHub Actions nettsiden og ett SVG-bilde per kart i [kartlisten](roadmaps/index.ts). Følg [publiseringen](https://github.com/haraldnilsen/learning-roadmaps/actions/workflows/publish.yml) hvis endringene ikke vises.
+When you push to `main`, GitHub Actions builds the website and an SVG for each roadmap in the [roadmap index](roadmaps/index.ts). Check the [publishing workflow](https://github.com/haraldnilsen/learning-roadmaps/actions/workflows/publish.yml) if changes do not appear.
 
-Kjør disse kommandoene fra roten av repoet med Bun 1.3.1 for å lage samme bygg lokalt.
+Build the site locally from the repository root with Bun 1.3.1, then serve it on your machine.
 
 ```sh
 bun build viewer/index.html --outdir dist
 bun scripts/generate-svg.ts
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Se [backloggen](docs/backlog.md) for planen om privat tilgang.
+Open [UX Design locally](http://127.0.0.1:8000/?map=ux-design). Press Ctrl+C in Terminal to stop the server.
 
-## Bruk kartet i en arbeidsøkt
+See the [backlog](docs/backlog.md) for the plan to restrict access.
 
-Codex og Claude Code deler [instruksjoner for læringsøkter](AGENTS.md). Når du jobber i et annet repo, oppgi stien til kartet. Her er et eksempel fra en Mac med repoet i `~/Documents/dev/personlig/`.
+## Use a roadmap in a learning session
 
-> Les ~/Documents/dev/personlig/learning-roadmaps/AGENTS.md og bruk læringskartene der. Jeg jobber med doble påmeldinger. Velg ett konsept jeg kan øve på. La meg foreslå løsningen først.
+Codex and Claude Code share the [learning session instructions](AGENTS.md). When you work in another repository, provide the path to the roadmaps. These examples assume a local clone under `~/Documents/dev/personlig/`.
 
-Hvis du allerede vet hva du vil lære, kan du velge emne selv.
+> Read ~/Documents/dev/personlig/learning-roadmaps/AGENTS.md and use the roadmaps there. I am working on duplicate signups. Pick one concept to practice and let me propose a solution first.
 
-> Jeg vil øve på Invariants. Hjelp meg å finne et tilfelle der løsningen min kan svikte.
+If you already know what you want to practice, choose a topic yourself.
 
-Når du er ferdig, kan du be agenten oppsummere.
+> I want to practice Invariants. Help me find a case where my solution would fail.
 
-> Hva har jeg vist at jeg forstår? Foreslå et kort notat og vis hva du vil endre i kartet før du lagrer.
+At the end of the session, you can ask the agent to summarize.
 
-Agenten trenger lesetilgang til læringsrepoet for å slå opp emner og skrivetilgang for å lagre. Hvis du jobber på en annen maskin, bruk stien til klonen der.
+> What did I demonstrate? Draft a short note and show me the roadmap changes you propose before saving them.
 
-Søk etter `status: learning` for å finne igjen det du øver på. Bruk `planned` for det du vil lære og `understood` når du kan forklare valget og vise et eksempel. Hvert emne har egen status. Lagre endringer med Git og push for å se dem på andre enheter.
+The agent needs read access to find topics and write access to save changes. On another computer, point it to the clone on that device.
 
-## Rediger et kart
+Search for `status: learning` to find topics you are practicing. Use `planned` for topics you want to learn. Set `understood` once you have demonstrated all the criteria, answered the interview question, and confirmed mastery yourself. Each topic has its own status. Commit and push changes to see them on other devices.
 
-Hver YAML-fil i `roadmaps/` beskriver ett fag. Legg nye kart til i [kartlisten](roadmaps/index.ts) og lenk til dem øverst her med `?kart=<id>`. Les `stages` i rekkefølge. Legg underemner i `children` under emnet de tilhører. Du kan fortsette med flere nivåer. Hovedstegene hører til selve kartet.
+## Edit a roadmap
 
-Gi hvert emne en unik, stabil `id`. Bruk `prerequisites` for å vise til tidligere emner du trenger å forstå. [Skjemaet](schemas/roadmap.schema.json) kontrollerer felter og struktur. Sjekk selv at ID-er er unike og at referansene finnes.
+Each YAML file under `roadmaps/` describes one subject. Register new roadmaps in the [roadmap index](roadmaps/index.ts) and link to them here with `?map=<id>`. Put `stages` in learning order and add subtopics to the relevant topic's `children`. The structure supports additional levels.
 
-Under `resources` legger du inn tittel og HTTPS-lenke. Du kan også knytte et emne til prosjekter og [egne notater](notes/README.md). Eksempel på valgfrie felt i et emne følger under.
+Give each topic a unique, stable `id`. Use `prerequisites` to reference earlier topics. The [schema](schemas/roadmap.schema.json) checks the fields and structure. Check ID uniqueness and references separately.
+
+Under `resources`, provide a title and an HTTPS link. You can also connect a topic to projects and [your own notes](notes/README.md). A topic can include these optional fields.
 
 ```yaml
-projects: [nyhetsbrev]
+projects: [newsletter]
 notes: notes/unique-constraints.md
 ```
 
-Bruk prosjektnavn som tåler å bli delt. Hold interne opplysninger og hemmeligheter utenfor kartet.
+Use project names you can share publicly. Keep internal information, secrets, and personal data out of the roadmaps.
+
+## How do I know I have mastered a topic?
+
+Open any UX Design topic, or open Clean Code or Invariants in Software Design, to try the mastery checklist. Agree on a deadline when you start. You can consult documentation during assessment and complete the task independently. If you want to check what you remember, try a new variant in about 14 days.
+
+Checks are saved in this browser on this device. Clearing site data removes them. Confirm mastery separately to update the topic status. See the [mastery rollout plan](docs/mestring.md) for the remaining topics.

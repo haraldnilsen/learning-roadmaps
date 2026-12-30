@@ -262,3 +262,33 @@ main {
 main:active {
   cursor: grabbing;
 }
+fieldset {
+  min-width: 0;
+  margin: 20px 0 0;
+  padding: 8px 14px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+}
+legend {
+  font-weight: 700;
+  padding: 0 6px;
+  background: var(--mint);
+}
+fieldset strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 15px;
+}
+fieldset label {
+  display: flex;
+  gap: 10px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+fieldset input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: #17654e;
+}

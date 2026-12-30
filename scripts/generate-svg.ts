@@ -40,10 +40,10 @@ for (const roadmap of roadmaps) {
   }
   await Bun.write(
     `dist/${roadmap.id}.svg`,
-    `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="${y}" viewBox="0 0 560 ${y}" font-family="system-ui,sans-serif" font-size="17" fill="#213042">
+    `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="560" height="${y}" viewBox="0 0 560 ${y}" font-family="system-ui,sans-serif" font-size="17" fill="#213042">
 <title>${escapeText(roadmap.title)}</title>
 <rect width="560" height="${y}" fill="#fffcf1"/>
-<text x="22" y="38" font-size="16">${escapeText(roadmap.title)}　○ Vil lære　 ◐ Øver på　 ✓ Kan forklare</text>
+<text x="22" y="38" font-size="16">${escapeText(roadmap.title)}　○ Planned　 ◐ Practicing　 ✓ Mastered</text>
 ${shapes.join("\n")}
 </svg>`,
   );
