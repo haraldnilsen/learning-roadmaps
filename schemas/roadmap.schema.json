@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "stages"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/topic"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  },
+  "definitions": {
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "status",
+        "goal",
+        "explanation",
+        "exercise",
+        "resources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": ["planned", "learning", "understood"]
+        },
+        "goal": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "explanation": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "exercise": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "url"],
+            "properties": {
+              "title": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://[^\\s]+$"
+              }
+            }
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string",
+          "pattern": "^notes/[a-z0-9-]+\\.md$"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/topic"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      }
+    }
+  }
+}
