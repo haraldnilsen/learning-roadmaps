@@ -1,6 +1,6 @@
 # Learning roadmaps
 
-[Åpne kartet for System Design](roadmaps/system-design.yaml). Du skal tegne en nyhetsbrevtjeneste og følge en påmelding fra første klikk til e-posten er sendt.
+[Åpne det interaktive kartet for System Design](https://haraldnilsen.github.io/learning-roadmaps/). Du skal tegne en nyhetsbrevtjeneste og følge en påmelding fra første klikk til e-posten er sendt.
 
 | Steg                 | Spørsmål du skal kunne svare på                 |
 | -------------------- | ----------------------------------------------- |
@@ -9,6 +9,23 @@
 | 3. Data Modeling     | Hva hindrer doble abonnementer?                 |
 | 4. Request Flow      | Hva kan vente til leseren har fått svar?        |
 | 5. Failure Recovery  | Hva gjør vi når e-postleverandøren ikke svarer? |
+
+[![System Design med læringsstatus](https://haraldnilsen.github.io/learning-roadmaps/system-design.svg)](https://haraldnilsen.github.io/learning-roadmaps/)
+
+## Publisering
+
+Repoet og nettsiden er offentlige. Alle kan lese notatene og Git-historikken. Bruk fiktive eksempler når du lærer av arbeid som ikke kan deles.
+
+Når du pusher til `main`, bygger GitHub Actions nettsiden og SVG-bildet fra [system-design.yaml](roadmaps/system-design.yaml). Følg [publiseringen](https://github.com/haraldnilsen/learning-roadmaps/actions/workflows/publish.yml) hvis endringene ikke vises.
+
+Kjør disse kommandoene fra roten av repoet med Bun 1.3.1 for å lage samme bygg lokalt.
+
+```sh
+bun build viewer/index.html --outdir dist
+bun scripts/generate-svg.ts
+```
+
+Se [backloggen](docs/backlog.md) for planen om privat tilgang.
 
 ## Bruk kartet i en arbeidsøkt
 
