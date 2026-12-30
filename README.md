@@ -2,7 +2,7 @@
 
 [UX Design](https://haraldnilsen.github.io/learning-roadmaps/?map=ux-design) · [Software Design](https://haraldnilsen.github.io/learning-roadmaps/?map=software-design) · [System Architecture](https://haraldnilsen.github.io/learning-roadmaps/?map=system-architecture)
 
-Select a topic to see its learning goal, importance, an exercise, and resources. Switch roadmaps at the top of the page.
+Select a topic to see its learning goal, importance, an exercise, and resources. Switch roadmaps at the top of the page. Each roadmap and SVG shows the percentage of all stages and subtopics marked `understood`. Practicing and local mastery checklist ticks do not count as mastered until you confirm the topic status.
 
 ## Learning direction and priority
 

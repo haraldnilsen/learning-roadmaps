@@ -1,4 +1,4 @@
-import { roadmaps, totalHours } from "../roadmaps";
+import { roadmaps, roadmapProgress, totalHours } from "../roadmaps";
 
 const params = new URLSearchParams(location.search);
 const selected = params.get("map") ?? params.get("kart");
@@ -87,11 +87,16 @@ append(
   document.querySelector("h1"),
   totalHours(roadmap.stages) + " h total",
 );
-document.querySelector("output").textContent =
-  entries.filter((e) => e.topic.status !== "understood").length +
+const progress = roadmapProgress(roadmap.stages);
+el("progress").max = progress.total || 1;
+el("progress").value = progress.mastered;
+el("progress-summary").textContent =
+  progress.mastered +
   " of " +
-  entries.length +
-  " remaining";
+  progress.total +
+  " mastered · " +
+  progress.percent +
+  "%";
 
 const checks = new Map();
 function showMastery(parent, topic) {

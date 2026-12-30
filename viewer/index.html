@@ -23,7 +23,11 @@
     <div class="legend">
       <span>Planned</span><span>Practicing</span><span>Mastered</span>
       <p class="importance-key">Importance 1–5 · 5 essential</p>
-      <output></output>
+      <div class="roadmap-progress">
+        <label for="progress">Roadmap progress</label>
+        <output id="progress-summary"></output>
+        <progress id="progress" max="1" value="0" aria-describedby="progress-summary"></progress>
+      </div>
     </div>
     <main aria-label="Learning Roadmaps">
       <div id="map"><svg aria-hidden="true"></svg></div>

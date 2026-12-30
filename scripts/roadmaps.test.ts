@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { roadmaps, totalHours } from "../roadmaps";
+import { roadmaps, roadmapProgress, totalHours } from "../roadmaps";
 
 type Topic = {
   id: string;
@@ -43,3 +43,22 @@ for (const roadmap of roadmaps) {
     },
   );
 }
+
+
+test("progress counts nested topics independently and only confirmed mastery", () => {
+  expect(roadmapProgress([
+    { status: "planned", children: [
+      { status: "understood" },
+      { status: "learning", children: [{ status: "understood" }] },
+    ] },
+    { status: "understood", children: [{ status: "planned" }] },
+  ])).toEqual({ mastered: 3, total: 6, percent: 50 });
+});
+
+test("progress handles empty, incomplete and fully mastered maps", () => {
+  expect(roadmapProgress([])).toEqual({ mastered: 0, total: 0, percent: 0 });
+  expect(roadmapProgress([{ status: "learning" }])).toEqual({ mastered: 0, total: 1, percent: 0 });
+  expect(roadmapProgress([{ status: "understood" }])).toEqual({ mastered: 1, total: 1, percent: 100 });
+  const almostDone = Array.from({ length: 300 }, () => ({ status: "understood" as const }));
+  expect(roadmapProgress([...almostDone, { status: "planned" }]).percent).toBe(99);
+});
