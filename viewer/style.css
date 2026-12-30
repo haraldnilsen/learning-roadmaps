@@ -1,0 +1,250 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #213042;
+  --paper: #fffcf1;
+  --yellow: #ffdf71;
+  --blue: #bbdfff;
+  --mint: #a9e9bf;
+  --rust: #ad432e;
+  --pen:
+    "Chalkboard SE", "Comic Sans MS", "Segoe Print", ui-rounded, system-ui,
+    sans-serif;
+  color: var(--ink);
+  font: 16px/1.45 system-ui;
+  background: var(--paper);
+}
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+header,
+.legend,
+footer,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+header,
+.legend {
+  padding: 12px max(16px, calc((100% - 980px) / 2));
+  justify-content: space-between;
+}
+small {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--rust);
+  letter-spacing: 1.2px;
+}
+h1,
+h2 {
+  font: 700 30px/1.2 var(--pen);
+  margin: 3px 0;
+  letter-spacing: -1px;
+}
+button {
+  color: inherit;
+  font: 600 14px system-ui;
+  border: 1.5px solid;
+  border-radius: 9px;
+  background: #fffef9;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  padding: 6px 12px;
+}
+.tools button:not(#fit),
+form button {
+  font-size: 22px;
+}
+button:hover:enabled {
+  box-shadow: 2px 3px var(--ink);
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #285dc9;
+  outline-offset: 4px;
+}
+.legend {
+  font-size: 13px;
+  justify-content: flex-start;
+  gap: 14px;
+  padding-block: 8px;
+  border-block: 1px solid #ddd9ca;
+}
+.legend span:before {
+  display: inline-block;
+  content: "";
+  width: 14px;
+  height: 10px;
+  background: white;
+  border: 1.4px solid var(--ink);
+  transform: rotate(-5deg);
+  margin-right: 5px;
+}
+.legend span:nth-child(2):before {
+  background: var(--blue);
+}
+.legend span:nth-child(3):before {
+  background: var(--mint);
+}
+output {
+  margin-left: auto;
+  font-weight: 600;
+}
+main {
+  overflow: auto;
+  flex: 1;
+  background: radial-gradient(#dad7ca 0.85px, transparent 1px) 0 0 / 18px 18px;
+}
+#map {
+  position: relative;
+  margin: auto;
+  isolation: isolate;
+}
+svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.branch {
+  stroke-width: 1.8;
+  stroke-dasharray: 5 5;
+}
+.node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font: 600 17px/1.14 var(--pen);
+  border: 2px solid;
+  border-radius: 6px 12px 5px 10px / 10px 5px 9px 4px;
+  box-shadow: 2px 3px var(--ink);
+  transform: rotate(var(--tilt));
+  overflow-wrap: anywhere;
+  padding: 5px 9px;
+}
+.node.stage {
+  font-size: 21px;
+  background: var(--yellow);
+}
+.node.learning {
+  background: var(--blue);
+}
+.node.understood {
+  background: var(--mint);
+}
+.node:hover:enabled {
+  transform: rotate(0) translateY(-2px);
+  box-shadow: 3px 5px var(--ink);
+}
+.node small {
+  position: absolute;
+  left: 1px;
+  top: -24px;
+  font: 700 13px system-ui;
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+.node b {
+  position: absolute;
+  right: -9px;
+  top: -10px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  font: 16px/23px system-ui;
+  width: 23px;
+}
+dialog {
+  width: min(480px, 94vw);
+  padding: 24px;
+  background: var(--paper);
+  color: inherit;
+  border: 2px solid;
+  border-radius: 16px;
+  box-shadow: 5px 6px var(--ink);
+  max-height: 88dvh;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #192b3f77;
+}
+form {
+  float: right;
+}
+h3 {
+  font-size: 15px;
+  margin: 18px 0 4px;
+}
+p {
+  margin: 6px 0;
+}
+a,
+.link {
+  color: #174f8b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: block;
+  padding: 6px 0;
+  text-align: left;
+}
+.link {
+  border: 0;
+  background: none;
+  min-height: 36px;
+}
+footer {
+  justify-content: space-between;
+  margin-top: 20px;
+}
+#next {
+  background: var(--yellow);
+}
+@media (max-width: 580px) {
+  header {
+    padding-block: 8px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  .legend {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .node {
+    font-size: 15px;
+  }
+  .node.stage {
+    font-size: 18px;
+  }
+  output {
+    margin-left: 0;
+  }
+}
+main {
+  cursor: grab;
+  user-select: none;
+}
+main:active {
+  cursor: grabbing;
+}

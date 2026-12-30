@@ -1,0 +1,302 @@
+import roadmap from "../roadmaps/system-design.yaml";
+
+const el = (id) => document.getElementById(id);
+const viewport = document.querySelector("main");
+const sheet = el("map");
+const svg = sheet.querySelector("svg");
+const dialog = document.querySelector("dialog");
+const labels = {
+  planned: "Vil lære",
+  learning: "Øver på",
+  understood: "Kan forklare",
+};
+const entries = [];
+const byId = new Map();
+function append(tag, parent, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function register(topic, parent, stage) {
+  const index = entries.length;
+  const button = append("button", sheet, topic.title);
+  const entry = { topic, parent, stage, button, index };
+  entries.push(entry);
+  byId.set(topic.id, entry);
+  button.className = "node " + topic.status;
+  button.style.setProperty("--tilt", (((index * 7) % 5) - 2) * 0.65 + "deg");
+  button.setAttribute("aria-label", topic.title + ", " + labels[topic.status]);
+  if (!parent) {
+    button.classList.add("stage");
+    append("small", button, "STEG " + String(stage + 1).padStart(2, "0"));
+  }
+  if (topic.status !== "planned")
+    append("b", button, topic.status === "learning" ? "◐" : "✓");
+  button.onclick = () => openTopic(entry);
+  entry.children = (topic.children || []).map((child) =>
+    register(child, entry, stage),
+  );
+  return entry;
+}
+const stages = roadmap.stages.map((topic, i) => register(topic, null, i));
+document.title = roadmap.title + " · Læringskart";
+document.querySelector("h1").textContent = roadmap.title;
+document.querySelector("output").textContent =
+  entries.filter((e) => e.topic.status !== "understood").length +
+  " av " +
+  entries.length +
+  " gjenstår";
+
+function openTopic(entry) {
+  const { topic, parent, index, stage } = entry;
+  el("trail").textContent =
+    "Steg " +
+    (stage + 1) +
+    (parent ? " / " + parent.topic.title : "") +
+    " · " +
+    labels[topic.status];
+  el("topic").textContent = topic.title;
+  const details = el("details");
+  details.replaceChildren();
+  function section(title, text) {
+    append("h3", details, title);
+    append("p", details, text);
+  }
+  function link(title, url) {
+    const a = append("a", details, title + " ↗");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  }
+  section("Læringsmål", topic.goal);
+  append("p", details, topic.explanation);
+  section("Prøv selv", topic.exercise);
+  if (topic.prerequisites?.length) {
+    append("h3", details, "Forkunnskaper");
+    for (const id of topic.prerequisites) {
+      const target = byId.get(id);
+      if (!target) {
+        append("p", details, "Ukjent emne: " + id);
+        continue;
+      }
+      const jump = append("button", details, target.topic.title);
+      jump.className = "link";
+      jump.onclick = () => openTopic(target);
+    }
+  }
+  append("h3", details, "Læringsressurser");
+  for (const resource of topic.resources)
+    if (resource.url.startsWith("https://")) link(resource.title, resource.url);
+  if (topic.projects?.length) section("Prosjekter", topic.projects.join(", "));
+  if (topic.notes)
+    link(
+      "Eget notat på GitHub",
+      "https://github.com/haraldnilsen/learning-roadmaps/blob/main/" +
+        topic.notes,
+    );
+  el("prev").disabled = index === 0;
+  el("next").disabled = index === entries.length - 1;
+  el("prev").onclick = () => openTopic(entries[index - 1]);
+  el("next").onclick = () => openTopic(entries[index + 1]);
+  dialog.onclose = () => entry.button.focus({ preventScroll: true });
+  entry.button.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  dialog.querySelector("form button").focus();
+}
+dialog.onclick = (e) => {
+  const rect = dialog.getBoundingClientRect();
+  if (
+    e.target === dialog &&
+    (e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom)
+  )
+    dialog.close();
+};
+
+function line(d, branch = false) {
+  const p = document.createElementNS(svg.namespaceURI, "path");
+  p.setAttribute("d", d);
+  if (branch) p.setAttribute("class", "branch");
+  svg.append(p);
+}
+function place(entry, x, y, width, height) {
+  Object.assign(entry, { x, y, width, height });
+  Object.assign(entry.button.style, {
+    left: x - width / 2 + "px",
+    top: y - height / 2 + "px",
+    width: width + "px",
+    height: height + "px",
+  });
+}
+let width,
+  height,
+  scale = 1;
+function layout() {
+  svg.replaceChildren();
+  const narrow =
+    viewport.clientWidth < 680 || entries.some((e) => e.parent?.parent);
+  width = narrow ? 340 : 860;
+  let top = 0;
+  for (const stage of stages) {
+    const sign = stage.stage % 2 ? -1 : 1;
+    const children = stage.children;
+    const rows = Math.max(1, Math.ceil(children.length / 2));
+    const y = top + (narrow ? 67 : Math.max(98, rows * 43 + 24));
+    const x = narrow ? 166 : 430 - sign * 42;
+    place(stage, x, y, narrow ? 215 : 224, 70);
+    let bottom = y + 35;
+    function branches(entry, depth) {
+      entry.children.forEach((child, i) => {
+        const side = i % 2 === 0 ? -sign : sign;
+        const cx = narrow ? 199 + Math.min(depth, 2) * 9 : x + side * 273;
+        const cy = narrow
+          ? bottom + 86
+          : y +
+            (Math.floor(i / 2) - (Math.ceil(children.length / 2) - 1) / 2) * 86;
+        place(child, cx, cy, narrow ? 214 : 204, 64);
+        if (narrow) {
+          const elbow = 68 + Math.min(depth, 4) * 9;
+          line(
+            "M" +
+              entry.x +
+              " " +
+              entry.y +
+              " H" +
+              elbow +
+              " V" +
+              cy +
+              " H" +
+              cx,
+            true,
+          );
+        } else {
+          line(
+            "M" +
+              x +
+              " " +
+              y +
+              " Q" +
+              (x + side * 154) +
+              " " +
+              y +
+              " " +
+              cx +
+              " " +
+              cy,
+            true,
+          );
+        }
+        bottom = Math.max(bottom, cy + 32);
+        branches(child, depth + 1);
+      });
+    }
+    branches(stage, 0);
+    const prev = stages[stage.stage - 1];
+    if (prev) {
+      const end = y - 43;
+      const start = prev.y + 39;
+      if (narrow)
+        line(
+          "M" +
+            prev.x +
+            " " +
+            start +
+            " Q28 " +
+            start +
+            " 28 " +
+            (start + 42) +
+            " V" +
+            (end - 36) +
+            " Q28 " +
+            (end - 12) +
+            " " +
+            (x - 16) +
+            " " +
+            (end - 12) +
+            " L" +
+            x +
+            " " +
+            end +
+            " m-13 -1 l13 1 -4 -12",
+        );
+      else
+        line(
+          "M" +
+            prev.x +
+            " " +
+            start +
+            " C" +
+            (prev.x + sign * 45) +
+            " " +
+            (start + 53) +
+            " " +
+            (x - sign * 24) +
+            " " +
+            (end - 52) +
+            " " +
+            x +
+            " " +
+            end +
+            " m-9 -10 l9 10 7 -12",
+        );
+    }
+    top = bottom + (narrow ? 32 : 48);
+  }
+  height = top + 12;
+  sheet.style.width = width + "px";
+  sheet.style.height = height + "px";
+  zoom(Math.min(1, viewport.clientWidth / width));
+}
+function zoom(value) {
+  const next = Math.min(2.5, Math.max(0.15, value));
+  const ratio = next / scale;
+  const cx =
+    width * scale <= viewport.clientWidth
+      ? (width * next) / 2
+      : (viewport.scrollLeft + viewport.clientWidth / 2) * ratio;
+  const cy = (viewport.scrollTop + viewport.clientHeight / 2) * ratio;
+  scale = next;
+  sheet.style.zoom = scale;
+  viewport.scrollLeft = cx - viewport.clientWidth / 2;
+  viewport.scrollTop = cy - viewport.clientHeight / 2;
+  el("more").disabled = scale >= 2.5;
+  el("less").disabled = scale <= 0.15;
+}
+el("more").onclick = () => zoom(scale * 1.25);
+el("less").onclick = () => zoom(scale / 1.25);
+el("fit").onclick = () =>
+  zoom(Math.min(viewport.clientWidth / width, viewport.clientHeight / height));
+layout();
+let lastWidth = viewport.clientWidth;
+window.addEventListener("resize", () => {
+  if (viewport.clientWidth !== lastWidth) {
+    layout();
+    lastWidth = viewport.clientWidth;
+  }
+});
+
+let drag;
+viewport.addEventListener("pointerdown", (event) => {
+  if (
+    event.pointerType !== "mouse" ||
+    event.button !== 0 ||
+    event.target.closest("button")
+  )
+    return;
+  viewport.setPointerCapture(event.pointerId);
+  drag = {
+    x: event.clientX + viewport.scrollLeft,
+    y: event.clientY + viewport.scrollTop,
+  };
+});
+viewport.addEventListener("pointermove", (event) => {
+  if (!drag) return;
+  viewport.scrollTo(drag.x - event.clientX, drag.y - event.clientY);
+});
+viewport.addEventListener("lostpointercapture", () => {
+  drag = null;
+});
