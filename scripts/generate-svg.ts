@@ -1,9 +1,11 @@
-import { roadmaps } from "../roadmaps";
+import { roadmaps, totalHours } from "../roadmaps";
 
 type Topic = {
   title: string;
   status: "planned" | "learning" | "understood";
   importance: number;
+  level: string;
+  hours: number;
   children?: Topic[];
 };
 
@@ -16,7 +18,14 @@ const escapeText = (value: string) =>
 for (const roadmap of roadmaps) {
   const shapes: string[] = [];
   const marks = { planned: "○", learning: "◐", understood: "✓" };
-  let y = 85;
+  const description: string[] = [];
+  for (const word of roadmap.description.split(" ")) {
+    const line = description.at(-1);
+    if (!line || line.length + word.length >= 78) description.push(word);
+    else description[description.length - 1] += " " + word;
+  }
+  const legendY = 70 + description.length * 21;
+  let y = legendY + 22;
 
   function draw(topic: Topic, depth: number, parentY: number) {
     const x = 22 + depth * 32;
@@ -32,7 +41,7 @@ for (const roadmap of roadmaps) {
       );
     shapes.push(`<rect x="${x}" y="${row}" width="${676 - x}" height="40" rx="7" fill="${fill}" stroke="#213042" stroke-width="2"/>
   <text x="${x + 12}" y="${row + 26}" font-weight="${depth ? 400 : 700}">${marks[topic.status]} ${escapeText(topic.title)}</text>
-  <text x="660" y="${row + 25}" text-anchor="end" font-size="13" font-weight="600">Importance ${topic.importance}/5</text>`);
+  <text x="660" y="${row + 25}" text-anchor="end" font-size="13" font-weight="600">${topic.level} · ${topic.hours} h · ${topic.importance}/5</text>`);
     y += 50;
     for (const child of topic.children ?? []) draw(child, depth + 1, row);
   }
@@ -46,7 +55,9 @@ for (const roadmap of roadmaps) {
 <title>${escapeText(roadmap.title)}</title>
 <rect width="700" height="${y}" fill="#fffcf1"/>
 <text x="22" y="32" font-size="20" font-weight="700">${escapeText(roadmap.title)}</text>
-<text x="22" y="60" font-size="14">○ Planned · ◐ Practicing · ✓ Mastered · Importance: 1 optional – 5 essential</text>
+<text x="660" y="32" text-anchor="end" font-weight="600">${totalHours(roadmap.stages)} h total</text>
+${description.map((line, i) => `<text x="22" y="${58 + i * 21}" font-size="14">${escapeText(line)}</text>`).join("\n")}
+<text x="22" y="${legendY}" font-size="14">○ Planned · ◐ Practicing · ✓ Mastered · Importance: 1 optional – 5 essential</text>
 ${shapes.join("\n")}
 </svg>`,
   );

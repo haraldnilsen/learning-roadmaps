@@ -297,6 +297,28 @@ fieldset input {
   accent-color: #17654e;
 }
 
+header > div:first-child {
+  flex: 1 1 480px;
+}
+#description {
+  max-width: 72ch;
+  margin: 4px 0;
+  font-size: 14px;
+}
+h1 span {
+  display: inline-block;
+  margin-left: 12px;
+  font: 650 15px system-ui;
+  color: var(--rust);
+  letter-spacing: 0;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 550 12px system-ui;
+  white-space: nowrap;
+}
 .node-title {
   max-width: 100%;
 }

@@ -26,15 +26,31 @@ Choose the highest-value relevant topic whose prerequisites you can explain or a
 
 Own domain definitions, user experience choices, quality requirements, trade-offs and acceptance criteria. Use AI to propose alternatives, implement agreed details, write tests and challenge decisions. Assess mastery independently.
 
+## Planning your time
+
+Allow about 149 hours for one pass through all three maps. Each estimate covers a short reading, the exercise and a self-check in a familiar TypeScript project. Reuse the same fictional newsletter service. Setup, finding test participants and later repetition take extra time.
+
+| Roadmap | Topics including stages | Hours | Importance counts, 1 to 5 |
+| --- | ---: | ---: | --- |
+| Software Design | 28 | 48 | 2 / 7 / 10 / 7 / 2 |
+| UX Design | 19 | 29.5 | 1 / 5 / 7 / 5 / 1 |
+| System Architecture | 30 | 71.5 | 2 / 7 / 12 / 7 / 2 |
+
+The five ratings approximate a bell curve within each map. Frequent tasks and mistakes that can expose data or corrupt records get priority. Save specialized techniques for a project that needs them. For example, practice testing a repeated request before studying queue recovery.
+
+Beginner exercises focus on one change you can inspect directly. Intermediate exercises combine skills or require choosing between alternatives. Advanced exercises involve competing writes, partial failures or trade-offs across system boundaries.
+
+Each card shows its own time. Read the stage goal first and use the stage exercise to check your work after the subtopics. Open the stage to see the combined hours. For example, Clean Code takes 2 hours for its own exercise and 10 hours for its subtopics.
+
 ## UX Design
 
-Investigate what readers need, design a newsletter signup flow, and test whether readers understand what they will receive. The eight stages simplify the [UX roadmap on roadmap.sh](https://roadmap.sh/ux-design) and draw on guidance from Nielsen Norman Group, GOV.UK, and W3C.
+Investigate what readers need, design a newsletter signup flow, and test whether readers understand what they will receive. The six stages adapt the [UX roadmap on roadmap.sh](https://roadmap.sh/ux-design) and draw on guidance from Nielsen Norman Group, GOV.UK, and W3C.
 
 [View UX Design progress](https://haraldnilsen.github.io/learning-roadmaps/ux-design.svg) · [Edit UX Design topics](roadmaps/ux-design.yaml)
 
 ## Software Design
 
-Follow [Khalil Stemmler's nine stages](https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/) from readable code to architecture. Practice handling duplicate signups and switching email providers while preserving recipient eligibility rules.
+Work through four stages adapted from [Khalil Stemmler's guide](https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/) from readable code to architecture. Practice handling duplicate signups and switching email providers while preserving recipient eligibility rules.
 
 [View Software Design progress](https://haraldnilsen.github.io/learning-roadmaps/software-design.svg) · [Edit Software Design topics](roadmaps/software-design.yaml)
 
@@ -85,6 +101,8 @@ Search for `status: learning` to find topics you are practicing. Use `planned` f
 
 Each YAML file under `roadmaps/` describes one subject. Register new roadmaps in the [roadmap index](roadmaps/index.ts) and link to them here with `?map=<id>`. Put `stages` in learning order and add subtopics to the relevant topic's `children`. The structure supports additional levels.
 
+Add a short English `description` at the top of the roadmap. Set each topic’s `level` to `beginner`, `intermediate` or `advanced`. Enter a positive number of `hours` for the topic alone. The viewer and SVG export sum the hours automatically.
+
 Give each topic a unique, stable `id` and an explicit integer `importance` (1–5) using the scale above. Use `prerequisites` to reference earlier topics. The [schema](schemas/roadmap.schema.json) checks the fields and structure. Check ID uniqueness and references separately.
 
 Under `resources`, provide a title and an HTTPS link. You can also connect a topic to projects and [your own notes](notes/README.md). A topic can include these optional fields.
@@ -98,6 +116,6 @@ Use project names you can share publicly. Keep internal information, secrets, an
 
 ## How do I know I have mastered a topic?
 
-Open any UX Design topic, or open Clean Code or Invariants in Software Design, to try the mastery checklist. Agree on a deadline when you start. You can consult documentation during assessment and complete the task independently. If you want to check what you remember, try a new variant in about 14 days.
+Open any UX Design or System Architecture topic, or open Clean Code or Invariants in Software Design, to try the mastery checklist. Agree on a deadline when you start. You can consult documentation during assessment and complete the task independently. If you want to check what you remember, try a new variant in about 14 days.
 
 Checks are saved in this browser on this device. Clearing site data removes them. Confirm mastery separately to update the topic status. See the [mastery rollout plan](docs/mestring.md) for the remaining topics.

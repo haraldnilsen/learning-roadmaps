@@ -1,11 +1,14 @@
 # yaml-language-server: $schema=../schemas/roadmap.schema.json
 id: system-architecture
 title: System Architecture
+description: "Trace a signup from browser to database. Control who can change a subscription, handle provider failures and recover after a bad release."
 stages:
   - id: runtime-foundations
     title: Runtime & Web Foundations
     status: planned
-    importance: 5
+    importance: 3
+    level: beginner
+    hours: 2
     goal: I can trace a newsletter signup from the browser through a server to persistent storage and back.
     explanation: Start with what actually executes, communicates and persists. Higher-level architecture cannot be understood
       without the runtime boundaries.
@@ -32,7 +35,9 @@ stages:
       - id: http-request-lifecycle
         title: HTTP Request Lifecycle
         status: planned
-        importance: 5
+        importance: 3
+        level: beginner
+        hours: 1.5
         goal: I can trace an HTTP request and explain its response status, headers and body.
         explanation: The browser and server communicate through a protocol; a successful HTTP response is not automatically
           proof of a completed business operation.
@@ -56,7 +61,9 @@ stages:
       - id: runtime-async
         title: Runtime & Asynchronous Work
         status: planned
-        importance: 4
+        importance: 2
+        level: intermediate
+        hours: 2
         goal: I can distinguish asynchronous I/O from CPU-bound work in a JavaScript server.
         explanation: A promise can represent waiting for I/O, but synchronous CPU work still blocks other JavaScript callbacks.
         exercise: Measure two concurrent signup requests while a test handler waits on a delayed promise; compare with a handler
@@ -80,7 +87,9 @@ stages:
       - id: runtime-contracts
         title: Types & Runtime Contracts
         status: planned
-        importance: 5
+        importance: 4
+        level: beginner
+        hours: 2
         goal: I can validate untrusted inputs at a boundary and convert them to domain types.
         explanation: TypeScript helps within the program, but requests, files and provider responses are runtime data.
         exercise: Send valid, missing and malformed email fields to a test endpoint. Validate before constructing a signup
@@ -105,7 +114,9 @@ stages:
   - id: data-architecture
     title: Data Architecture
     status: planned
-    importance: 5
+    importance: 3
+    level: intermediate
+    hours: 3
     goal: I can design a persistent subscription model that preserves its rules under concurrent requests and schema changes.
     explanation: Data outlives a UI and often a deployment. Storage guarantees, ownership and safe evolution underpin the
       next layers.
@@ -133,6 +144,8 @@ stages:
         title: Data Models & Constraints
         status: planned
         importance: 5
+        level: intermediate
+        hours: 3
         goal: I can model subscription states and enforce invariants with database constraints.
         explanation: A database constraint protects stored facts even when several application paths write the same tables.
         exercise: Draw a small schema. Define the meaning of active, pending and paused. Add a suitable uniqueness rule and
@@ -155,12 +168,14 @@ stages:
       - id: transactions-concurrency
         title: Transactions & Concurrency
         status: planned
-        importance: 5
+        importance: 4
+        level: advanced
+        hours: 3
         goal: I can define a transaction boundary and handle conflicts between concurrent writes.
         explanation: The same data can be read and changed by overlapping requests; a transaction alone does not automatically
           eliminate every race.
-        exercise: Simulate two simultaneous signups in a test database. Use the chosen constraint and transaction strategy,
-          then assert the final stored state and response behavior.
+        exercise: Have two requests read the same subscription in a test database. Change frequency in one and pause delivery
+          in the other. Reproduce a lost update, fix it and verify both changes or an explicit conflict.
         mastery:
           theory:
             - I can explain atomicity and isolation in the context of a read-modify-write race.
@@ -179,7 +194,9 @@ stages:
       - id: schema-evolution
         title: Schema Evolution & Migrations
         status: planned
-        importance: 4
+        importance: 3
+        level: advanced
+        hours: 3
         goal: I can plan a compatible data migration and verify a recovery path.
         explanation: Separate application deployments can briefly run against the same schema; destructive changes may be
           difficult to undo.
@@ -203,7 +220,9 @@ stages:
       - id: indexes-query-plans
         title: Indexes & Query Plans
         status: planned
-        importance: 4
+        importance: 2
+        level: intermediate
+        hours: 2.5
         goal: I can measure a query and choose an index based on its access pattern.
         explanation: Indexes can reduce work for reads, but add storage and write overhead.
         exercise: Generate representative synthetic subscriptions. Inspect a filtered recipient query with EXPLAIN before
@@ -226,7 +245,9 @@ stages:
   - id: application-boundaries
     title: Application Boundaries
     status: planned
-    importance: 5
+    importance: 3
+    level: intermediate
+    hours: 2
     goal: I can design module and package boundaries for a multi-app TypeScript monorepo without requiring independent deployments.
     explanation: Move from storage and execution to responsibilities and dependencies. A monorepo organizes source; deployment
       units are a separate design choice.
@@ -255,7 +276,9 @@ stages:
       - id: module-ownership
         title: Module & Package Ownership
         status: planned
-        importance: 5
+        importance: 2
+        level: intermediate
+        hours: 2
         goal: I can assign one owner to each business responsibility and define a public package API.
         explanation: Feature-oriented modules expose capabilities instead of letting callers reach into private implementation
           details.
@@ -281,7 +304,9 @@ stages:
       - id: server-client-boundary
         title: Server & Client Boundaries
         status: planned
-        importance: 5
+        importance: 4
+        level: intermediate
+        hours: 2
         goal: I can place UI state, server-side use cases and sensitive data access on the appropriate side of a full-stack
           boundary.
         explanation: Client code is useful for interaction; authorization, secrets and authoritative state belong on trusted
@@ -309,7 +334,9 @@ stages:
       - id: dependency-contracts
         title: Dependency Graph & Contracts
         status: planned
-        importance: 5
+        importance: 2
+        level: intermediate
+        hours: 2
         goal: I can keep package dependencies acyclic and make boundary contracts explicit.
         explanation: Stable public contracts reduce the cost of changing framework or infrastructure details; shared implementation
           can create accidental cycles.
@@ -335,7 +362,9 @@ stages:
   - id: integrations-workflows
     title: Integration & Workflows
     status: planned
-    importance: 4
+    importance: 3
+    level: advanced
+    hours: 3
     goal: I can design a signup workflow that remains consistent when a provider times out or a client retries.
     explanation: Combine modules into interactions over time, including failure and asynchronous work. An external operation
       is not part of a local database transaction.
@@ -365,7 +394,9 @@ stages:
       - id: api-contracts
         title: API & Integration Contracts
         status: planned
-        importance: 5
+        importance: 3
+        level: intermediate
+        hours: 2
         goal: I can define a stable API contract including validation, errors and compatibility.
         explanation: Callers need to know what an operation promises and how failures are represented.
         exercise: Define the subscription endpoint contract, including invalid input, duplicate requests and pending confirmation.
@@ -389,6 +420,8 @@ stages:
         title: Timeouts, Retries & Idempotency
         status: planned
         importance: 4
+        level: advanced
+        hours: 3
         goal: I can handle repeated operations and ambiguous provider failures without duplicating effects.
         explanation: A timeout means no response arrived in time, not proof that an operation did not happen; retries are
           safe only if their effects are controlled.
@@ -413,7 +446,9 @@ stages:
       - id: durable-background-work
         title: Durable Background Work
         status: planned
-        importance: 3
+        importance: 2
+        level: advanced
+        hours: 4
         goal: I can decide whether a background job is necessary and design its recovery behavior.
         explanation: Queues decouple response latency from work but require durable handoff and a policy for duplicates, failures
           and restarts.
@@ -437,7 +472,9 @@ stages:
   - id: secure-systems
     title: Secure System Boundaries
     status: planned
-    importance: 5
+    importance: 4
+    level: intermediate
+    hours: 2
     goal: I can trace trust boundaries and verify that sensitive operations remain protected regardless of how the UI is used.
     explanation: Security is cross-cutting from the first stage; here combine the existing boundaries into an explicit threat
       model and controls.
@@ -465,7 +502,9 @@ stages:
       - id: threat-model
         title: Threat Modeling
         status: planned
-        importance: 4
+        importance: 3
+        level: intermediate
+        hours: 1.5
         goal: I can identify assets, trust boundaries and realistic misuse scenarios for a feature.
         explanation: Security decisions start with what needs protection and how untrusted actors can interact with it.
         exercise: Sketch a public signup and an admin export. Mark assets and trust boundaries, list three plausible misuse
@@ -489,6 +528,8 @@ stages:
         title: Identity & Access Control
         status: planned
         importance: 5
+        level: intermediate
+        hours: 3
         goal: I can enforce server-side authorization at the resource or use-case boundary.
         explanation: Authentication identifies an actor; authorization decides which action that actor may perform on which
           resource.
@@ -512,7 +553,9 @@ stages:
       - id: secrets-data-protection
         title: Secrets & Data Protection
         status: planned
-        importance: 5
+        importance: 4
+        level: intermediate
+        hours: 2
         goal: I can keep sensitive configuration and personal data out of untrusted clients, logs and public history.
         explanation: Credentials, dependencies and unnecessary data copies expand the system’s exposure.
         exercise: Review a fictional app’s config, dependency inventory and logs. Verify that a dummy secret is not built
@@ -539,7 +582,9 @@ stages:
   - id: production-engineering
     title: Production & Reliability
     status: planned
-    importance: 5
+    importance: 3
+    level: advanced
+    hours: 3
     goal: I can operate a small system with observable behavior, reliable releases and a tested recovery path.
     explanation: Architecture must work beyond a developer laptop. Operational simplicity is especially valuable when one
       person owns the system.
@@ -568,7 +613,9 @@ stages:
       - id: release-rollback
         title: CI/CD & Safe Releases
         status: planned
-        importance: 5
+        importance: 3
+        level: intermediate
+        hours: 3
         goal: I can release changes using automated checks and a reversible rollout strategy.
         explanation: A deployment pipeline should establish what was tested and how to recover when a release misbehaves.
         exercise: Build a pipeline for a fictional TypeScript service with type checks, tests and a deployment smoke test.
@@ -593,7 +640,9 @@ stages:
       - id: observability
         title: Logs, Metrics & Traces
         status: planned
-        importance: 5
+        importance: 4
+        level: intermediate
+        hours: 2.5
         goal: I can diagnose an end-to-end failure from correlated telemetry without exposing sensitive data.
         explanation: Logs describe events, metrics quantify behavior and traces connect work across boundaries.
         exercise: Instrument a test signup with an operation ID and provider duration. Inject a timeout and locate the failing
@@ -618,7 +667,9 @@ stages:
       - id: backup-restore
         title: Backup, Restore & Recovery
         status: planned
-        importance: 5
+        importance: 3
+        level: intermediate
+        hours: 2.5
         goal: I can define data-loss and recovery tolerances and rehearse restoring a system.
         explanation: A backup is useful only if required data can be recovered within acceptable time and loss bounds.
         exercise: Back up synthetic subscriptions, delete the test database contents and restore into an isolated environment.
@@ -641,7 +692,9 @@ stages:
       - id: performance-capacity
         title: Performance & Capacity
         status: planned
-        importance: 3
+        importance: 2
+        level: advanced
+        hours: 3
         goal: I can measure the bottleneck and select the simplest sufficient optimization.
         explanation: Capacity decisions should follow a workload model and measurements rather than anticipatory scaling.
         exercise: Load a synthetic signup or recipient query at a modest rate. Record throughput, latency and error rate;
@@ -670,7 +723,9 @@ stages:
   - id: architecture-judgment
     title: System Design & Architecture Judgment
     status: planned
-    importance: 5
+    importance: 2
+    level: advanced
+    hours: 3
     goal: I can design and defend a complete small system from requirements to operating constraints and a path for evolution.
     explanation: The highest abstraction combines domain intent, quality attributes, structure, interactions and trade-offs.
       This is also the starting perspective when designing a new feature top-down.
@@ -705,7 +760,9 @@ stages:
       - id: requirements-quality
         title: Requirements & Quality Attributes
         status: planned
-        importance: 5
+        importance: 3
+        level: intermediate
+        hours: 1.5
         goal: I can turn user needs and constraints into testable functional and quality requirements.
         explanation: A system is good relative to its purpose; performance, reliability, security, accessibility and cost
           can compete.
@@ -729,7 +786,9 @@ stages:
       - id: system-models
         title: System Context & Flow Models
         status: planned
-        importance: 4
+        importance: 1
+        level: intermediate
+        hours: 1.5
         goal: I can visualize a system at the right level and follow a request across its boundaries.
         explanation: Context diagrams show people and external systems; container diagrams show applications and data stores;
           a flow captures interactions over time.
@@ -754,7 +813,9 @@ stages:
       - id: architecture-decisions
         title: Trade-offs & Decision Records
         status: planned
-        importance: 4
+        importance: 1
+        level: intermediate
+        hours: 1
         goal: I can record an important architecture decision with alternatives, consequences and a revisit condition.
         explanation: A short decision record preserves reasoning for future you rather than just documenting what the code
           happens to do today.
@@ -778,30 +839,3 @@ stages:
         prerequisites:
           - requirements-quality
           - system-models
-      - id: evolution-distribution
-        title: Evolution & Distributed Systems
-        status: planned
-        importance: 2
-        goal: I can recognize evidence that justifies splitting a deployment or introducing stronger distribution patterns.
-        explanation: Distributed components can address independent scaling or isolation needs, but create network failure,
-          consistency and operational overhead.
-        exercise: Compare a modular monolith, a separate worker and independently deployed services for a growing fictional
-          newsletter. State what metric or constraint would trigger each move.
-        mastery:
-          theory:
-            - I can explain why a module boundary does not imply a network boundary and why distributed failure changes guarantees.
-          practice:
-            - I can compare deployment alternatives with a diagram showing data ownership and failure modes.
-          judgment:
-            - I can justify preserving the monolith or extracting a component using measured needs, staffing and failure cost.
-          transfer:
-            - I can evaluate a new workload where one part needs independent capacity or isolation.
-          question: Why might independently deploying every package in a solo-maintained monorepo make the system worse?
-        resources:
-          - title: Microsoft Azure Architecture Center · Architecture styles
-            url: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/
-          - title: Microsoft Azure Architecture Center · Design principles
-            url: https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles
-        prerequisites:
-          - architecture-decisions
-          - performance-capacity

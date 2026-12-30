@@ -1,4 +1,4 @@
-import { roadmaps } from "../roadmaps";
+import { roadmaps, totalHours } from "../roadmaps";
 
 const params = new URLSearchParams(location.search);
 const selected = params.get("map") ?? params.get("kart");
@@ -34,19 +34,37 @@ function append(tag, parent, text) {
   parent.append(node);
   return node;
 }
+function levelName(topic) {
+  return topic.level[0].toUpperCase() + topic.level.slice(1);
+}
 function register(topic, parent, stage) {
   const index = entries.length;
   const button = append("button", sheet);
   append("span", button, topic.title).className = "node-title";
-  append("span", button, "Importance " + topic.importance + "/5").className = "importance";
+  const meta = append("span", button);
+  meta.className = "meta";
+  append("span", meta, topic.importance + "/5").className = "importance";
+  append("span", meta, levelName(topic) + " · " + topic.hours + " h");
   const entry = { topic, parent, stage, button, index };
   entries.push(entry);
   byId.set(topic.id, entry);
   button.className = "node " + topic.status;
   button.style.setProperty("--tilt", (((index * 7) % 5) - 2) * 0.65 + "deg");
-  button.setAttribute("aria-label",
-    topic.title + ", " + labels[topic.status] + ", importance " +
-    topic.importance + " out of 5: " + importanceLabels[topic.importance]);
+  button.setAttribute(
+    "aria-label",
+    topic.title +
+      ", " +
+      labels[topic.status] +
+      ", importance " +
+      topic.importance +
+      " out of 5: " +
+      importanceLabels[topic.importance] +
+      ", " +
+      topic.level +
+      ", " +
+      topic.hours +
+      (topic.hours === 1 ? " hour" : " hours"),
+  );
   button.dataset.importance = topic.importance;
   if (!parent) {
     button.classList.add("stage");
@@ -63,6 +81,12 @@ function register(topic, parent, stage) {
 const stages = roadmap.stages.map((topic, i) => register(topic, null, i));
 document.title = roadmap.title + " · Learning Roadmaps";
 document.querySelector("h1").textContent = roadmap.title;
+el("description").textContent = roadmap.description;
+append(
+  "span",
+  document.querySelector("h1"),
+  totalHours(roadmap.stages) + " h total",
+);
 document.querySelector("output").textContent =
   entries.filter((e) => e.topic.status !== "understood").length +
   " of " +
@@ -73,7 +97,11 @@ const checks = new Map();
 function showMastery(parent, topic) {
   const list = append("fieldset", parent);
   append("legend", list, "Mastery checklist");
-  const hint = append("small", list, "Checks are saved in this browser. Confirm mastery in a learning session to update the topic status.");
+  const hint = append(
+    "small",
+    list,
+    "Checks are saved in this browser. Confirm mastery in a learning session to update the topic status.",
+  );
   const groups = {
     theory: "Theory",
     practice: "Practice",
@@ -82,13 +110,17 @@ function showMastery(parent, topic) {
     question: "Interview question",
   };
   function storageWarning() {
-    hint.textContent = "Browser storage is blocked. Checks last until you reload the page.";
+    hint.textContent =
+      "Browser storage is blocked. Checks last until you reload the page.";
   }
   for (const [group, title] of Object.entries(groups)) {
     append("strong", list, title);
-    const items = group === "question" ? [topic.mastery.question] : topic.mastery[group];
+    const items =
+      group === "question" ? [topic.mastery.question] : topic.mastery[group];
     for (const text of items) {
-      const key = ["learning-roadmaps", roadmap.id, topic.id, group, text].join(":");
+      const key = ["learning-roadmaps", roadmap.id, topic.id, group, text].join(
+        ":",
+      );
       const label = append("label", list);
       const box = append("input", label);
       box.type = "checkbox";
@@ -133,7 +165,22 @@ function openTopic(entry) {
     a.target = "_blank";
     a.rel = "noopener noreferrer";
   }
-  section("Importance", topic.importance + "/5 · " + importanceLabels[topic.importance]);
+  const subtotal = topic.children?.length
+    ? " · " + totalHours([topic]) + " h including subtopics"
+    : "";
+  append(
+    "p",
+    details,
+    levelName(topic) +
+      " · " +
+      topic.hours +
+      " h for theory, practice and self-check" +
+      subtotal,
+  );
+  section(
+    "Importance",
+    topic.importance + "/5 · " + importanceLabels[topic.importance],
+  );
   section("Learning goal", topic.goal);
   append("p", details, topic.explanation);
   section("Exercise", topic.exercise);
@@ -211,19 +258,20 @@ function layout() {
     const sign = stage.stage % 2 ? -1 : 1;
     const children = stage.children;
     const rows = Math.max(1, Math.ceil(children.length / 2));
-    const y = top + (narrow ? 75 : Math.max(110, rows * 53 + 24));
+    const y = top + (narrow ? 75 : Math.max(110, rows * 58 + 24));
     const x = narrow ? 166 : 430 - sign * 42;
-    place(stage, x, y, narrow ? 215 : 224, 88);
-    let bottom = y + 44;
+    place(stage, x, y, narrow ? 215 : 224, 100);
+    let bottom = y + 50;
     function branches(entry, depth) {
       entry.children.forEach((child, i) => {
         const side = i % 2 === 0 ? -sign : sign;
         const cx = narrow ? 199 + Math.min(depth, 2) * 9 : x + side * 273;
         const cy = narrow
-          ? bottom + 100
+          ? bottom + 108
           : y +
-            (Math.floor(i / 2) - (Math.ceil(children.length / 2) - 1) / 2) * 106;
-        place(child, cx, cy, narrow ? 214 : 204, 80);
+            (Math.floor(i / 2) - (Math.ceil(children.length / 2) - 1) / 2) *
+              116;
+        place(child, cx, cy, narrow ? 214 : 204, 94);
         if (narrow) {
           const elbow = 68 + Math.min(depth, 4) * 9;
           line(
@@ -256,15 +304,15 @@ function layout() {
             true,
           );
         }
-        bottom = Math.max(bottom, cy + 40);
+        bottom = Math.max(bottom, cy + 47);
         branches(child, depth + 1);
       });
     }
     branches(stage, 0);
     const prev = stages[stage.stage - 1];
     if (prev) {
-      const end = y - 52;
-      const start = prev.y + 48;
+      const end = y - 58;
+      const start = prev.y + 54;
       if (narrow)
         line(
           "M" +

@@ -1,11 +1,14 @@
 # yaml-language-server: $schema=../schemas/roadmap.schema.json
 id: software-design
 title: Software Design
+description: "Write testable TypeScript rules for a newsletter. Prevent duplicate signups and switch email providers without rewriting the rules."
 stages:
   - id: clean-code
     title: Clean Code
     status: planned
-    importance: 5
+    importance: 4
+    level: beginner
+    hours: 2
     goal: "I can make an unsubscribe rule easier to read without changing its behavior."
     explanation: "The next person to edit the code needs to see what happens when a reader unsubscribes."
     exercise: "Write tests for an active subscriber and someone who has already unsubscribed. Simplify the code and rerun the tests."
@@ -23,35 +26,15 @@ stages:
       - title: Khalil Stemmler · How to Learn Software Design and Architecture
         url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
     children:
-      - id: developer-empathy
-        title: Developer Empathy
-        status: planned
-        importance: 4
-        goal: "I can clarify an ambiguous domain term and agree on examples that another developer can turn into tests."
-        explanation: "An editor may interpret “active” differently from the developer building a report."
-        exercise: "Ask two teammates what counts as an active subscriber. Compare how they classify a pending signup and a paused subscription. Record the agreed examples, flag any unresolved case, and ask a third person to apply the definition."
-        mastery:
-          theory:
-            - "I can explain how two interpretations of a domain term can produce different reports from the same data."
-          practice:
-            - "I can document agreed examples and one boundary case, then check whether another developer applies the definition consistently."
-          judgment:
-            - "I can explain when a shared term is enough and when two definitions deserve distinct names tied to their use cases."
-          transfer:
-            - "I can take an unfamiliar term from a ticket and turn conflicting interpretations into examples for review."
-          question: "An editor counts paused subscribers as active, while the delivery report excludes them. What would you ask before naming the fields or changing a query?"
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - clean-code
       - id: naming-conventions
         title: Naming & Conventions
         status: planned
-        importance: 5
+        importance: 3
+        level: beginner
+        hours: 1
         goal: "I can rename identifiers using domain language and use the project formatter so a reviewer can see what the code means and what changed."
         explanation: "A name such as canReceiveIssue conveys more than flag. Consistent formatting makes the actual change easier to spot in a diff."
-        exercise: "Rename three vague identifiers in a recipient-selection function, including one boolean. Run the formatter and existing tests, then ask a reviewer to describe the rule from the diff."
+        exercise: "Rename three vague identifiers in a recipient-selection function, including one boolean. Run the formatter and existing tests, then hide the implementation and predict the results for three readers from the names alone. Compare your predictions with the tests."
         mastery:
           theory:
             - "I can explain how a domain-specific name clarifies a decision and how consistent formatting reduces unrelated diff noise."
@@ -70,7 +53,9 @@ stages:
       - id: small-functions
         title: Small Functions
         status: planned
-        importance: 5
+        importance: 3
+        level: beginner
+        hours: 1
         goal: "I can extract recipient selection into a focused function and verify the behavior at its new boundary and in the calling flow."
         explanation: "Extracting a calculation gives you a place to name the rule and test it independently."
         exercise: "Extract recipient selection from the newsletter sender. Test the extracted function with eligible, ineligible, and empty input, then rerun the tests for sending."
@@ -93,6 +78,8 @@ stages:
         title: Pure Functions
         status: planned
         importance: 4
+        level: beginner
+        hours: 1.5
         goal: "I can isolate recipient selection from the clock and email delivery, and test it with fixed inputs."
         explanation: "A pure function returns the same result for the same inputs and has no side effects."
         exercise: "Pass the reference time into recipient selection and keep email delivery in the caller. Test a reader on either side of the cutoff and verify that the input collection stays unchanged."
@@ -114,7 +101,9 @@ stages:
       - id: null-safety
         title: Null Safety
         status: planned
-        importance: 5
+        importance: 4
+        level: beginner
+        hours: 1.5
         goal: "I can model a missing confirmation date explicitly and verify how recipient selection handles confirmed and pending subscribers."
         explanation: "An optional confirmation date forces you to decide what its absence means."
         exercise: "Enable strictNullChecks in a small TypeScript fixture. Model the missing date, narrow it before use without a non-null assertion, and test both confirmed and pending subscribers."
@@ -137,6 +126,8 @@ stages:
         title: Automated Tests
         status: planned
         importance: 5
+        level: beginner
+        hours: 3
         goal: "I can write a behavior test for repeated unsubscribe requests that detects a regression and still passes after a refactor."
         explanation: "A test of observable behavior should still apply after you move the code."
         exercise: "Test the first and second unsubscribe requests through the public entry point. Deliberately make the second request change the outcome, observe the test failure, restore the rule, and refactor the implementation."
@@ -158,7 +149,9 @@ stages:
       - id: code-smells-refactoring
         title: Code Smells & Refactoring
         status: planned
-        importance: 5
+        importance: 4
+        level: intermediate
+        hours: 2
         goal: "I can identify duplicated business logic and refactor it in a way that preserves behavior."
         explanation: "Repeated conditions may mean a single rule has spread across the codebase. Refactoring preserves behavior."
         exercise: "Find a duplicated subscription condition. Check whether both call sites express the same rule, establish behavior tests, consolidate the rule if appropriate, and compare the before-and-after results."
@@ -178,72 +171,12 @@ stages:
         prerequisites:
           - clean-code
           - automated-tests
-  - id: programming-paradigms
-    title: Programming Paradigms
-    status: planned
-    importance: 4
-    goal: "Choose a programming paradigm to suit the task."
-    explanation: "Sending a newsletter can combine a loop, a pure function, and a replaceable object."
-    exercise: "Identify the three parts in a function that sends the weekly newsletter."
-    resources:
-      - title: Khalil Stemmler · How to Learn Software Design and Architecture
-        url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-    prerequisites:
-      - clean-code
-    children:
-      - id: structured-programming
-        title: Structured Programming
-        status: planned
-        importance: 4
-        goal: "Make control flow easy to follow."
-        explanation: "Sequence, selection, and iteration show which steps run and when they stop."
-        exercise: "Write a loop that skips unsubscribed readers. Trace three readers through it by hand."
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - programming-paradigms
-      - id: functional-programming
-        title: Functional Programming
-        status: planned
-        importance: 5
-        goal: "Compose a calculation from smaller functions."
-        explanation: "When each step returns a new value, you can inspect intermediate results without mutating the inputs."
-        exercise: "Use filter and map to build a list of addresses. Check that the original collection is unchanged."
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - programming-paradigms
-          - pure-functions
-      - id: objects-collaboration
-        title: Objects & Collaboration
-        status: planned
-        importance: 4
-        goal: "Distribute responsibilities among collaborating objects."
-        explanation: "One object can perform a task for another through a small contract."
-        exercise: "Have a newsletter job ask a sender to deliver an issue. Replace the sender in a test."
-        resources:
-          - title: TypeScript · Classes
-            url: https://www.typescriptlang.org/docs/handbook/2/classes.html
-        prerequisites:
-          - programming-paradigms
-      - id: hybrid-design
-        title: Hybrid Design
-        status: planned
-        importance: 4
-        goal: "Combine paradigms in one workflow."
-        explanation: "A functional core selects recipients while the surrounding code handles storage and delivery."
-        exercise: "Draw the boundary and show where a network failure is handled."
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - programming-paradigms
   - id: object-oriented-programming
     title: Object-Oriented Programming
     status: planned
-    importance: 4
+    importance: 2
+    level: intermediate
+    hours: 2
     goal: "Group state and the rules that govern it in a model."
     explanation: "A subscription object can enforce which state transitions are allowed."
     exercise: "Model signup, confirmation, and unsubscribe without a database."
@@ -253,12 +186,14 @@ stages:
       - title: TypeScript · Classes
         url: https://www.typescriptlang.org/docs/handbook/2/classes.html
     prerequisites:
-      - programming-paradigms
+      - clean-code
     children:
       - id: encapsulation
         title: Encapsulation
         status: planned
-        importance: 5
+        importance: 3
+        level: intermediate
+        hours: 1.5
         goal: "Prevent invalid state transitions."
         explanation: "A private status field lets methods control transitions."
         exercise: "Try to activate a subscription without confirmation. Close that shortcut."
@@ -267,47 +202,12 @@ stages:
             url: https://www.typescriptlang.org/docs/handbook/2/classes.html
         prerequisites:
           - object-oriented-programming
-      - id: abstraction
-        title: Abstraction
-        status: planned
-        importance: 5
-        goal: "Describe what a service provides to its callers."
-        explanation: "An interface describes what callers need. An abstract class can also share implementation code."
-        exercise: "Write a delivery contract and justify whether the implementations need a shared base class."
-        resources:
-          - title: TypeScript · Classes
-            url: https://www.typescriptlang.org/docs/handbook/2/classes.html
-        prerequisites:
-          - object-oriented-programming
-      - id: inheritance
-        title: Inheritance
-        status: planned
-        importance: 3
-        goal: "Assess whether a subtype can inherit behavior safely."
-        explanation: "A subclass inherits assumptions from its base class. Those assumptions may fail for a new variant."
-        exercise: "Create a base class for newsletters. Identify an assumption a breaking-news alert would violate."
-        resources:
-          - title: TypeScript · Classes
-            url: https://www.typescriptlang.org/docs/handbook/2/classes.html
-        prerequisites:
-          - object-oriented-programming
-      - id: polymorphism
-        title: Polymorphism
-        status: planned
-        importance: 4
-        goal: "Swap implementations behind the same contract."
-        explanation: "A caller can use different senders if both honor the same contract."
-        exercise: "Run the same test with a local sender and a simulated provider."
-        resources:
-          - title: TypeScript · Classes
-            url: https://www.typescriptlang.org/docs/handbook/2/classes.html
-        prerequisites:
-          - object-oriented-programming
-          - abstraction
       - id: domain-modeling
         title: Domain Modeling
         status: planned
-        importance: 5
+        importance: 3
+        level: intermediate
+        hours: 1.5
         goal: "Express domain language in code."
         explanation: "A model that uses the editorial team's terms makes misunderstandings about the rules easier to spot."
         exercise: "Write a short story about a scheduled issue and use the same verbs for the model's methods."
@@ -316,578 +216,40 @@ stages:
             url: https://martinfowler.com/bliki/BoundedContext.html
         prerequisites:
           - object-oriented-programming
-  - id: design-principles
-    title: Design Principles
-    status: planned
-    importance: 5
-    goal: "Justify a design change using a concrete problem."
-    explanation: "Design principles help you see which changes affect multiple parts of the code."
-    exercise: "Choose a new provider and count the files you need to change before and after restructuring."
-    resources:
-      - title: Khalil Stemmler · How to Learn Software Design and Architecture
-        url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-    prerequisites:
-      - object-oriented-programming
-    children:
-      - id: composition-over-inheritance
-        title: Composition over Inheritance
-        status: planned
-        importance: 5
-        goal: "Assemble interchangeable parts."
-        explanation: "When newsletters and channels vary independently, inheritance can create a separate class for every combination."
-        exercise: "Combine two newsletter types with two channels without creating four subclasses."
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - design-principles
-          - inheritance
-      - id: encapsulate-what-varies
-        title: Encapsulate What Varies
-        status: planned
-        importance: 4
-        goal: "Isolate a rule that changes frequently."
-        explanation: "A separate send-time rule lets editors change the schedule without affecting delivery."
-        exercise: "Change a fixed send time to the reader's preferred time. Show where the change stops."
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - design-principles
-      - id: program-to-interfaces
-        title: Program to Interfaces
-        status: planned
-        importance: 4
-        goal: "Limit what a caller knows about its dependencies."
-        explanation: "A contract can hide provider-specific fields and error codes."
-        exercise: "Replace a provider type in a function with the smallest interface the function uses."
-        resources:
-          - title: TypeScript · Classes
-            url: https://www.typescriptlang.org/docs/handbook/2/classes.html
-        prerequisites:
-          - design-principles
-      - id: hollywood-principle
-        title: Hollywood Principle
-        status: planned
-        importance: 3
-        goal: "Explain who controls program flow."
-        explanation: "With inversion of control, the framework calls your function when an event occurs."
-        exercise: "Register an event handler and diagram who calls whom when someone clicks."
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - design-principles
-      - id: single-responsibility
-        title: Single Responsibility
-        status: planned
-        importance: 5
-        goal: "Identify one reason for a module to change."
-        explanation: "Layout and recipient selection often change for different stakeholders. This is the S in SOLID."
-        exercise: "Move HTML out of the recipient rule and test the two independently."
-        resources:
-          - title: DigitalOcean · SOLID Principles
-            url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
-        prerequisites:
-          - design-principles
-      - id: open-closed
-        title: Open/Closed
-        status: planned
-        importance: 3
-        goal: "Extend a stable algorithm with new behavior."
-        explanation: "Passing a rule as an argument can extend a filter without changing the loop."
-        exercise: "Add a language filter without changing the existing filters."
-        resources:
-          - title: DigitalOcean · SOLID Principles
-            url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
-        prerequisites:
-          - design-principles
-          - polymorphism
-      - id: liskov-substitution
-        title: Liskov Substitution
-        status: planned
-        importance: 3
-        goal: "Preserve the promises of a contract."
-        explanation: "A replacement that demands more from its caller can break code that already worked."
-        exercise: "Test a sender that requires HTML against a contract for plain-text messages."
-        resources:
-          - title: DigitalOcean · SOLID Principles
-            url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
-        prerequisites:
-          - design-principles
-          - inheritance
-      - id: interface-segregation
-        title: Interface Segregation
-        status: planned
-        importance: 4
-        goal: "Give each client a focused contract."
-        explanation: "A reporting client needs to read data even when the underlying store also supports deletion."
-        exercise: "Split a large storage interface and show what the report can still do."
-        resources:
-          - title: DigitalOcean · SOLID Principles
-            url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
-        prerequisites:
-          - design-principles
-      - id: dependency-inversion
-        title: Dependency Inversion
-        status: planned
-        importance: 5
-        goal: "Let the core's needs define the contract."
-        explanation: "The core can define what it needs from storage. Database code implements that contract."
-        exercise: "Move the contract into the use case and redraw the import arrows."
-        resources:
-          - title: DigitalOcean · SOLID Principles
-            url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
-        prerequisites:
-          - design-principles
-          - program-to-interfaces
-      - id: dry
-        title: DRY
-        status: planned
-        importance: 4
-        goal: "Avoid multiple sources of truth for the same rule."
-        explanation: "Identical code can express different rules. Centralize knowledge that must change together."
-        exercise: "Compare the signup and editing deadlines. Should they share a constant?"
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - design-principles
-      - id: yagni
-        title: YAGNI
-        status: planned
-        importance: 5
-        goal: "Defer flexibility until you can demonstrate the need."
-        explanation: "An unused extension point still takes time to understand and maintain."
-        exercise: "Remove support for a hypothetical third channel. Which real requirement became harder to meet?"
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - design-principles
-  - id: design-patterns
-    title: Design Patterns
-    status: planned
-    importance: 4
-    goal: "Choose a pattern based on the problem it solves."
-    explanation: "Patterns describe recurring decisions about how objects are created, structured, and made to collaborate."
-    exercise: "Sketch one solution with the pattern and one without it. Which change becomes easier, and at what cost?"
-    resources:
-      - title: Khalil Stemmler · How to Learn Software Design and Architecture
-        url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-      - title: Refactoring.Guru · The Catalog of Design Patterns
-        url: https://refactoring.guru/design-patterns/catalog
-    prerequisites:
-      - design-principles
-    children:
-      - id: creational-patterns
-        title: Creational Patterns
-        status: planned
-        importance: 3
-        goal: "Assign responsibility for creating objects."
-        explanation: "Creation logic can manage an object's lifetime, select a family of objects, or copy a template."
-        exercise: "Choose a technique for creating a new newsletter issue from an old one."
-        resources:
-          - title: Refactoring.Guru · The Catalog of Design Patterns
-            url: https://refactoring.guru/design-patterns/catalog
-        prerequisites:
-          - design-patterns
-      - id: singleton
-        title: Singleton
-        status: planned
-        importance: 1
-        goal: "Assess the consequences of a single shared instance."
-        explanation: "A shared instance can leak state across tests and hide dependencies."
-        exercise: "Run two tests with different configurations in reverse order. Then try passing the instance in."
-        resources:
-          - title: Refactoring.Guru · Singleton
-            url: https://refactoring.guru/design-patterns/singleton
-        prerequisites:
-          - design-patterns
-          - creational-patterns
-      - id: abstract-factory
-        title: Abstract Factory
+      - id: value-objects
+        title: Value Objects
         status: planned
         importance: 2
-        goal: "Create families of compatible components."
-        explanation: "A factory can provide both the header and footer for the same publication."
-        exercise: "Set up two publications and show how you prevent their branding from being mixed."
+        level: intermediate
+        hours: 1.5
+        goal: "Compare objects by value."
+        explanation: "Equal values can be used interchangeably. A constructor can reject invalid combinations."
+        exercise: "Create a date range that rejects an end date before its start. Test equality between two instances."
         resources:
-          - title: Refactoring.Guru · Abstract Factory
-            url: https://refactoring.guru/design-patterns/abstract-factory
+          - title: Martin Fowler · Value Object
+            url: https://martinfowler.com/bliki/ValueObject.html
         prerequisites:
-          - design-patterns
-          - creational-patterns
-      - id: prototype
-        title: Prototype
-        status: planned
-        importance: 1
-        goal: "Create a variant by copying an existing object."
-        explanation: "A shallow copy can share nested lists with the original."
-        exercise: "Copy an issue and edit its article list. Check whether the original changed too."
-        resources:
-          - title: Refactoring.Guru · Prototype
-            url: https://refactoring.guru/design-patterns/prototype
-        prerequisites:
-          - design-patterns
-          - creational-patterns
-      - id: structural-patterns
-        title: Structural Patterns
-        status: planned
-        importance: 3
-        goal: "Connect objects while keeping their responsibilities clear."
-        explanation: "Structural patterns affect which parts know about one another."
-        exercise: "Draw the dependencies among a newsletter, a channel, and a provider."
-        resources:
-          - title: Refactoring.Guru · The Catalog of Design Patterns
-            url: https://refactoring.guru/design-patterns/catalog
-        prerequisites:
-          - design-patterns
-      - id: adapter
-        title: Adapter
-        status: planned
-        importance: 4
-        goal: "Translate between two interfaces."
-        explanation: "An adapter can map provider responses to errors the rest of the code understands."
-        exercise: "Map two different response formats to the same delivery result type."
-        resources:
-          - title: Refactoring.Guru · Adapter
-            url: https://refactoring.guru/design-patterns/adapter
-        prerequisites:
-          - design-patterns
-          - structural-patterns
-      - id: bridge
-        title: Bridge
+          - object-oriented-programming
+      - id: entities
+        title: Entities
         status: planned
         importance: 2
-        goal: "Let two dimensions evolve independently."
-        explanation: "A newsletter type can use a separate renderer. Both can gain new variants."
-        exercise: "Add a new newsletter type and a new format. Count how many classes you needed."
-        resources:
-          - title: Refactoring.Guru · Bridge
-            url: https://refactoring.guru/design-patterns/bridge
-        prerequisites:
-          - design-patterns
-          - structural-patterns
-      - id: decorator
-        title: Decorator
-        status: planned
-        importance: 3
-        goal: "Add behavior around an existing call."
-        explanation: "A decorator honors the same contract as the object it wraps."
-        exercise: "Combine timing with retries. Which order measures the entire operation?"
-        resources:
-          - title: Refactoring.Guru · Decorator
-            url: https://refactoring.guru/design-patterns/decorator
-        prerequisites:
-          - design-patterns
-          - structural-patterns
-      - id: behavioral-patterns
-        title: Behavioral Patterns
-        status: planned
-        importance: 3
-        goal: "Decide how objects collaborate."
-        explanation: "A fixed algorithm, a coordinator, and subscriptions to changes distribute control in different ways."
-        exercise: "Draw who finds out when a newsletter issue is ready."
-        resources:
-          - title: Refactoring.Guru · The Catalog of Design Patterns
-            url: https://refactoring.guru/design-patterns/catalog
-        prerequisites:
-          - design-patterns
-      - id: template-method
-        title: Template Method
-        status: planned
-        importance: 2
-        goal: "Let subclasses supply steps in a fixed algorithm."
-        explanation: "The base class controls the sequence while individual steps can vary."
-        exercise: "Let two newsletter types select their own content while always validating before delivery."
-        resources:
-          - title: Refactoring.Guru · Template Method
-            url: https://refactoring.guru/design-patterns/template-method
-        prerequisites:
-          - design-patterns
-          - behavioral-patterns
-      - id: mediator
-        title: Mediator
-        status: planned
-        importance: 2
-        goal: "Centralize coordination among participants."
-        explanation: "A mediator can keep all the fields in an editor from needing to know about each other."
-        exercise: "Route a channel selection through one mediator so it updates the preview and character limit."
-        resources:
-          - title: Refactoring.Guru · Mediator
-            url: https://refactoring.guru/design-patterns/mediator
-        prerequisites:
-          - design-patterns
-          - behavioral-patterns
-      - id: observer
-        title: Observer
-        status: planned
-        importance: 3
-        goal: "Notify multiple recipients about a change."
-        explanation: "Observers subscribe to a source and can unsubscribe later."
-        exercise: "Attach a counter and a logger. Remove the counter and check the next notification."
-        resources:
-          - title: Refactoring.Guru · Observer
-            url: https://refactoring.guru/design-patterns/observer
-        prerequisites:
-          - design-patterns
-          - behavioral-patterns
-      - id: pattern-trade-offs
-        title: Pattern Trade-offs
-        status: planned
-        importance: 4
-        goal: "Recognize when a pattern costs more than it delivers."
-        explanation: "An extra class can obscure a simple rule when only one variant exists."
-        exercise: "Replace a factory with a function. Describe when you would bring the factory back."
+        level: intermediate
+        hours: 1
+        goal: "Track the same object through changes."
+        explanation: "A subscription keeps its identity when the reader changes their address."
+        exercise: "Change the address and show that delivery history still belongs to the same subscription."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
         prerequisites:
-          - design-patterns
-          - yagni
-  - id: architectural-principles
-    title: Architectural Principles
-    status: planned
-    importance: 5
-    goal: "Choose the direction in which dependencies should point."
-    explanation: "When many modules depend on one package, a small change can have a wide impact."
-    exercise: "Draw the imports among editing, subscriptions, and delivery. Mark the riskiest change."
-    resources:
-      - title: Khalil Stemmler · How to Learn Software Design and Architecture
-        url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-      - title: Robert C. Martin · The Clean Architecture
-        url: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
-    prerequisites:
-      - design-patterns
-    children:
-      - id: stable-abstractions
-        title: Stable Abstractions
-        status: planned
-        importance: 4
-        goal: "Assess which parts should be abstract."
-        explanation: "A package with many dependents can be hard to change. Stable contracts leave room for new implementations."
-        exercise: "Find a widely used concrete provider class and sketch a narrow contract for it."
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - architectural-principles
-      - id: stable-dependencies
-        title: Stable Dependencies
-        status: planned
-        importance: 4
-        goal: "Point dependencies toward more stable packages."
-        explanation: "A package that many others depend on should be cautious about relying on details that change frequently."
-        exercise: "Count incoming and outgoing dependencies and assess whether to reverse one relationship."
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - architectural-principles
-      - id: acyclic-dependencies
-        title: Acyclic Dependencies
-        status: planned
-        importance: 5
-        goal: "Break dependency cycles between modules."
-        explanation: "When A depends on B and B depends on A, testing the two in isolation can become harder."
-        exercise: "Break a cycle between signup and delivery by moving a contract."
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - architectural-principles
-      - id: policy-vs-detail
-        title: Policy vs. Detail
-        status: planned
-        importance: 5
-        goal: "Separate business policy from technical details."
-        explanation: "The confirmation requirement still applies after you switch email providers."
-        exercise: "Test that unconfirmed readers are excluded without starting a database or an email client."
-        resources:
-          - title: Robert C. Martin · The Clean Architecture
-            url: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
-        prerequisites:
-          - architectural-principles
-      - id: boundaries-subdomains
-        title: Boundaries & Subdomains
-        status: planned
-        importance: 5
-        goal: "Identify where a domain model stops fitting."
-        explanation: "An issue contains articles in the editorial model and delivery jobs in the sender's model."
-        exercise: "Define what delivery needs to know about an issue and what can stay inside the editorial system."
-        resources:
-          - title: Martin Fowler · Bounded Context
-            url: https://martinfowler.com/bliki/BoundedContext.html
-        prerequisites:
-          - architectural-principles
-  - id: architectural-styles
-    title: Architectural Styles
-    status: planned
-    importance: 4
-    goal: "Choose a structure based on system requirements."
-    explanation: "Code organization, messaging, and deployment are distinct decisions that can be combined."
-    exercise: "Compare a small weekly newsletter with a breaking-news alert service. Which requirements influence the structure?"
-    resources:
-      - title: Khalil Stemmler · How to Learn Software Design and Architecture
-        url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-    prerequisites:
-      - architectural-principles
-    children:
-      - id: component-based-design
-        title: Component-Based Design
-        status: planned
-        importance: 4
-        goal: "Divide functionality by responsibility."
-        explanation: "A component hides internal decisions behind a focused interface."
-        exercise: "Give subscriptions a public interface. Which tables can stay private?"
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - architectural-styles
-      - id: monolithic-architecture
-        title: Monolithic Architecture
-        status: planned
-        importance: 5
-        goal: "Distinguish internal modules from deployment units."
-        explanation: "Several distinct modules can be built and deployed as one application."
-        exercise: "Diagram a modular monolith. What must be deployed when the editor changes?"
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - architectural-styles
-      - id: layered-architecture
-        title: Layered Architecture
-        status: planned
-        importance: 4
-        goal: "Assign code to layers according to its role."
-        explanation: "The application layer coordinates the task, the domain layer enforces the rules, and infrastructure handles technical operations."
-        exercise: "Trace a subscription confirmation through the layers and mark where the rule is tested."
-        resources:
-          - title: Robert C. Martin · The Clean Architecture
-            url: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
-        prerequisites:
-          - architectural-styles
-      - id: event-driven-architecture
-        title: Event-Driven Architecture
-        status: planned
-        importance: 3
-        goal: "React to a change after it has occurred."
-        explanation: "An event records a fact. Consumers may process it at different times."
-        exercise: "Describe what happens if a confirmation event arrives twice or arrives late."
-        resources:
-          - title: Microsoft · Event-driven architecture style
-            url: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven
-        prerequisites:
-          - architectural-styles
-      - id: publish-subscribe
-        title: Publish-Subscribe
-        status: planned
-        importance: 3
-        goal: "Distribute a message to independent subscribers."
-        explanation: "A broker can deliver a copy to each subscription without the publisher knowing the recipients."
-        exercise: "Let analytics and welcome emails subscribe independently. What happens if analytics stops?"
-        resources:
-          - title: Microsoft · Publisher-Subscriber pattern
-            url: https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber
-        prerequisites:
-          - architectural-styles
-          - observer
-      - id: distributed-systems
-        title: Distributed Systems
-        status: planned
-        importance: 3
-        goal: "Plan for partial failures."
-        explanation: "A service may complete an operation even if its response is lost in transit."
-        exercise: "Diagram a timeout after delivery. How would you determine the outcome before retrying?"
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - architectural-styles
-      - id: client-server
-        title: Client-Server
-        status: planned
-        importance: 5
-        goal: "Divide work between client and server."
-        explanation: "The browser can give quick feedback. The server must enforce the rules itself."
-        exercise: "In a local test, send an empty address outside the form and check the response."
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - architectural-styles
-      - id: peer-to-peer
-        title: Peer-to-Peer
-        status: planned
-        importance: 1
-        goal: "Explain what peers share with one another."
-        explanation: "Each participant can both request and provide data."
-        exercise: "Diagram three editors sharing drafts directly. What happens if two edit the same paragraph offline?"
-        resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - architectural-styles
-  - id: architectural-patterns
-    title: Architectural Patterns
-    status: planned
-    importance: 3
-    goal: "Make an architectural style concrete."
-    explanation: "A pattern can describe how to distribute responsibilities or preserve history."
-    exercise: "Show where you would place an unsubscribe rule and how you would display the history."
-    resources:
-      - title: Khalil Stemmler · How to Learn Software Design and Architecture
-        url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-    prerequisites:
-      - architectural-styles
-    children:
-      - id: domain-driven-design
-        title: Domain-Driven Design
-        status: planned
-        importance: 4
-        goal: "Build a model around domain concepts."
-        explanation: "Developers and domain experts develop a ubiquitous language within a bounded context. The same term can mean something different elsewhere."
-        exercise: "Ask an editor what “published” means. Compare it with what the delivery service means by the term."
-        resources:
-          - title: Martin Fowler · Domain Driven Design
-            url: https://martinfowler.com/bliki/DomainDrivenDesign.html
-          - title: Martin Fowler · Bounded Context
-            url: https://martinfowler.com/bliki/BoundedContext.html
-        prerequisites:
-          - architectural-patterns
-          - boundaries-subdomains
-      - id: model-view-controller
-        title: Model-View-Controller
-        status: planned
-        importance: 3
-        goal: "Distribute responsibilities for one screen."
-        explanation: "The controller interprets an action, the model handles state, and the view presents the result."
-        exercise: "Diagram an unsubscribe action in MVC. Where should the rule live if an API also supports unsubscribing?"
-        resources:
-          - title: Martin Fowler · Patterns of Enterprise Application Architecture
-            url: https://martinfowler.com/eaaCatalog/
-        prerequisites:
-          - architectural-patterns
-      - id: event-sourcing
-        title: Event Sourcing
-        status: planned
-        importance: 2
-        goal: "Reconstruct state from history."
-        explanation: "An ordered event stream is the source of state. A snapshot can reduce the work needed to load it."
-        exercise: "Replay signup, confirmation, and unsubscribe. Find the state just before the last event."
-        resources:
-          - title: Martin Fowler · Event Sourcing
-            url: https://martinfowler.com/eaaDev/EventSourcing.html
-        prerequisites:
-          - architectural-patterns
-          - event-driven-architecture
+          - object-oriented-programming
   - id: enterprise-patterns
     title: Enterprise Patterns
     status: planned
-    importance: 5
+    importance: 3
+    level: intermediate
+    hours: 2
     goal: "Give every business rule a clear home."
     explanation: "When multiple interfaces use the same rules, the team needs to agree on where those rules live."
     exercise: "Assign signup responsibilities to the controller, domain, and storage. Test the rule without a UI."
@@ -897,48 +259,42 @@ stages:
       - title: Martin Fowler · Patterns of Enterprise Application Architecture
         url: https://martinfowler.com/eaaCatalog/
     prerequisites:
-      - architectural-patterns
+      - object-oriented-programming
     children:
       - id: validation
         title: Validation
         status: planned
-        importance: 5
+        importance: 4
+        level: beginner
+        hours: 1.5
         goal: "Distinguish invalid input from a business rule violation."
         explanation: "A correctly formatted address may belong to an existing subscriber."
-        exercise: "Create an invalid form submission and a valid request that violates a business rule. Which component catches each problem?"
+        exercise: "Pass a malformed address and a valid but blocked address to the signup function. Test that the caller can distinguish input errors from business rule failures."
         resources:
           - title: Khalil Stemmler · How to Learn Software Design and Architecture
             url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
         prerequisites:
           - enterprise-patterns
-      - id: entities
-        title: Entities
+      - id: business-logic
+        title: Business Logic
         status: planned
         importance: 4
-        goal: "Track the same object through changes."
-        explanation: "A subscription keeps its identity when the reader changes their address."
-        exercise: "Change the address and show that delivery history still belongs to the same subscription."
+        level: intermediate
+        hours: 2
+        goal: "Keep business decisions in the domain."
+        explanation: "Preview and delivery can share the rule for who should receive an issue."
+        exercise: "Build a decision table for pause, confirmation, and unsubscribe. Write one test per row."
         resources:
-          - title: Khalil Stemmler · How to Learn Software Design and Architecture
-            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
-        prerequisites:
-          - enterprise-patterns
-      - id: value-objects
-        title: Value Objects
-        status: planned
-        importance: 4
-        goal: "Compare objects by value."
-        explanation: "Equal values can be used interchangeably. A constructor can reject invalid combinations."
-        exercise: "Create a date range that rejects an end date before its start. Test equality between two instances."
-        resources:
-          - title: Martin Fowler · Value Object
-            url: https://martinfowler.com/bliki/ValueObject.html
+          - title: Martin Fowler · Patterns of Enterprise Application Architecture
+            url: https://martinfowler.com/eaaCatalog/
         prerequisites:
           - enterprise-patterns
       - id: invariants
         title: Invariants
         status: planned
         importance: 5
+        level: advanced
+        hours: 3
         goal: "I can ensure that a reader has at most one active subscription per newsletter, including during concurrent signups."
         explanation: "An invariant must hold after every valid operation, including concurrent calls."
         exercise: "Start two signups at the same time for the same reader and newsletter. Check the stored result, then try a different newsletter."
@@ -958,59 +314,26 @@ stages:
         prerequisites:
           - enterprise-patterns
           - encapsulation
-      - id: business-logic
-        title: Business Logic
-        status: planned
-        importance: 5
-        goal: "Keep business decisions in the domain."
-        explanation: "Preview and delivery can share the rule for who should receive an issue."
-        exercise: "Build a decision table for pause, confirmation, and unsubscribe. Write one test per row."
-        resources:
-          - title: Martin Fowler · Patterns of Enterprise Application Architecture
-            url: https://martinfowler.com/eaaCatalog/
-        prerequisites:
-          - enterprise-patterns
       - id: use-cases
         title: Use Cases
         status: planned
-        importance: 5
+        importance: 3
+        level: intermediate
+        hours: 2
         goal: "Coordinate an individual user action."
         explanation: "A use case retrieves data, asks the model to apply a rule, and saves the outcome."
-        exercise: "Write the steps for confirming a subscription. What happens if saving fails?"
+        exercise: "Implement confirmation with a fake store. Force a write failure and verify that the caller never reports success when the store rejects the update."
         resources:
           - title: Robert C. Martin · The Clean Architecture
             url: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
         prerequisites:
           - enterprise-patterns
-      - id: domain-events
-        title: Domain Events
-        status: planned
-        importance: 3
-        goal: "Make an important domain change visible."
-        explanation: "A domain event tells other parts of the system about something that has already happened."
-        exercise: "Describe SubscriptionConfirmed with the smallest useful payload. When is it safe to notify consumers?"
-        resources:
-          - title: Martin Fowler · Domain Event
-            url: https://martinfowler.com/eaaDev/DomainEvent.html
-        prerequisites:
-          - enterprise-patterns
-          - event-driven-architecture
-      - id: complex-queries
-        title: Complex Queries
-        status: planned
-        importance: 4
-        goal: "Shape reads around the question they answer."
-        explanation: "A report can retrieve an aggregate directly without constructing an object for every subscription."
-        exercise: "Query active readers per newsletter and test a newsletter with no subscribers."
-        resources:
-          - title: Martin Fowler · Patterns of Enterprise Application Architecture
-            url: https://martinfowler.com/eaaCatalog/
-        prerequisites:
-          - enterprise-patterns
       - id: object-relational-mapping
         title: Object-Relational Mapping
         status: planned
-        importance: 3
+        importance: 2
+        level: intermediate
+        hours: 2
         goal: "Separate storage structure from the domain model."
         explanation: "An ORM maps objects to tables. The domain still needs an explicit home for its rules."
         exercise: "Sketch how to store a date range in two columns. What happens if the stored values are invalid?"
@@ -1019,16 +342,146 @@ stages:
             url: https://martinfowler.com/eaaCatalog/
         prerequisites:
           - enterprise-patterns
-      - id: repository
-        title: Repository
+      - id: complex-queries
+        title: Complex Queries
         status: planned
-        importance: 4
-        goal: "Give domain code a focused interface to persistence."
-        explanation: "A repository can hide how a model is loaded and saved."
-        exercise: "Build in-memory and database repositories. Run the same contract test against both."
+        importance: 2
+        level: intermediate
+        hours: 2.5
+        goal: "Shape reads around the question they answer."
+        explanation: "A report can retrieve an aggregate directly without constructing an object for every subscription."
+        exercise: "Query active readers per newsletter. Test an empty newsletter and a reader with two delivery records. Compare the counts with a hand tally."
         resources:
           - title: Martin Fowler · Patterns of Enterprise Application Architecture
             url: https://martinfowler.com/eaaCatalog/
         prerequisites:
           - enterprise-patterns
-          - dependency-inversion
+  - id: design-principles
+    title: Design Principles
+    status: planned
+    importance: 3
+    level: intermediate
+    hours: 2
+    goal: "Justify a design change using a concrete problem."
+    explanation: "Design principles help you see which changes affect multiple parts of the code."
+    exercise: "Replace a fake email provider with one that returns different error codes. Test that the recipient rule stays unchanged and compare the files you edited before and after introducing an adapter."
+    resources:
+      - title: Khalil Stemmler · How to Learn Software Design and Architecture
+        url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
+    prerequisites:
+      - enterprise-patterns
+    children:
+      - id: single-responsibility
+        title: Single Responsibility
+        status: planned
+        importance: 3
+        level: beginner
+        hours: 1.5
+        goal: "Identify one reason for a module to change."
+        explanation: "Layout and recipient selection often change for different stakeholders. This is the S in SOLID."
+        exercise: "Move HTML out of the recipient rule and test the two independently."
+        resources:
+          - title: DigitalOcean · SOLID Principles
+            url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
+        prerequisites:
+          - design-principles
+      - id: dry
+        title: DRY
+        status: planned
+        importance: 3
+        level: beginner
+        hours: 1
+        goal: "Avoid multiple sources of truth for the same rule."
+        explanation: "Identical code can express different rules. Centralize knowledge that must change together."
+        exercise: "Compare the signup and editing deadlines. Should they share a constant?"
+        resources:
+          - title: Khalil Stemmler · How to Learn Software Design and Architecture
+            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
+        prerequisites:
+          - design-principles
+      - id: yagni
+        title: YAGNI
+        status: planned
+        importance: 2
+        level: beginner
+        hours: 1
+        goal: "Defer flexibility until you can demonstrate the need."
+        explanation: "An unused extension point still takes time to understand and maintain."
+        exercise: "Remove support for a hypothetical third channel. Which real requirement became harder to meet?"
+        resources:
+          - title: Khalil Stemmler · How to Learn Software Design and Architecture
+            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
+        prerequisites:
+          - design-principles
+      - id: composition-over-inheritance
+        title: Composition over Inheritance
+        status: planned
+        importance: 1
+        level: intermediate
+        hours: 1.5
+        goal: "Assemble interchangeable parts."
+        explanation: "When newsletters and channels vary independently, inheritance can create a separate class for every combination."
+        exercise: "Combine two newsletter types with two channels without creating four subclasses."
+        resources:
+          - title: Khalil Stemmler · How to Learn Software Design and Architecture
+            url: https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/
+        prerequisites:
+          - design-principles
+      - id: program-to-interfaces
+        title: Program to Interfaces
+        status: planned
+        importance: 3
+        level: intermediate
+        hours: 1.5
+        goal: "Limit what a caller knows about its dependencies."
+        explanation: "A contract can hide provider-specific fields and error codes."
+        exercise: "Replace a provider type in a function with the smallest interface the function uses."
+        resources:
+          - title: TypeScript · Classes
+            url: https://www.typescriptlang.org/docs/handbook/2/classes.html
+        prerequisites:
+          - design-principles
+      - id: adapter
+        title: Adapter
+        status: planned
+        importance: 4
+        level: intermediate
+        hours: 2
+        goal: "Translate between two interfaces."
+        explanation: "An adapter can map provider responses to errors the rest of the code understands."
+        exercise: "Map two provider responses to one delivery result type. Test success, rejection and an unknown error code for each provider."
+        resources:
+          - title: Refactoring.Guru · Adapter
+            url: https://refactoring.guru/design-patterns/adapter
+        prerequisites:
+          - design-principles
+          - program-to-interfaces
+      - id: dependency-inversion
+        title: Dependency Inversion
+        status: planned
+        importance: 2
+        level: advanced
+        hours: 2
+        goal: "Let the core's needs define the contract."
+        explanation: "The core can define what it needs from storage. Database code implements that contract."
+        exercise: "Move the contract into the use case and redraw the import arrows."
+        resources:
+          - title: DigitalOcean · SOLID Principles
+            url: https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
+        prerequisites:
+          - design-principles
+          - program-to-interfaces
+      - id: singleton
+        title: Singleton
+        status: planned
+        importance: 1
+        level: intermediate
+        hours: 1
+        goal: "Assess the consequences of a single shared instance."
+        explanation: "A shared instance can leak state across tests and hide dependencies."
+        exercise: "Run two tests with different configurations in reverse order. Then try passing the instance in."
+        resources:
+          - title: Refactoring.Guru · Singleton
+            url: https://refactoring.guru/design-patterns/singleton
+        prerequisites:
+          - design-principles
