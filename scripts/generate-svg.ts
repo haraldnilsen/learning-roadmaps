@@ -3,6 +3,7 @@ import { roadmaps } from "../roadmaps";
 type Topic = {
   title: string;
   status: "planned" | "learning" | "understood";
+  importance: number;
   children?: Topic[];
 };
 
@@ -15,7 +16,7 @@ const escapeText = (value: string) =>
 for (const roadmap of roadmaps) {
   const shapes: string[] = [];
   const marks = { planned: "○", learning: "◐", understood: "✓" };
-  let y = 64;
+  let y = 85;
 
   function draw(topic: Topic, depth: number, parentY: number) {
     const x = 22 + depth * 32;
@@ -29,8 +30,9 @@ for (const roadmap of roadmaps) {
       shapes.push(
         `<path d="M${x - 16} ${parentY + 40} V${row + 20} h16" stroke="#213042" fill="none"/>`,
       );
-    shapes.push(`<rect x="${x}" y="${row}" width="${536 - x}" height="40" rx="7" fill="${fill}" stroke="#213042" stroke-width="2"/>
-  <text x="${x + 12}" y="${row + 26}" font-weight="${depth ? 400 : 700}">${marks[topic.status]} ${escapeText(topic.title)}</text>`);
+    shapes.push(`<rect x="${x}" y="${row}" width="${676 - x}" height="40" rx="7" fill="${fill}" stroke="#213042" stroke-width="2"/>
+  <text x="${x + 12}" y="${row + 26}" font-weight="${depth ? 400 : 700}">${marks[topic.status]} ${escapeText(topic.title)}</text>
+  <text x="660" y="${row + 25}" text-anchor="end" font-size="13" font-weight="600">Importance ${topic.importance}/5</text>`);
     y += 50;
     for (const child of topic.children ?? []) draw(child, depth + 1, row);
   }
@@ -40,10 +42,11 @@ for (const roadmap of roadmaps) {
   }
   await Bun.write(
     `dist/${roadmap.id}.svg`,
-    `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="560" height="${y}" viewBox="0 0 560 ${y}" font-family="system-ui,sans-serif" font-size="17" fill="#213042">
+    `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="700" height="${y}" viewBox="0 0 700 ${y}" font-family="system-ui,sans-serif" font-size="17" fill="#213042">
 <title>${escapeText(roadmap.title)}</title>
-<rect width="560" height="${y}" fill="#fffcf1"/>
-<text x="22" y="38" font-size="16">${escapeText(roadmap.title)}　○ Planned　 ◐ Practicing　 ✓ Mastered</text>
+<rect width="700" height="${y}" fill="#fffcf1"/>
+<text x="22" y="32" font-size="20" font-weight="700">${escapeText(roadmap.title)}</text>
+<text x="22" y="60" font-size="14">○ Planned · ◐ Practicing · ✓ Mastered · Importance: 1 optional – 5 essential</text>
 ${shapes.join("\n")}
 </svg>`,
   );

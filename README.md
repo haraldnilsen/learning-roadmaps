@@ -1,8 +1,30 @@
 # Learning Roadmaps
 
-[UX Design](https://haraldnilsen.github.io/learning-roadmaps/?map=ux-design) · [Software Design](https://haraldnilsen.github.io/learning-roadmaps/?map=software-design)
+[UX Design](https://haraldnilsen.github.io/learning-roadmaps/?map=ux-design) · [Software Design](https://haraldnilsen.github.io/learning-roadmaps/?map=software-design) · [System Architecture](https://haraldnilsen.github.io/learning-roadmaps/?map=system-architecture)
 
-Select a topic to see its learning goal, an exercise, and resources. Switch roadmaps at the top of the page.
+Select a topic to see its learning goal, importance, an exercise, and resources. Switch roadmaps at the top of the page.
+
+## Learning direction and priority
+
+The goal is to become a hands-on software architect: understand the problem, own domain and architectural decisions, and design, implement and operate reliable systems. The learning maps support a solo developer working on full-stack TypeScript projects in a monorepo, with AI as a collaborator.
+
+**Learning order:** Within each subject, progress from concrete, fundamental building blocks and beginner-friendly concepts toward higher abstractions, integration and experienced judgment. Place prerequisites before dependent topics. Stages combine their subtopics into an end-to-end task; each topic has independent progress. Where an early overview helps orientation, introduce it briefly and revisit it when the relevant foundations are in place.
+
+**Working order:** When designing a new project or feature, work top-down instead: start with user needs, requirements and constraints, then the system context and responsibilities, data and request flows, module boundaries, and finally implementation details. Revisit earlier decisions as evidence changes.
+
+**Importance:** Every stage and subtopic has an integer `importance` from 1 to 5, visible on its card, independent of status, difficulty and learning order:
+
+| Rating | Meaning |
+| --- | --- |
+| 5 | Essential: prioritize early; foundational or necessary for safe, reliable systems |
+| 4 | High value: broadly useful in day-to-day development and design |
+| 3 | Useful when relevant: practice when a project has the corresponding need |
+| 2 | Specialized: learn when a concrete requirement justifies it |
+| 1 | Optional awareness: recognize the concept; defer deeper study until needed |
+
+Choose the highest-value relevant topic whose prerequisites you can explain or are ready to practice. Do not use priority to skip necessary prerequisites or assume mastery. Rate each topic independently; a difficult topic can be low priority and a beginner topic can be essential. Use the same scale for future roadmaps.
+
+Own domain definitions, user experience choices, quality requirements, trade-offs and acceptance criteria. Use AI to propose alternatives, implement agreed details, write tests and challenge decisions. Assess mastery independently.
 
 ## UX Design
 
@@ -16,6 +38,12 @@ Follow [Khalil Stemmler's nine stages](https://khalilstemmler.com/articles/softw
 
 [View Software Design progress](https://haraldnilsen.github.io/learning-roadmaps/software-design.svg) · [Edit Software Design topics](roadmaps/software-design.yaml)
 
+## System Architecture
+
+Learn from runtime and web foundations through data integrity, monorepo and application boundaries, integration workflows, security, operation and whole-system architecture judgment. Use the same fictional newsletter service to connect the stages. Software Design covers the underlying code-level principles and patterns; use those as references instead of repeating them.
+
+[View System Architecture progress](https://haraldnilsen.github.io/learning-roadmaps/system-architecture.svg) · [Edit System Architecture topics](roadmaps/system-architecture.yaml)
+
 ## Publishing and local preview
 
 The repository and website are public. Anyone can read the notes and Git history. Use fictional examples when learning from work you cannot share.
@@ -25,6 +53,7 @@ When you push to `main`, GitHub Actions builds the website and an SVG for each r
 Build the site locally from the repository root with Bun 1.3.1, then serve it on your machine.
 
 ```sh
+bun test
 bun build viewer/index.html --outdir dist
 bun scripts/generate-svg.ts
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
@@ -56,7 +85,7 @@ Search for `status: learning` to find topics you are practicing. Use `planned` f
 
 Each YAML file under `roadmaps/` describes one subject. Register new roadmaps in the [roadmap index](roadmaps/index.ts) and link to them here with `?map=<id>`. Put `stages` in learning order and add subtopics to the relevant topic's `children`. The structure supports additional levels.
 
-Give each topic a unique, stable `id`. Use `prerequisites` to reference earlier topics. The [schema](schemas/roadmap.schema.json) checks the fields and structure. Check ID uniqueness and references separately.
+Give each topic a unique, stable `id` and an explicit integer `importance` (1–5) using the scale above. Use `prerequisites` to reference earlier topics. The [schema](schemas/roadmap.schema.json) checks the fields and structure. Check ID uniqueness and references separately.
 
 Under `resources`, provide a title and an HTTPS link. You can also connect a topic to projects and [your own notes](notes/README.md). A topic can include these optional fields.
 

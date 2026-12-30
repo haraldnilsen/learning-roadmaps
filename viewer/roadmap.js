@@ -19,6 +19,13 @@ const labels = {
   learning: "Practicing",
   understood: "Mastered",
 };
+const importanceLabels = {
+  1: "Optional awareness",
+  2: "Specialized",
+  3: "Useful when relevant",
+  4: "High value",
+  5: "Essential",
+};
 const entries = [];
 const byId = new Map();
 function append(tag, parent, text) {
@@ -29,13 +36,18 @@ function append(tag, parent, text) {
 }
 function register(topic, parent, stage) {
   const index = entries.length;
-  const button = append("button", sheet, topic.title);
+  const button = append("button", sheet);
+  append("span", button, topic.title).className = "node-title";
+  append("span", button, "Importance " + topic.importance + "/5").className = "importance";
   const entry = { topic, parent, stage, button, index };
   entries.push(entry);
   byId.set(topic.id, entry);
   button.className = "node " + topic.status;
   button.style.setProperty("--tilt", (((index * 7) % 5) - 2) * 0.65 + "deg");
-  button.setAttribute("aria-label", topic.title + ", " + labels[topic.status]);
+  button.setAttribute("aria-label",
+    topic.title + ", " + labels[topic.status] + ", importance " +
+    topic.importance + " out of 5: " + importanceLabels[topic.importance]);
+  button.dataset.importance = topic.importance;
   if (!parent) {
     button.classList.add("stage");
     append("small", button, "STEP " + String(stage + 1).padStart(2, "0"));
@@ -121,6 +133,7 @@ function openTopic(entry) {
     a.target = "_blank";
     a.rel = "noopener noreferrer";
   }
+  section("Importance", topic.importance + "/5 · " + importanceLabels[topic.importance]);
   section("Learning goal", topic.goal);
   append("p", details, topic.explanation);
   section("Exercise", topic.exercise);
@@ -198,19 +211,19 @@ function layout() {
     const sign = stage.stage % 2 ? -1 : 1;
     const children = stage.children;
     const rows = Math.max(1, Math.ceil(children.length / 2));
-    const y = top + (narrow ? 67 : Math.max(98, rows * 43 + 24));
+    const y = top + (narrow ? 75 : Math.max(110, rows * 53 + 24));
     const x = narrow ? 166 : 430 - sign * 42;
-    place(stage, x, y, narrow ? 215 : 224, 70);
-    let bottom = y + 35;
+    place(stage, x, y, narrow ? 215 : 224, 88);
+    let bottom = y + 44;
     function branches(entry, depth) {
       entry.children.forEach((child, i) => {
         const side = i % 2 === 0 ? -sign : sign;
         const cx = narrow ? 199 + Math.min(depth, 2) * 9 : x + side * 273;
         const cy = narrow
-          ? bottom + 86
+          ? bottom + 100
           : y +
-            (Math.floor(i / 2) - (Math.ceil(children.length / 2) - 1) / 2) * 86;
-        place(child, cx, cy, narrow ? 214 : 204, 64);
+            (Math.floor(i / 2) - (Math.ceil(children.length / 2) - 1) / 2) * 106;
+        place(child, cx, cy, narrow ? 214 : 204, 80);
         if (narrow) {
           const elbow = 68 + Math.min(depth, 4) * 9;
           line(
@@ -243,15 +256,15 @@ function layout() {
             true,
           );
         }
-        bottom = Math.max(bottom, cy + 32);
+        bottom = Math.max(bottom, cy + 40);
         branches(child, depth + 1);
       });
     }
     branches(stage, 0);
     const prev = stages[stage.stage - 1];
     if (prev) {
-      const end = y - 43;
-      const start = prev.y + 39;
+      const end = y - 52;
+      const start = prev.y + 48;
       if (narrow)
         line(
           "M" +

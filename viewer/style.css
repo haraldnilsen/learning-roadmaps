@@ -38,6 +38,7 @@ header,
 }
 nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   font: 600 14px system-ui;
 }
@@ -144,8 +145,11 @@ path {
 }
 .node {
   position: absolute;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   font: 600 16px/1.08 var(--pen);
   border: 2px solid;
   border-radius: 6px 12px 5px 10px / 10px 5px 9px 4px;
@@ -291,4 +295,26 @@ fieldset input {
   height: 18px;
   margin: 3px 0 0;
   accent-color: #17654e;
+}
+
+.node-title {
+  max-width: 100%;
+}
+.node .importance {
+  flex-shrink: 0;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font: 650 11px/1.25 system-ui;
+  padding: 2px 6px;
+  background: #fffef9;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.node[data-importance="5"] .importance {
+  background: var(--ink);
+  color: #fffef9;
+}
+.importance-key {
+  font-size: inherit;
+  margin: 0;
 }

@@ -107,6 +107,7 @@
         "id",
         "title",
         "status",
+        "importance",
         "goal",
         "explanation",
         "exercise",
@@ -123,6 +124,12 @@
         },
         "status": {
           "enum": ["planned", "learning", "understood"]
+        },
+        "importance": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Learning value for a hands-on solo software architect; independent of progress and order."
         },
         "mastery": {
           "type": "object",

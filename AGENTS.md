@@ -2,10 +2,19 @@
 
 Use this workflow when I ask for a learning session or want to connect a task to a roadmap. For other tasks, go straight to my request.
 
+## Roadmap design conventions
+
+Use the learning direction and priority scale in README.md for all roadmap changes.
+
+- Sequence topics from concrete, beginner-friendly foundations toward higher levels of abstraction and experienced system-level judgment. Put prerequisites before dependents; avoid duplicating topics already covered by other maps.
+- For an actual new project or feature, begin top-down with user needs, requirements, constraints, system context and responsibilities. Refine flows, module boundaries and implementation only after the higher-level intent is understood.
+- Every stage and subtopic must have an explicit integer `importance` from 1 to 5. 5 = essential, 4 = high value, 3 = useful when relevant, 2 = specialized, 1 = optional awareness. Rate independently of progress, difficulty and ordering. Prioritize the highest-value relevant topic without skipping necessary prerequisites.
+- Tailor examples to a solo full-stack TypeScript developer in a monorepo. Keep domain and architecture decisions with the learner. Use fictional examples when work context cannot be shared.
+
 ## Start a session
 
 1. Read the relevant YAML files under `roadmaps/` in this repository. If you are working in a different repository, use the roadmap path I provided. Tell me if you cannot access it.
-2. Start with the task or concept I chose. If I am unsure, suggest one topic and briefly explain why it fits. Show its path, for example `Software Design → Enterprise Patterns → Invariants`. Check prerequisites and earlier notes.
+2. Start with the task or concept I chose. If I am unsure, suggest one topic and briefly explain why it fits. Show its path, for example `Software Design → Enterprise Patterns → Invariants`. Check prerequisites, importance and earlier notes.
 3. If no topic fits, suggest where a new one could go. Let me choose before adding it.
 4. Ask one concrete question about the task. Let me explain what the system should do and what solution I am considering. Wait for my answer before suggesting a solution unless I ask you to show one.
 
@@ -28,7 +37,7 @@ Show me the fields and notes you propose to change. Wait for my approval before 
 
 Write concept names, goals, explanations, exercises, and mastery criteria in English using established technical terms. Follow `schemas/roadmap.schema.json`. Preserve existing IDs. Put new subtopics in `children` under the correct parent. Explain each new stage's place in the sequence.
 
-Parse changed YAML files with a YAML parser. Check that IDs are unique within each roadmap, prerequisites point to earlier topics, and referenced note files exist. Check resource titles and HTTPS links. Review the Git diff and run `git diff --check` in the roadmap repository. Report what you checked and any gaps. Follow my instructions about commits and pushes.
+Parse changed YAML files with a YAML parser. Check that IDs are unique within each roadmap, prerequisites point to earlier topics, and referenced note files exist. Check every importance value is an integer from 1 to 5; run `bun test`. Check resource titles and HTTPS links. Review the Git diff and run `git diff --check` in the roadmap repository. Report what you checked and any gaps. Follow my instructions about commits and pushes.
 
 ## Mastery requirements
 

@@ -5,6 +5,7 @@ stages:
   - id: human-behavior
     title: Human Behavior
     status: planned
+    importance: 5
     goal: "I can investigate how attention and expectations influence a reader's decision to subscribe."
     explanation: "A reader on their way to work may have only a few seconds to understand what a newsletter offers."
     exercise: "Show a signup page for five seconds. Hide it, ask what the reader expects to receive, then show it again and ask what gave them that impression."
@@ -25,6 +26,7 @@ stages:
       - id: attention-memory
         title: Attention & Memory
         status: planned
+        importance: 4
         goal: "I can redesign a newsletter choice to support recognition rather than recall and test which details readers can find at the point of choice."
         explanation: "A visible sample helps readers recognize a newsletter they saw earlier. A title alone may require them to recall details from another page."
         exercise: "Sketch two versions of a frequency choice, one with only newsletter names and one with labeled sample issues beside the options. Ask readers to find the right issue and note any backtracking or request for help."
@@ -46,6 +48,7 @@ stages:
       - id: mental-models
         title: Mental Models
         status: planned
+        importance: 5
         goal: "I can uncover and test what readers expect when they select “Follow.”"
         explanation: "One reader may expect in-app notifications when they follow a topic. Another may expect email."
         exercise: "Ask three people individually what they expect before they select “Follow.” Compare their predictions with what happens. Try an alternative button label with new participants."
@@ -67,6 +70,7 @@ stages:
       - id: habits-defaults
         title: Habits & Defaults
         status: planned
+        importance: 4
         goal: "I can design and test a newsletter frequency choice that makes the default visible and easy to change."
         explanation: "Readers may accept a preselected option without noticing it. A familiar routine may also lead them to overlook a new setting."
         exercise: "Prototype a frequency choice with a clearly labeled default and a second version that requires an explicit choice. Ask participants how often they expect email and have them change their selection."
@@ -88,6 +92,7 @@ stages:
   - id: user-research
     title: User Research
     status: planned
+    importance: 5
     goal: "I can investigate a newsletter problem and turn evidence from interviews and observation into a user need I can test."
     explanation: "Questions about recent behavior elicit examples that can be checked against what people actually do."
     exercise: "Write a hypothesis about why readers unsubscribe. Interview two readers about their last experience, observe a related task with a test account, and document a finding and a limitation."
@@ -112,6 +117,7 @@ stages:
       - id: interviews
         title: Interviews
         status: planned
+        importance: 5
         goal: "I can conduct an interview that elicits a concrete example of recent reader behavior."
         explanation: "Asking about the last time something happened helps a participant recall the situation, the choices they faced, and what they did."
         exercise: "Replace “Would you use a pause button?” with a question about the last time newsletter volume became a problem. Ask about the trigger, what they did, and what happened next."
@@ -133,6 +139,7 @@ stages:
       - id: observation
         title: Observation
         status: planned
+        importance: 4
         goal: "I can record what a participant does in a task and distinguish evidence from interpretation."
         explanation: "“Opened the menu three times” describes behavior. “Was confused” is a possible interpretation."
         exercise: "Observe someone finding a previous newsletter issue in a test account. Record the actions in order and write two possible explanations for one point of friction."
@@ -154,6 +161,7 @@ stages:
       - id: user-needs
         title: User Needs
         status: planned
+        importance: 5
         goal: "I can turn a feature request into an evidence-backed statement of what a reader needs to accomplish."
         explanation: "A request for more notifications may reflect a need to keep track of one important deadline."
         exercise: "Use a reader example to describe their situation, goal, and reason without naming a feature. Sketch two ways to meet the need and list one thing to verify."
@@ -175,6 +183,7 @@ stages:
   - id: product-understanding
     title: Product Understanding
     status: planned
+    importance: 5
     goal: "I can define who a newsletter serves, map how they receive its value, and select a measure that tests whether it delivers on its promise."
     explanation: "More signups alone reveal little about whether the newsletter meets readers' expectations."
     exercise: "Choose an audience for a morning newsletter. Map the path from first seeing the offer to receiving the first issue, and define a success metric and a guardrail."
@@ -197,6 +206,7 @@ stages:
       - id: target-users
         title: Target Users
         status: planned
+        importance: 4
         goal: "I can define a target audience by observable needs and circumstances and identify who falls outside that scope."
         explanation: "A commuter and a weekend reader may have similar demographics and very different time constraints."
         exercise: "Describe one observed reading situation. Define who the design is for, include one plausible case outside that scope, and mark the assumptions that still need research."
@@ -218,6 +228,7 @@ stages:
       - id: journey-mapping
         title: Journey Mapping
         status: planned
+        importance: 5
         goal: "I can map the reader's path from an article to the first newsletter issue and identify a breakdown at a channel handoff."
         explanation: "Signup continues in the inbox after the reader leaves the website."
         exercise: "Map the reader's actions, touchpoints, and expectations from article to first issue. Mark where missing email could block progress and label any unverified assumptions."
@@ -240,6 +251,7 @@ stages:
       - id: success-metrics
         title: Success Metrics
         status: planned
+        importance: 5
         goal: "I can define a success metric and a guardrail for a signup change, with a denominator, time window, and decision threshold."
         explanation: "A more prominent button could increase clicks while also increasing immediate unsubscribes."
         exercise: "Define what to count during the first week, who enters each denominator, and which result would trigger a review. Calculate both rates using a small sample dataset."
@@ -261,6 +273,7 @@ stages:
   - id: information-architecture
     title: Information Architecture
     status: planned
+    importance: 5
     goal: "I can organize newsletter and account controls into a navigation structure and test whether readers can find an important setting."
     explanation: "Groups and labels help readers predict where a setting lives."
     exercise: "Group newsletter, notification, and account settings into a small menu. Give readers a cancellation task and record their first choices and any backtracking."
@@ -285,6 +298,7 @@ stages:
       - id: card-sorting
         title: Card Sorting
         status: planned
+        importance: 3
         goal: "I can run an open card sort and use the results to propose an initial grouping for newsletter settings."
         explanation: "Grouping items and naming the groups reveals which concepts participants associate."
         exercise: "Write six settings on cards. Ask two participants to group and label them independently, then compare where they agree and where they differ."
@@ -306,6 +320,7 @@ stages:
       - id: labels-navigation
         title: Labels & Navigation
         status: planned
+        importance: 5
         goal: "I can test whether menu labels help readers predict where they can change newsletter frequency."
         explanation: "A strong navigation label helps readers predict what the destination contains."
         exercise: "Show a text-only menu and ask participants where they would change how often newsletters arrive. Record their first choice and ask what they expect to find there."
@@ -328,6 +343,7 @@ stages:
       - id: user-flows
         title: User Flows
         status: planned
+        importance: 5
         goal: "I can diagram a signup flow for new and existing subscribers, including decisions and a recovery route."
         explanation: "A user flow shows the actions and decisions inside a product, including routes through errors."
         exercise: "Draw signup for someone new and someone already subscribed. Include a failed submission, show where paths merge, and walk through each route with a colleague."
@@ -349,6 +365,7 @@ stages:
   - id: interaction-design
     title: Interaction Design
     status: planned
+    importance: 5
     goal: "I can design and test a signup interaction that explains each system state and gives readers a way to recover from failure."
     explanation: "A click may start a process that takes time. The interface should tell readers what is happening and what they can do next."
     exercise: "Prototype the form before submission, during a delay, after an error, and after a confirmation email is sent. Walk someone through a delayed response and a failed attempt."
@@ -373,6 +390,7 @@ stages:
       - id: calls-to-action
         title: Calls to Action
         status: planned
+        importance: 4
         goal: "I can write a primary call to action and confirmation message that accurately set expectations about the next step."
         explanation: "When signup still requires clicking a link in an email, “Done” can suggest that the process is complete."
         exercise: "Draft two button and confirmation pairs. Ask readers to predict what clicking the button does and to say what they should do after seeing the confirmation."
@@ -394,6 +412,7 @@ stages:
       - id: feedback-states
         title: Feedback & States
         status: planned
+        importance: 5
         goal: "I can distinguish sending, email sent, and subscription confirmed with feedback a reader can perceive visually and with a screen reader."
         explanation: "Readers need to know what the system just did and whether any action remains."
         exercise: "Write messages for the three states and prototype the state changes. Check what is visible and what is announced while keyboard focus stays on the form."
@@ -416,6 +435,7 @@ stages:
       - id: error-recovery
         title: Error Recovery
         status: planned
+        importance: 5
         goal: "I can design and test separate recovery paths for invalid input and interrupted submission while preserving valid choices."
         explanation: "A specific field error helps readers correct an address. A connection failure calls for different guidance and a retry path."
         exercise: "Prototype an invalid address and a dropped connection. Check whether a participant can correct or retry each case without re-entering valid information."
@@ -437,6 +457,7 @@ stages:
   - id: visual-design
     title: Visual Design
     status: planned
+    importance: 4
     goal: "I can design a mobile signup page whose hierarchy, typography, contrast, and focus order help readers find the offer and act on it."
     explanation: "Size, spacing, and contrast influence what readers notice first. The layout also needs to support reading and keyboard navigation."
     exercise: "Sketch the page in grayscale and test the order in which people find the heading, frequency, and action. Check contrast, text enlargement, and keyboard navigation and revise one issue."
@@ -461,6 +482,7 @@ stages:
       - id: hierarchy-typography
         title: Hierarchy & Typography
         status: planned
+        importance: 4
         goal: "I can create a scannable hierarchy that retains the right reading order with enlarged text and long titles."
         explanation: "Headings and spacing show which elements belong together. A long title may wrap and change the appearance of those groups."
         exercise: "Try a long newsletter name and double text size in a narrow layout. Check for clipping and whether the title, frequency, and action are still easy to find."
@@ -482,6 +504,7 @@ stages:
       - id: color-contrast
         title: Color & Contrast
         status: planned
+        importance: 4
         goal: "I can verify the contrast of an error message and communicate the error without relying on color alone."
         explanation: "A red border can draw attention to an error, while a clear message identifies what needs to be corrected."
         exercise: "Measure contrast for the error text against its background. Add text that identifies the affected field and the correction, then inspect the result in grayscale."
@@ -503,6 +526,7 @@ stages:
       - id: accessible-layout
         title: Accessible Layout
         status: planned
+        importance: 5
         goal: "I can build a responsive form with logical keyboard focus order and visible focus on narrow and wide screens."
         explanation: "Visual reordering can separate what the eye follows from what keyboard navigation follows."
         exercise: "Tab through the form at two widths. Record where focus moves, check that it remains visible, and fix one mismatch between focus order and reading order."
@@ -525,6 +549,7 @@ stages:
   - id: prototyping
     title: Prototyping
     status: planned
+    importance: 5
     goal: "I can select and build the lowest-fidelity prototype that answers a specific design question."
     explanation: "A paper sketch can help evaluate content order. A functional form can expose problems with keyboard interaction."
     exercise: "State one uncertainty about signup, pick the minimum fidelity needed, and build a prototype that lets a participant complete the relevant task. Record what the prototype cannot test."
@@ -549,6 +574,7 @@ stages:
       - id: wireframes
         title: Wireframes
         status: planned
+        importance: 4
         goal: "I can compare two low-fidelity mobile layouts and choose one based on how well it supports the reader's task."
         explanation: "A rough sketch makes it easy to move content and compare layouts before committing to visual details."
         exercise: "Sketch two versions with the sample issue above and below the form. Ask someone to locate the sample and show where they would subscribe, then note what each layout makes easier."
@@ -570,6 +596,7 @@ stages:
       - id: figma-prototype
         title: Figma Prototype
         status: planned
+        importance: 3
         goal: "I can build a clickable Figma prototype that supports signup, error correction, and confirmation."
         explanation: "A clickable model lets a participant try transitions and recovery routes before the service is built."
         exercise: "Connect the form, error, and confirmation screens in Figma. Ask someone to correct an invalid address and finish the task from the prototype's entry point."
@@ -592,6 +619,7 @@ stages:
   - id: usability-testing
     title: Usability Testing
     status: planned
+    importance: 5
     goal: "I can run a moderated usability test, identify where participants get stuck, and check whether a targeted change helps."
     explanation: "Watching someone attempt a realistic task shows what they can do independently and where they need help."
     exercise: "Ask participants to set up local news every Friday using the prototype. Record outcomes and prompts, revise one observed obstacle, and repeat the task with a new participant."
@@ -616,6 +644,7 @@ stages:
       - id: test-tasks
         title: Test Tasks
         status: planned
+        importance: 5
         goal: "I can write a realistic usability test task with a measurable outcome and no cues about the interface path."
         explanation: "Button names in a task can give away the route and hide navigation problems."
         exercise: "Rewrite “Click Pause” as a holiday scenario. Define what counts as success and pilot the task to check that the participant understands the goal."
@@ -637,6 +666,7 @@ stages:
       - id: findings-iteration
         title: Findings & Iteration
         status: planned
+        importance: 5
         goal: "I can turn an observed usability issue into one design change and retest it using a comparable task."
         explanation: "A repeated obstacle is a candidate for revision. A repeatable task helps check whether the revision addresses it."
         exercise: "Record a specific breakdown with supporting observations. Change one design detail, predict what should improve, and repeat the same task with a new participant."

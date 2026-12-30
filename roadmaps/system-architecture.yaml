@@ -1,0 +1,807 @@
+# yaml-language-server: $schema=../schemas/roadmap.schema.json
+id: system-architecture
+title: System Architecture
+stages:
+  - id: runtime-foundations
+    title: Runtime & Web Foundations
+    status: planned
+    importance: 5
+    goal: I can trace a newsletter signup from the browser through a server to persistent storage and back.
+    explanation: Start with what actually executes, communicates and persists. Higher-level architecture cannot be understood
+      without the runtime boundaries.
+    exercise: In a local TypeScript app, trace one successful signup and one rejected input. Record the request, server execution,
+      database write and response; identify where the data changes shape.
+    mastery:
+      theory:
+        - I can explain client versus server execution, an HTTP request and why TypeScript types alone cannot validate external
+          input.
+      practice:
+        - I can trace both requests using developer tools or logs and show that only valid input changes persistent state.
+      judgment:
+        - I can compare validation in the browser and at the server boundary and justify why they serve different purposes.
+      transfer:
+        - I can trace an unfamiliar update request and identify its input, authoritative state and observable outcome.
+      question: A client reports success but the data never reaches the database. Where would you begin investigating and
+        why?
+    resources:
+      - title: MDN · Overview of HTTP
+        url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+      - title: TypeScript · Narrowing
+        url: https://www.typescriptlang.org/docs/handbook/2/narrowing
+    children:
+      - id: http-request-lifecycle
+        title: HTTP Request Lifecycle
+        status: planned
+        importance: 5
+        goal: I can trace an HTTP request and explain its response status, headers and body.
+        explanation: The browser and server communicate through a protocol; a successful HTTP response is not automatically
+          proof of a completed business operation.
+        exercise: Inspect a signup request in developer tools. Repeat it with malformed input and compare status, headers,
+          response body and database state.
+        mastery:
+          theory:
+            - I can describe the roles of the URL, method, headers, body and status with a signup example.
+          practice:
+            - I can capture and explain one successful and one rejected request, with evidence of their server-side outcomes.
+          judgment:
+            - I can choose whether to return an accepted or completed response for an operation that still has work pending.
+          transfer:
+            - I can diagnose an unfamiliar failed request using its actual response rather than the UI message.
+          question: What does a 202 response tell a client, and what does it not guarantee?
+        resources:
+          - title: MDN · Overview of HTTP
+            url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+        prerequisites:
+          - runtime-foundations
+      - id: runtime-async
+        title: Runtime & Asynchronous Work
+        status: planned
+        importance: 4
+        goal: I can distinguish asynchronous I/O from CPU-bound work in a JavaScript server.
+        explanation: A promise can represent waiting for I/O, but synchronous CPU work still blocks other JavaScript callbacks.
+        exercise: Measure two concurrent signup requests while a test handler waits on a delayed promise; compare with a handler
+          performing a long synchronous calculation.
+        mastery:
+          theory:
+            - I can explain the event loop with an example of waiting on network I/O.
+          practice:
+            - I can show measurements that distinguish the effect of waiting from blocking the event loop.
+          judgment:
+            - I can justify keeping a small calculation inline or moving expensive processing off the request path based on
+              measured impact.
+          transfer:
+            - I can identify a blocking operation in an unfamiliar import workflow and propose a measurement.
+          question: Why can an async function still make every request on one runtime instance slow?
+        resources:
+          - title: Node.js · The Event Loop
+            url: https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick
+        prerequisites:
+          - http-request-lifecycle
+      - id: runtime-contracts
+        title: Types & Runtime Contracts
+        status: planned
+        importance: 5
+        goal: I can validate untrusted inputs at a boundary and convert them to domain types.
+        explanation: TypeScript helps within the program, but requests, files and provider responses are runtime data.
+        exercise: Send valid, missing and malformed email fields to a test endpoint. Validate before constructing a signup
+          command; test that invalid data never reaches storage.
+        mastery:
+          theory:
+            - I can explain the difference between a compile-time type and a runtime validation result.
+          practice:
+            - I can demonstrate three input cases, typed success and a predictable failure response without unsafe assertions.
+          judgment:
+            - I can justify a validation boundary and explain why duplicating every rule in the client is insufficient.
+          transfer:
+            - I can validate an unfamiliar external response and represent success and failure explicitly.
+          question: A JSON response is cast to Subscription with as. What risks remain even if TypeScript compiles?
+        resources:
+          - title: TypeScript · Narrowing
+            url: https://www.typescriptlang.org/docs/handbook/2/narrowing
+          - title: OWASP · Application Security Verification Standard
+            url: https://asvs.owasp.org/
+        prerequisites:
+          - http-request-lifecycle
+  - id: data-architecture
+    title: Data Architecture
+    status: planned
+    importance: 5
+    goal: I can design a persistent subscription model that preserves its rules under concurrent requests and schema changes.
+    explanation: Data outlives a UI and often a deployment. Storage guarantees, ownership and safe evolution underpin the
+      next layers.
+    exercise: Model readers, newsletters and subscription states. Test simultaneous signups, inspect a representative query
+      plan and rehearse adding a field without losing data.
+    mastery:
+      theory:
+        - I can explain why an application check, a database constraint and a transaction provide different guarantees.
+      practice:
+        - I can show a schema, a concurrency test, query evidence and a migration on synthetic data.
+      judgment:
+        - I can compare alternative constraints or transaction boundaries and explain their effects on correctness and cost.
+      transfer:
+        - I can design a storage model for an unfamiliar reservation workflow with one race condition.
+      question: Two requests read that no subscription exists, then both insert. How do you preserve the business rule?
+    resources:
+      - title: PostgreSQL · Constraints
+        url: https://www.postgresql.org/docs/current/ddl-constraints.html
+      - title: PostgreSQL · Transaction Isolation
+        url: https://www.postgresql.org/docs/current/transaction-iso.html
+    prerequisites:
+      - runtime-foundations
+    children:
+      - id: data-model-constraints
+        title: Data Models & Constraints
+        status: planned
+        importance: 5
+        goal: I can model subscription states and enforce invariants with database constraints.
+        explanation: A database constraint protects stored facts even when several application paths write the same tables.
+        exercise: Draw a small schema. Define the meaning of active, pending and paused. Add a suitable uniqueness rule and
+          test an attempted duplicate.
+        mastery:
+          theory:
+            - I can explain primary keys, foreign keys and uniqueness using the subscription model.
+          practice:
+            - I can demonstrate a rejected invalid or duplicate write even when it bypasses the UI.
+          judgment:
+            - I can justify a relational constraint versus enforcing the rule only in application code, including limitations.
+          transfer:
+            - I can model one invariant for an unfamiliar booking system and write a failing boundary case.
+          question: When is a unique constraint on reader and newsletter insufficient for a history of subscriptions?
+        resources:
+          - title: PostgreSQL · Constraints
+            url: https://www.postgresql.org/docs/current/ddl-constraints.html
+        prerequisites:
+          - data-architecture
+      - id: transactions-concurrency
+        title: Transactions & Concurrency
+        status: planned
+        importance: 5
+        goal: I can define a transaction boundary and handle conflicts between concurrent writes.
+        explanation: The same data can be read and changed by overlapping requests; a transaction alone does not automatically
+          eliminate every race.
+        exercise: Simulate two simultaneous signups in a test database. Use the chosen constraint and transaction strategy,
+          then assert the final stored state and response behavior.
+        mastery:
+          theory:
+            - I can explain atomicity and isolation in the context of a read-modify-write race.
+          practice:
+            - I can reproduce the race and verify the intended outcome after the fix.
+          judgment:
+            - I can compare an atomic database operation with explicit locking and explain contention or retry trade-offs.
+          transfer:
+            - I can recognize a lost update in an unfamiliar inventory style workflow and design a test.
+          question: Why is checking whether a record exists before inserting it not a sufficient uniqueness guarantee?
+        resources:
+          - title: PostgreSQL · Transaction Isolation
+            url: https://www.postgresql.org/docs/current/transaction-iso.html
+        prerequisites:
+          - data-model-constraints
+      - id: schema-evolution
+        title: Schema Evolution & Migrations
+        status: planned
+        importance: 4
+        goal: I can plan a compatible data migration and verify a recovery path.
+        explanation: Separate application deployments can briefly run against the same schema; destructive changes may be
+          difficult to undo.
+        exercise: Add a delivery preference to synthetic subscriptions. Rehearse expand, backfill and contract steps while
+          checking old and new application behavior.
+        mastery:
+          theory:
+            - I can explain backward compatibility during a schema rollout with a concrete example.
+          practice:
+            - I can execute the migration against representative test data and verify preserved values and old-reader compatibility.
+          judgment:
+            - I can justify when a forward fix or a restore is safer than rolling back a destructive migration.
+          transfer:
+            - I can plan a compatible rename for a different table with an existing consumer.
+          question: How would you rename a populated column without breaking an older deployed application?
+        resources:
+          - title: PostgreSQL · Modifying Tables
+            url: https://www.postgresql.org/docs/current/ddl-alter.html
+        prerequisites:
+          - data-model-constraints
+      - id: indexes-query-plans
+        title: Indexes & Query Plans
+        status: planned
+        importance: 4
+        goal: I can measure a query and choose an index based on its access pattern.
+        explanation: Indexes can reduce work for reads, but add storage and write overhead.
+        exercise: Generate representative synthetic subscriptions. Inspect a filtered recipient query with EXPLAIN before
+          and after adding an index.
+        mastery:
+          theory:
+            - I can explain what an index changes and why a database may still choose a sequential scan.
+          practice:
+            - I can compare query plans and record the measured improvement or lack of improvement.
+          judgment:
+            - I can justify an index against the frequency of writes and reads rather than indexing every column.
+          transfer:
+            - I can investigate a slow query in an unfamiliar list or report.
+          question: Why might a query be slower after adding an index, and what evidence would you collect?
+        resources:
+          - title: PostgreSQL · Using EXPLAIN
+            url: https://www.postgresql.org/docs/current/using-explain.html
+        prerequisites:
+          - data-model-constraints
+  - id: application-boundaries
+    title: Application Boundaries
+    status: planned
+    importance: 5
+    goal: I can design module and package boundaries for a multi-app TypeScript monorepo without requiring independent deployments.
+    explanation: Move from storage and execution to responsibilities and dependencies. A monorepo organizes source; deployment
+      units are a separate design choice.
+    exercise: Draw the web app, subscription domain, storage adapter and email adapter. Define public package interfaces and
+      test one subscription rule without importing the UI or provider SDK.
+    mastery:
+      theory:
+        - I can explain a module boundary, a package boundary and a deployment boundary with distinct examples.
+      practice:
+        - I can show an acyclic dependency graph and an independent domain test that survives replacing a provider.
+      judgment:
+        - I can compare co-locating a feature with extracting a shared package and justify the smaller useful boundary.
+      transfer:
+        - I can partition an unfamiliar app into responsibility-based modules and identify the dependency direction.
+      question: Two apps in one monorepo need similar subscription code. When would you share the package and when would you
+        keep them separate?
+    resources:
+      - title: Microsoft Azure Architecture Center · Architecture styles
+        url: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/
+      - title: Node.js · Packages
+        url: https://nodejs.org/api/packages.html
+    prerequisites:
+      - runtime-foundations
+      - data-architecture
+    children:
+      - id: module-ownership
+        title: Module & Package Ownership
+        status: planned
+        importance: 5
+        goal: I can assign one owner to each business responsibility and define a public package API.
+        explanation: Feature-oriented modules expose capabilities instead of letting callers reach into private implementation
+          details.
+        exercise: Map a fictional monorepo with a web app and worker. Decide who owns subscription changes, expose one package
+          entry point and test that callers do not bypass it.
+        mastery:
+          theory:
+            - I can distinguish a domain module from a source folder, package and deployed process.
+          practice:
+            - I can document ownership and verify a public import path used by both consumers.
+          judgment:
+            - I can justify keeping business logic local versus extracting it when reuse would couple unrelated use cases.
+          transfer:
+            - I can identify ownership boundaries for an unfamiliar multi-app repository.
+          question: What makes a shared utils package a poor place for a subscription eligibility rule?
+        resources:
+          - title: Node.js · Packages
+            url: https://nodejs.org/api/packages.html
+          - title: Microsoft Azure Architecture Center · Architecture styles
+            url: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/
+        prerequisites:
+          - application-boundaries
+      - id: server-client-boundary
+        title: Server & Client Boundaries
+        status: planned
+        importance: 5
+        goal: I can place UI state, server-side use cases and sensitive data access on the appropriate side of a full-stack
+          boundary.
+        explanation: Client code is useful for interaction; authorization, secrets and authoritative state belong on trusted
+          server paths.
+        exercise: Sketch a Next.js signup flow and move a domain rule behind a server boundary. Verify the client bundle and
+          test a direct invalid request.
+        mastery:
+          theory:
+            - I can explain where client and server code execute and what crosses the boundary.
+          practice:
+            - I can show that the browser remains interactive while server-side validation and authorization govern mutations.
+          judgment:
+            - I can compare server-side rendering and client-side fetching for this workflow and justify the trade-off.
+          transfer:
+            - I can place responsibilities for an unfamiliar edit screen without relying on hidden UI controls for security.
+          question: A client component imports a shared package that reads a server secret. How would you change the boundary?
+        resources:
+          - title: Next.js · Server and Client Components
+            url: https://nextjs.org/docs/app/getting-started/server-and-client-components
+          - title: OWASP · Authorization Cheat Sheet
+            url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+        prerequisites:
+          - runtime-contracts
+          - module-ownership
+      - id: dependency-contracts
+        title: Dependency Graph & Contracts
+        status: planned
+        importance: 5
+        goal: I can keep package dependencies acyclic and make boundary contracts explicit.
+        explanation: Stable public contracts reduce the cost of changing framework or infrastructure details; shared implementation
+          can create accidental cycles.
+        exercise: Draw a package graph and define the email port. Replace the provider with a fake in one test and add a check
+          to prevent a forbidden import.
+        mastery:
+          theory:
+            - I can explain dependency direction and a cycle using a small package graph.
+          practice:
+            - I can demonstrate a boundary test and a forbidden dependency check with a representative violation.
+          judgment:
+            - I can justify an interface or direct dependency based on actual variability and test cost.
+          transfer:
+            - I can untangle one cycle in an unfamiliar dependency graph while preserving behavior.
+          question: When does extracting an interface create ceremony rather than useful independence?
+        resources:
+          - title: Node.js · Packages
+            url: https://nodejs.org/api/packages.html
+          - title: Microsoft Azure Architecture Center · Architecture styles
+            url: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/
+        prerequisites:
+          - module-ownership
+  - id: integrations-workflows
+    title: Integration & Workflows
+    status: planned
+    importance: 4
+    goal: I can design a signup workflow that remains consistent when a provider times out or a client retries.
+    explanation: Combine modules into interactions over time, including failure and asynchronous work. An external operation
+      is not part of a local database transaction.
+    exercise: Sketch signup, storage and email delivery as a sequence. Simulate duplicate requests, provider timeout and a
+      worker restart; decide what the reader sees at each point.
+    mastery:
+      theory:
+        - I can explain network failure ambiguity, idempotency and durable work using the signup workflow.
+      practice:
+        - I can show a boundary test verifying stored state, retry behavior and honest user feedback.
+      judgment:
+        - I can compare inline provider calls with durable queued work for the expected volume and failure cost.
+      transfer:
+        - I can design a payment-free external integration workflow with a duplicate callback and uncertain outcome.
+      question: The provider timed out, but may have sent the email. How do you avoid falsely assuming it failed?
+    resources:
+      - title: Microsoft Azure Architecture Center · API design
+        url: https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design
+      - title: Microsoft Azure Architecture Center · Retry pattern
+        url: https://learn.microsoft.com/en-us/azure/architecture/patterns/retry
+      - title: Microsoft Azure Architecture Center · Queue-based load leveling
+        url: https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling
+    prerequisites:
+      - application-boundaries
+      - transactions-concurrency
+    children:
+      - id: api-contracts
+        title: API & Integration Contracts
+        status: planned
+        importance: 5
+        goal: I can define a stable API contract including validation, errors and compatibility.
+        explanation: Callers need to know what an operation promises and how failures are represented.
+        exercise: Define the subscription endpoint contract, including invalid input, duplicate requests and pending confirmation.
+          Test each contract against a synthetic client.
+        mastery:
+          theory:
+            - I can explain how methods, results and error semantics define the contract rather than implementation details.
+          practice:
+            - I can verify a client-facing contract with representative success and failure cases.
+          judgment:
+            - I can compare a synchronous endpoint and returning an accepted job response in terms of caller expectations.
+          transfer:
+            - I can define a compatible change to an unfamiliar integration and show how existing clients continue working.
+          question: How would you evolve an endpoint that returns subscription state without breaking existing consumers?
+        resources:
+          - title: Microsoft Azure Architecture Center · API design
+            url: https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design
+        prerequisites:
+          - integrations-workflows
+      - id: idempotency-failures
+        title: Timeouts, Retries & Idempotency
+        status: planned
+        importance: 4
+        goal: I can handle repeated operations and ambiguous provider failures without duplicating effects.
+        explanation: A timeout means no response arrived in time, not proof that an operation did not happen; retries are
+          safe only if their effects are controlled.
+        exercise: Use a fake provider that times out after accepting a request. Define a stable operation identity, simulate
+          retry and verify no duplicate local state or unintended repeat effect.
+        mastery:
+          theory:
+            - I can explain idempotency, retry backoff and ambiguous failure with concrete examples.
+          practice:
+            - I can demonstrate the expected outcome when the same request or callback arrives twice.
+          judgment:
+            - I can justify retrying, stopping or reconciling based on transient versus permanent failures and provider guarantees.
+          transfer:
+            - I can design an idempotent handler for an unfamiliar duplicated import event.
+          question: When is a retry harmful even if the original request timed out?
+        resources:
+          - title: Microsoft Azure Architecture Center · Retry pattern
+            url: https://learn.microsoft.com/en-us/azure/architecture/patterns/retry
+        prerequisites:
+          - api-contracts
+          - transactions-concurrency
+      - id: durable-background-work
+        title: Durable Background Work
+        status: planned
+        importance: 3
+        goal: I can decide whether a background job is necessary and design its recovery behavior.
+        explanation: Queues decouple response latency from work but require durable handoff and a policy for duplicates, failures
+          and restarts.
+        exercise: Design pending confirmation delivery using a synthetic queue or outbox. Kill the worker after a write and
+          verify what happens on restart.
+        mastery:
+          theory:
+            - I can explain the difference between an in-memory promise and durable queued work.
+          practice:
+            - I can demonstrate the persisted job state and recovery from an interrupted attempt.
+          judgment:
+            - I can justify a simple inline request versus a queue or outbox with expected load and failure modes.
+          transfer:
+            - I can design restart recovery for a new long-running file-processing job.
+          question: A database commit succeeds, but publishing its notification fails. How could you avoid losing the work?
+        resources:
+          - title: Microsoft Azure Architecture Center · Queue-based load leveling
+            url: https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling
+        prerequisites:
+          - idempotency-failures
+  - id: secure-systems
+    title: Secure System Boundaries
+    status: planned
+    importance: 5
+    goal: I can trace trust boundaries and verify that sensitive operations remain protected regardless of how the UI is used.
+    explanation: Security is cross-cutting from the first stage; here combine the existing boundaries into an explicit threat
+      model and controls.
+    exercise: Draw the signup and admin flows, identify trust boundaries, test unauthorized attempts and review handling of
+      secrets and personal data.
+    mastery:
+      theory:
+        - I can explain authentication versus authorization, trust boundaries and least privilege.
+      practice:
+        - I can produce a threat sketch and verify denied operations and absence of sensitive data from example logs.
+      judgment:
+        - I can choose controls for the highest-impact failure and explain residual risk.
+      transfer:
+        - I can threat-model an unfamiliar feature and turn one risk into a negative test.
+      question: A signed-in user can change another user’s subscription by altering an ID. Which boundary failed?
+    resources:
+      - title: OWASP · Application Security Verification Standard
+        url: https://asvs.owasp.org/
+      - title: OWASP · Threat Modeling Cheat Sheet
+        url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+    prerequisites:
+      - application-boundaries
+      - integrations-workflows
+    children:
+      - id: threat-model
+        title: Threat Modeling
+        status: planned
+        importance: 4
+        goal: I can identify assets, trust boundaries and realistic misuse scenarios for a feature.
+        explanation: Security decisions start with what needs protection and how untrusted actors can interact with it.
+        exercise: Sketch a public signup and an admin export. Mark assets and trust boundaries, list three plausible misuse
+          cases and choose a control and test for one.
+        mastery:
+          theory:
+            - I can explain a threat, vulnerability and control using one example from the sketch.
+          practice:
+            - I can produce a prioritized threat sketch and validate one control with a negative test.
+          judgment:
+            - I can justify the first mitigation using likelihood, impact and implementation effort.
+          transfer:
+            - I can repeat the process for an unfamiliar file upload flow.
+          question: What changes in your threat model when an internal tool becomes publicly reachable?
+        resources:
+          - title: OWASP · Threat Modeling Cheat Sheet
+            url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+        prerequisites:
+          - secure-systems
+      - id: identity-access
+        title: Identity & Access Control
+        status: planned
+        importance: 5
+        goal: I can enforce server-side authorization at the resource or use-case boundary.
+        explanation: Authentication identifies an actor; authorization decides which action that actor may perform on which
+          resource.
+        exercise: Create synthetic reader and admin identities. Test a permitted action and a direct request targeting another
+          reader’s subscription.
+        mastery:
+          theory:
+            - I can explain authentication, authorization and resource ownership with examples.
+          practice:
+            - I can show positive and negative server-side access tests, including cross-user data access.
+          judgment:
+            - I can justify centralizing authorization or checking within each use case and explain how omissions are prevented.
+          transfer:
+            - I can identify and test an access-control rule for an unfamiliar multi-user feature.
+          question: Why is hiding an edit button in React not sufficient protection for the underlying update endpoint?
+        resources:
+          - title: OWASP · Authorization Cheat Sheet
+            url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+        prerequisites:
+          - threat-model
+      - id: secrets-data-protection
+        title: Secrets & Data Protection
+        status: planned
+        importance: 5
+        goal: I can keep sensitive configuration and personal data out of untrusted clients, logs and public history.
+        explanation: Credentials, dependencies and unnecessary data copies expand the system’s exposure.
+        exercise: Review a fictional app’s config, dependency inventory and logs. Verify that a dummy secret is not built
+          into client assets and redact subscriber identifiers in test logs.
+        mastery:
+          theory:
+            - I can explain least privilege and data minimization across configuration and logging.
+          practice:
+            - I can show a secret separation check, one dependency review and a sanitized example log.
+          judgment:
+            - I can justify a retention or logging choice and explain the debugging trade-off.
+          transfer:
+            - I can review an unfamiliar deployment config and identify one secret or data exposure risk.
+          question: A provider API key was accidentally committed. Why is deleting the line not sufficient?
+        resources:
+          - title: OWASP · Secrets Management Cheat Sheet
+            url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+          - title: OWASP · Logging Cheat Sheet
+            url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+          - title: OWASP · Application Security Verification Standard
+            url: https://asvs.owasp.org/
+        prerequisites:
+          - threat-model
+  - id: production-engineering
+    title: Production & Reliability
+    status: planned
+    importance: 5
+    goal: I can operate a small system with observable behavior, reliable releases and a tested recovery path.
+    explanation: Architecture must work beyond a developer laptop. Operational simplicity is especially valuable when one
+      person owns the system.
+    exercise: Deploy a fictional app to a test environment, observe a failing signup, roll back a compatible release and restore
+      a backup. Record evidence and one realistic reliability target.
+    mastery:
+      theory:
+        - I can explain how deployment, telemetry and recovery support reliability in different ways.
+      practice:
+        - I can demonstrate a release check, a diagnosis using signals and a tested restore.
+      judgment:
+        - I can compare managed and self-managed infrastructure based on recovery, maintenance, cost and control.
+      transfer:
+        - I can write a minimal runbook for an unfamiliar service with one likely failure.
+      question: If a deployment succeeds but signups stop working, what signals and recovery options do you need?
+    resources:
+      - title: Microsoft Azure Architecture Center · Design principles
+        url: https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles
+      - title: OpenTelemetry · What is OpenTelemetry?
+        url: https://opentelemetry.io/docs/what-is-opentelemetry/
+    prerequisites:
+      - secure-systems
+      - schema-evolution
+      - integrations-workflows
+    children:
+      - id: release-rollback
+        title: CI/CD & Safe Releases
+        status: planned
+        importance: 5
+        goal: I can release changes using automated checks and a reversible rollout strategy.
+        explanation: A deployment pipeline should establish what was tested and how to recover when a release misbehaves.
+        exercise: Build a pipeline for a fictional TypeScript service with type checks, tests and a deployment smoke test.
+          Rehearse rolling back a compatible version in test.
+        mastery:
+          theory:
+            - I can explain the distinction between build, test, deployment and verification.
+          practice:
+            - I can show a failing check blocks release and a rollback restores the expected test behavior.
+          judgment:
+            - I can justify the appropriate release strategy based on deployment cost, migration compatibility and impact.
+          transfer:
+            - I can plan a safe release for an unfamiliar change spanning two packages.
+          question: Why might reverting application code alone fail after a database migration?
+        resources:
+          - title: GitHub Docs · Understanding GitHub Actions
+            url: https://docs.github.com/en/actions/about-github-actions/understanding-github-actions
+          - title: PostgreSQL · Modifying Tables
+            url: https://www.postgresql.org/docs/current/ddl-alter.html
+        prerequisites:
+          - production-engineering
+      - id: observability
+        title: Logs, Metrics & Traces
+        status: planned
+        importance: 5
+        goal: I can diagnose an end-to-end failure from correlated telemetry without exposing sensitive data.
+        explanation: Logs describe events, metrics quantify behavior and traces connect work across boundaries.
+        exercise: Instrument a test signup with an operation ID and provider duration. Inject a timeout and locate the failing
+          step without logging subscriber addresses.
+        mastery:
+          theory:
+            - I can distinguish logs, metrics and traces with an example of each.
+          practice:
+            - I can diagnose the injected failure and show which evidence supports the conclusion.
+          judgment:
+            - I can choose a high-value signal and explain its limitation, cardinality or privacy cost.
+          transfer:
+            - I can identify a bottleneck using telemetry from an unfamiliar workflow.
+          question: Error rates increase, but CPU usage is normal. What else would you inspect before scaling?
+        resources:
+          - title: OpenTelemetry · What is OpenTelemetry?
+            url: https://opentelemetry.io/docs/what-is-opentelemetry/
+          - title: OWASP · Logging Cheat Sheet
+            url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+        prerequisites:
+          - production-engineering
+      - id: backup-restore
+        title: Backup, Restore & Recovery
+        status: planned
+        importance: 5
+        goal: I can define data-loss and recovery tolerances and rehearse restoring a system.
+        explanation: A backup is useful only if required data can be recovered within acceptable time and loss bounds.
+        exercise: Back up synthetic subscriptions, delete the test database contents and restore into an isolated environment.
+          Measure recovery time and compare records.
+        mastery:
+          theory:
+            - I can explain RPO and RTO using the consequences of losing a day of signups.
+          practice:
+            - I can restore the synthetic data and verify record counts and representative integrity rules.
+          judgment:
+            - I can justify a backup schedule and retention choice based on data-loss tolerance and cost.
+          transfer:
+            - I can write a recovery plan for an unfamiliar small app and identify an untested assumption.
+          question: What is the difference between knowing backups run every day and knowing you can recover?
+        resources:
+          - title: PostgreSQL · Backup and Restore
+            url: https://www.postgresql.org/docs/current/backup.html
+        prerequisites:
+          - production-engineering
+      - id: performance-capacity
+        title: Performance & Capacity
+        status: planned
+        importance: 3
+        goal: I can measure the bottleneck and select the simplest sufficient optimization.
+        explanation: Capacity decisions should follow a workload model and measurements rather than anticipatory scaling.
+        exercise: Load a synthetic signup or recipient query at a modest rate. Record throughput, latency and error rate;
+          test one justified change such as batching or caching.
+        mastery:
+          theory:
+            - I can explain throughput, latency percentiles and the distinction between CPU, I/O and contention bottlenecks.
+          practice:
+            - I can measure before and after an optimization and report correctness and performance results.
+          judgment:
+            - I can justify caching, scaling or leaving the system alone based on evidence, staleness and cost.
+          transfer:
+            - I can diagnose an unfamiliar slow read path and design a controlled comparison.
+          question: A cache improves average latency but sometimes serves stale eligibility data. How would you decide if
+            that is acceptable?
+        resources:
+          - title: Microsoft Azure Architecture Center · Cache-Aside pattern
+            url: https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside
+          - title: PostgreSQL · Using EXPLAIN
+            url: https://www.postgresql.org/docs/current/using-explain.html
+          - title: Microsoft Azure Architecture Center · Design principles
+            url: https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles
+        prerequisites:
+          - observability
+          - indexes-query-plans
+  - id: architecture-judgment
+    title: System Design & Architecture Judgment
+    status: planned
+    importance: 5
+    goal: I can design and defend a complete small system from requirements to operating constraints and a path for evolution.
+    explanation: The highest abstraction combines domain intent, quality attributes, structure, interactions and trade-offs.
+      This is also the starting perspective when designing a new feature top-down.
+    exercise: Choose a fictional newsletter capability. Establish requirements and quality targets, sketch context and containers,
+      describe a failure-sensitive flow, record one trade-off and review the design against the targets.
+    mastery:
+      theory:
+        - I can explain how design choices follow from requirements, constraints and quality attributes, not from a preferred
+          tool.
+      practice:
+        - I can produce a compact design with explicit boundaries, data ownership, failure behavior, tests and one recorded
+          decision.
+      judgment:
+        - I can defend a simpler design against a more complex alternative using the actual constraints and an evolution trigger.
+      transfer:
+        - I can design an unfamiliar small system from a brief and revise it after a changed constraint.
+      question: How would you approach an unfamiliar feature from the top down while avoiding premature choice of framework
+        or deployment architecture?
+    resources:
+      - title: Simon Brown · C4 model
+        url: https://c4model.com/diagrams
+      - title: Microsoft Azure Architecture Center · Design principles
+        url: https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles
+      - title: Michael Nygard · Documenting Architecture Decisions
+        url: https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
+    prerequisites:
+      - application-boundaries
+      - integrations-workflows
+      - secure-systems
+      - production-engineering
+    children:
+      - id: requirements-quality
+        title: Requirements & Quality Attributes
+        status: planned
+        importance: 5
+        goal: I can turn user needs and constraints into testable functional and quality requirements.
+        explanation: A system is good relative to its purpose; performance, reliability, security, accessibility and cost
+          can compete.
+        exercise: Write three acceptance scenarios and two measurable quality targets for signup. Include what the system
+          must do when confirmation delivery is delayed.
+        mastery:
+          theory:
+            - I can distinguish functionality from a quality attribute and give a measurable example.
+          practice:
+            - I can write a prioritized requirement set and demonstrate how each target could be checked.
+          judgment:
+            - I can resolve a conflict such as immediate response versus guaranteed completion and explain the consequence.
+          transfer:
+            - I can extract testable requirements from an unfamiliar feature brief without jumping to implementation.
+          question: The user wants the feature to be fast and reliable. What would you ask to make those requirements useful?
+        resources:
+          - title: Microsoft Azure Architecture Center · Design principles
+            url: https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles
+        prerequisites:
+          - architecture-judgment
+      - id: system-models
+        title: System Context & Flow Models
+        status: planned
+        importance: 4
+        goal: I can visualize a system at the right level and follow a request across its boundaries.
+        explanation: Context diagrams show people and external systems; container diagrams show applications and data stores;
+          a flow captures interactions over time.
+        exercise: Draw context and container diagrams for the newsletter and a short sequence for signup. Name data owners
+          and mark the external provider failure boundary.
+        mastery:
+          theory:
+            - I can explain the distinction between a context, container and component in the C4 model.
+          practice:
+            - I can produce diagrams that answer who uses it, what runs where and how one important request crosses boundaries.
+          judgment:
+            - I can justify stopping at a diagram level that answers the question instead of mapping every class.
+          transfer:
+            - I can map an unfamiliar feature from system context to its relevant request flow.
+          question: How would you explain a monorepo containing two apps and one database without treating every package as
+            a container?
+        resources:
+          - title: Simon Brown · C4 model
+            url: https://c4model.com/diagrams
+        prerequisites:
+          - requirements-quality
+      - id: architecture-decisions
+        title: Trade-offs & Decision Records
+        status: planned
+        importance: 4
+        goal: I can record an important architecture decision with alternatives, consequences and a revisit condition.
+        explanation: A short decision record preserves reasoning for future you rather than just documenting what the code
+          happens to do today.
+        exercise: Compare sending inline with a background worker for a fictional feature. Write an ADR stating context, options,
+          decision, consequences and when to revisit it.
+        mastery:
+          theory:
+            - I can explain a trade-off and the difference between an implementation note and an architecture decision.
+          practice:
+            - I can produce a decision record grounded in requirements or measurements and identify one unresolved risk.
+          judgment:
+            - I can defend the chosen option against at least one viable alternative and name the cost accepted.
+          transfer:
+            - I can write an ADR for an unfamiliar storage or integration choice after a changed constraint.
+          question: When would you reverse a decision to keep a modular monolith, and what evidence would justify it?
+        resources:
+          - title: Michael Nygard · Documenting Architecture Decisions
+            url: https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
+          - title: Microsoft Azure Architecture Center · Architecture styles
+            url: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/
+        prerequisites:
+          - requirements-quality
+          - system-models
+      - id: evolution-distribution
+        title: Evolution & Distributed Systems
+        status: planned
+        importance: 2
+        goal: I can recognize evidence that justifies splitting a deployment or introducing stronger distribution patterns.
+        explanation: Distributed components can address independent scaling or isolation needs, but create network failure,
+          consistency and operational overhead.
+        exercise: Compare a modular monolith, a separate worker and independently deployed services for a growing fictional
+          newsletter. State what metric or constraint would trigger each move.
+        mastery:
+          theory:
+            - I can explain why a module boundary does not imply a network boundary and why distributed failure changes guarantees.
+          practice:
+            - I can compare deployment alternatives with a diagram showing data ownership and failure modes.
+          judgment:
+            - I can justify preserving the monolith or extracting a component using measured needs, staffing and failure cost.
+          transfer:
+            - I can evaluate a new workload where one part needs independent capacity or isolation.
+          question: Why might independently deploying every package in a solo-maintained monorepo make the system worse?
+        resources:
+          - title: Microsoft Azure Architecture Center · Architecture styles
+            url: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/
+          - title: Microsoft Azure Architecture Center · Design principles
+            url: https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles
+        prerequisites:
+          - architecture-decisions
+          - performance-capacity
