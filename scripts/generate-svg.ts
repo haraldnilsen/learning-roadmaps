@@ -1,4 +1,4 @@
-import { roadmaps, totalHours } from "../roadmaps";
+import { roadmaps, roadmapProgress, totalHours } from "../roadmaps";
 
 type Topic = {
   title: string;
@@ -24,7 +24,10 @@ for (const roadmap of roadmaps) {
     if (!line || line.length + word.length >= 78) description.push(word);
     else description[description.length - 1] += " " + word;
   }
-  const legendY = 70 + description.length * 21;
+  const progress = roadmapProgress(roadmap.stages);
+  const progressY = 70 + description.length * 21;
+  const barWidth = progress.total ? (progress.mastered / progress.total) * 650 : 0;
+  const legendY = progressY + 44;
   let y = legendY + 22;
 
   function draw(topic: Topic, depth: number, parentY: number) {
@@ -57,6 +60,11 @@ for (const roadmap of roadmaps) {
 <text x="22" y="32" font-size="20" font-weight="700">${escapeText(roadmap.title)}</text>
 <text x="660" y="32" text-anchor="end" font-weight="600">${totalHours(roadmap.stages)} h total</text>
 ${description.map((line, i) => `<text x="22" y="${58 + i * 21}" font-size="14">${escapeText(line)}</text>`).join("\n")}
+<text x="22" y="${progressY}" font-size="14" font-weight="600">Roadmap progress</text>
+<text x="672" y="${progressY}" text-anchor="end" font-size="14" font-weight="600">${progress.mastered} of ${progress.total} mastered · ${progress.percent}%</text>
+<rect x="22" y="${progressY + 8}" width="650" height="12" rx="6" fill="#fffef9"/>
+<rect x="22" y="${progressY + 8}" width="${barWidth}" height="12" rx="6" fill="#a9e9bf"/>
+<rect x="22" y="${progressY + 8}" width="650" height="12" rx="6" fill="none" stroke="#213042"/>
 <text x="22" y="${legendY}" font-size="14">○ Planned · ◐ Practicing · ✓ Mastered · Importance: 1 optional – 5 essential</text>
 ${shapes.join("\n")}
 </svg>`,

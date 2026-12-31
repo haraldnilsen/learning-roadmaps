@@ -4,6 +4,8 @@
 
 Open a topic to find five explanation exercises, search terms, online readings, and a mastery checklist. The roadmap covers all nine stages in Khalil Stemmler's software design and architecture map, starting with Clean Code and ending with Enterprise Patterns. [Read Stemmler's article](https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/) · [See the original map](https://user-images.githubusercontent.com/6892666/65896069-834eb700-e37a-11e9-95be-7ae2300d5d50.png)
 
+The roadmap and SVG show the percentage of stages and subtopics marked `understood`. Your progress increases when you confirm a topic’s mastery status in the roadmap.
+
 ## Learning direction and priority
 
 The goal is to understand the problem, make domain and architecture decisions, and build and operate reliable software. The roadmap supports a solo developer working on full-stack TypeScript projects in a monorepo, with AI as a collaborator.

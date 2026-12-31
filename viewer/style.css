@@ -112,9 +112,36 @@ button:disabled {
 .legend span:nth-child(3):before {
   background: var(--mint);
 }
-output {
-  margin-left: auto;
+.roadmap-progress {
+  flex: 1 0 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
   font-weight: 600;
+}
+.roadmap-progress output {
+  text-align: right;
+}
+.roadmap-progress progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 12px;
+  appearance: none;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fffef9;
+  accent-color: var(--mint);
+}
+.roadmap-progress progress::-webkit-progress-bar {
+  background: #fffef9;
+}
+.roadmap-progress progress::-webkit-progress-value {
+  background: var(--mint);
+}
+.roadmap-progress progress::-moz-progress-bar {
+  background: var(--mint);
 }
 main {
   overflow: auto;
@@ -254,9 +281,6 @@ footer {
   }
   .node.stage {
     font-size: 18px;
-  }
-  output {
-    margin-left: 0;
   }
 }
 main {
