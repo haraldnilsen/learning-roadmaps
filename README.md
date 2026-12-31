@@ -1,70 +1,40 @@
-# Learning Roadmaps
+# Software Design Roadmap
 
-[UX Design](https://haraldnilsen.github.io/learning-roadmaps/?map=ux-design) · [Software Design](https://haraldnilsen.github.io/learning-roadmaps/?map=software-design) · [System Architecture](https://haraldnilsen.github.io/learning-roadmaps/?map=system-architecture)
+[Open the roadmap](https://haraldnilsen.github.io/learning-roadmaps/) · [View the progress SVG](https://haraldnilsen.github.io/learning-roadmaps/software-design.svg) · [Edit the roadmap](roadmaps/software-design.yaml)
 
-Select a topic to see its learning goal, importance, an exercise, and resources. Switch roadmaps at the top of the page.
+Open a topic to find five explanation exercises, search terms, online readings, and a mastery checklist. The roadmap covers all nine stages in Khalil Stemmler's software design and architecture map, starting with Clean Code and ending with Enterprise Patterns. [Read Stemmler's article](https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/) · [See the original map](https://user-images.githubusercontent.com/6892666/65896069-834eb700-e37a-11e9-95be-7ae2300d5d50.png)
 
 ## Learning direction and priority
 
-The goal is to become a hands-on software architect: understand the problem, own domain and architectural decisions, and design, implement and operate reliable systems. The learning maps support a solo developer working on full-stack TypeScript projects in a monorepo, with AI as a collaborator.
+The goal is to understand the problem, make domain and architecture decisions, and build and operate reliable software. The roadmap supports a solo developer working on full-stack TypeScript projects in a monorepo, with AI as a collaborator.
 
-**Learning order:** Within each subject, progress from concrete, fundamental building blocks and beginner-friendly concepts toward higher abstractions, integration and experienced judgment. Place prerequisites before dependent topics. Stages combine their subtopics into an end-to-end task; each topic has independent progress. Where an early overview helps orientation, introduce it briefly and revisit it when the relevant foundations are in place.
+Learn the foundations before working on topics that depend on them. A stage exercise combines its subtopics in one task. Each topic has its own progress.
 
-**Working order:** When designing a new project or feature, work top-down instead: start with user needs, requirements and constraints, then the system context and responsibilities, data and request flows, module boundaries, and finally implementation details. Revisit earlier decisions as evidence changes.
+When designing a new feature, start with user needs and constraints. Then define system responsibilities, request and data flows, and module boundaries before choosing implementation details.
 
-**Importance:** Every stage and subtopic has an integer `importance` from 1 to 5, visible on its card, independent of status, difficulty and learning order:
+The card's importance rating measures how useful the topic is in a solo full-stack project. It is independent of status, difficulty, and learning order.
 
-| Rating | Meaning |
-| --- | --- |
-| 5 | Essential: prioritize early; foundational or necessary for safe, reliable systems |
-| 4 | High value: broadly useful in day-to-day development and design |
-| 3 | Useful when relevant: practice when a project has the corresponding need |
-| 2 | Specialized: learn when a concrete requirement justifies it |
-| 1 | Optional awareness: recognize the concept; defer deeper study until needed |
+| Rating | Meaning                                                                           |
+| ------ | --------------------------------------------------------------------------------- |
+| 5      | Essential: prioritize early; foundational or necessary for safe, reliable systems |
+| 4      | High value: broadly useful in day-to-day development and design                   |
+| 3      | Useful when relevant: practice when a project has the corresponding need          |
+| 2      | Specialized: learn when a concrete requirement justifies it                       |
+| 1      | Optional awareness: recognize the concept; defer deeper study until needed        |
 
-Choose the highest-value relevant topic whose prerequisites you can explain or are ready to practice. Do not use priority to skip necessary prerequisites or assume mastery. Rate each topic independently; a difficult topic can be low priority and a beginner topic can be essential. Use the same scale for future roadmaps.
+Choose a relevant topic whose prerequisites you can explain or are ready to practice.
 
 Own domain definitions, user experience choices, quality requirements, trade-offs and acceptance criteria. Use AI to propose alternatives, implement agreed details, write tests and challenge decisions. Assess mastery independently.
 
 ## Planning your time
 
-Allow about 149 hours for one pass through all three maps. Each estimate covers a short reading, the exercise and a self-check in a familiar TypeScript project. Reuse the same fictional newsletter service. Setup, finding test participants and later repetition take extra time.
-
-| Roadmap | Topics including stages | Hours | Importance counts, 1 to 5 |
-| --- | ---: | ---: | --- |
-| Software Design | 28 | 48 | 2 / 7 / 10 / 7 / 2 |
-| UX Design | 19 | 29.5 | 1 / 5 / 7 / 5 / 1 |
-| System Architecture | 30 | 71.5 | 2 / 7 / 12 / 7 / 2 |
-
-The five ratings approximate a bell curve within each map. Frequent tasks and mistakes that can expose data or corrupt records get priority. Save specialized techniques for a project that needs them. For example, practice testing a repeated request before studying queue recovery.
-
-Beginner exercises focus on one change you can inspect directly. Intermediate exercises combine skills or require choosing between alternatives. Advanced exercises involve competing writes, partial failures or trade-offs across system boundaries.
-
-Each card shows its own time. Read the stage goal first and use the stage exercise to check your work after the subtopics. Open the stage to see the combined hours. For example, Clean Code takes 2 hours for its own exercise and 10 hours for its subtopics.
-
-## UX Design
-
-Investigate what readers need, design a newsletter signup flow, and test whether readers understand what they will receive. The six stages adapt the [UX roadmap on roadmap.sh](https://roadmap.sh/ux-design) and draw on guidance from Nielsen Norman Group, GOV.UK, and W3C.
-
-[View UX Design progress](https://haraldnilsen.github.io/learning-roadmaps/ux-design.svg) · [Edit UX Design topics](roadmaps/ux-design.yaml)
-
-## Software Design
-
-Work through four stages adapted from [Khalil Stemmler's guide](https://khalilstemmler.com/articles/software-design-architecture/full-stack-software-design/) from readable code to architecture. Practice handling duplicate signups and switching email providers while preserving recipient eligibility rules.
-
-[View Software Design progress](https://haraldnilsen.github.io/learning-roadmaps/software-design.svg) · [Edit Software Design topics](roadmaps/software-design.yaml)
-
-## System Architecture
-
-Learn from runtime and web foundations through data integrity, monorepo and application boundaries, integration workflows, security, operation and whole-system architecture judgment. Use the same fictional newsletter service to connect the stages. Software Design covers the underlying code-level principles and patterns; use those as references instead of repeating them.
-
-[View System Architecture progress](https://haraldnilsen.github.io/learning-roadmaps/system-architecture.svg) · [Edit System Architecture topics](roadmaps/system-architecture.yaml)
+The 119 cards contain 595 explanation exercises and add up to about 140 study hours. A card's estimate covers reading, exercises, and a self-check for that topic. The stage dialog also shows the total with its subtopics. Examples use a fictional newsletter service so you can practice with the same domain throughout the roadmap.
 
 ## Publishing and local preview
 
 The repository and website are public. Anyone can read the notes and Git history. Use fictional examples when learning from work you cannot share.
 
-When you push to `main`, GitHub Actions builds the website and an SVG for each roadmap in the [roadmap index](roadmaps/index.ts). Check the [publishing workflow](https://github.com/haraldnilsen/learning-roadmaps/actions/workflows/publish.yml) if changes do not appear.
+When you push to `main`, GitHub Actions builds the website and exports the progress SVG. Check the [publishing workflow](https://github.com/haraldnilsen/learning-roadmaps/actions/workflows/publish.yml) if changes do not appear.
 
 Build the site locally from the repository root with Bun 1.3.1, then serve it on your machine.
 
@@ -75,7 +45,7 @@ bun scripts/generate-svg.ts
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open [UX Design locally](http://127.0.0.1:8000/?map=ux-design). Press Ctrl+C in Terminal to stop the server.
+Open [Software Design locally](http://127.0.0.1:8000/). Press Ctrl+C in Terminal to stop the server.
 
 See the [backlog](docs/backlog.md) for the plan to restrict access.
 
@@ -87,7 +57,7 @@ Codex and Claude Code share the [learning session instructions](AGENTS.md). When
 
 If you already know what you want to practice, choose a topic yourself.
 
-> I want to practice Invariants. Help me find a case where my solution would fail.
+> I want to practice Pure Functions. Help me find a case where my solution would give different answers for the same input.
 
 At the end of the session, you can ask the agent to summarize.
 
@@ -99,13 +69,13 @@ Search for `status: learning` to find topics you are practicing. Use `planned` f
 
 ## Edit a roadmap
 
-Each YAML file under `roadmaps/` describes one subject. Register new roadmaps in the [roadmap index](roadmaps/index.ts) and link to them here with `?map=<id>`. Put `stages` in learning order and add subtopics to the relevant topic's `children`. The structure supports additional levels.
+Put `stages` in learning order in [software-design.yaml](roadmaps/software-design.yaml). Use `children` for subtopics.
 
 Add a short English `description` at the top of the roadmap. Set each topic’s `level` to `beginner`, `intermediate` or `advanced`. Enter a positive number of `hours` for the topic alone. The viewer and SVG export sum the hours automatically.
 
 Give each topic a unique, stable `id` and an explicit integer `importance` (1–5) using the scale above. Use `prerequisites` to reference earlier topics. The [schema](schemas/roadmap.schema.json) checks the fields and structure. Check ID uniqueness and references separately.
 
-Under `resources`, provide a title and an HTTPS link. You can also connect a topic to projects and [your own notes](notes/README.md). A topic can include these optional fields.
+Add five distinct prompts to `explanationExercises`. Ask the learner to explain a decision or behavior with an example. Add targeted queries to `searchTerms` and give each online resource a title and an HTTPS link. A topic can also include these optional fields.
 
 ```yaml
 projects: [newsletter]
@@ -116,6 +86,6 @@ Use project names you can share publicly. Keep internal information, secrets, an
 
 ## How do I know I have mastered a topic?
 
-Open any UX Design or System Architecture topic, or open Clean Code or Invariants in Software Design, to try the mastery checklist. Agree on a deadline when you start. You can consult documentation during assessment and complete the task independently. If you want to check what you remember, try a new variant in about 14 days.
+Open a topic and use its mastery checklist to assess your explanation, practice, judgment, and ability to apply the concept in a new situation. Agree on a deadline when you start. You can consult documentation during assessment and complete the task independently. If you want to check what you remember, try a new variant in about 14 days.
 
-Checks are saved in this browser on this device. Clearing site data removes them. Confirm mastery separately to update the topic status. See the [mastery rollout plan](docs/mestring.md) for the remaining topics.
+Checks are saved in this browser on this device. Clearing site data removes them. Confirm mastery separately to update the topic status. See the [mastery workflow](docs/mestring.md) for what to demonstrate.

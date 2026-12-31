@@ -36,38 +36,6 @@
       }
     },
     "topic": {
-      "if": {
-        "properties": {
-          "id": {
-            "description": "Temporary exceptions. Remove each ID when its topic receives mastery criteria.",
-            "enum": [
-              "object-oriented-programming",
-              "encapsulation",
-              "domain-modeling",
-              "design-principles",
-              "composition-over-inheritance",
-              "program-to-interfaces",
-              "single-responsibility",
-              "dependency-inversion",
-              "dry",
-              "yagni",
-              "singleton",
-              "adapter",
-              "enterprise-patterns",
-              "validation",
-              "entities",
-              "value-objects",
-              "business-logic",
-              "use-cases",
-              "complex-queries",
-              "object-relational-mapping"
-            ]
-          }
-        }
-      },
-      "else": {
-        "required": ["mastery"]
-      },
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -80,6 +48,9 @@
         "goal",
         "explanation",
         "exercise",
+        "explanationExercises",
+        "searchTerms",
+        "mastery",
         "resources"
       ],
       "properties": {
@@ -141,6 +112,14 @@
           "type": "string",
           "pattern": "\\S"
         },
+        "explanationExercises": {
+          "allOf": [{ "$ref": "#/definitions/criteria" }],
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "searchTerms": {
+          "$ref": "#/definitions/criteria"
+        },
         "resources": {
           "type": "array",
           "items": {
@@ -159,7 +138,7 @@
             }
           },
           "uniqueItems": true,
-          "minItems": 1
+          "minItems": 2
         },
         "prerequisites": {
           "type": "array",

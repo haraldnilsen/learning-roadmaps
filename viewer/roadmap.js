@@ -1,13 +1,6 @@
 import { roadmaps, totalHours } from "../roadmaps";
 
-const params = new URLSearchParams(location.search);
-const selected = params.get("map") ?? params.get("kart");
-const roadmap = roadmaps.find((map) => map.id === selected) ?? roadmaps[0];
-for (const map of roadmaps) {
-  const link = append("a", document.querySelector("nav"), map.title);
-  link.href = "?map=" + map.id;
-  if (map === roadmap) link.setAttribute("aria-current", "page");
-}
+const [roadmap] = roadmaps;
 
 const el = (id) => document.getElementById(id);
 const viewport = document.querySelector("main");
@@ -183,8 +176,11 @@ function openTopic(entry) {
   );
   section("Learning goal", topic.goal);
   append("p", details, topic.explanation);
-  section("Exercise", topic.exercise);
-  if (topic.mastery) showMastery(details, topic);
+  append("h3", details, "Explanation exercises");
+  const exercises = append("ol", details);
+  for (const exercise of topic.explanationExercises)
+    append("li", exercises, exercise);
+  section("Practical exercise", topic.exercise);
   if (topic.prerequisites?.length) {
     append("h3", details, "Prerequisites");
     for (const id of topic.prerequisites) {
@@ -198,9 +194,13 @@ function openTopic(entry) {
       jump.onclick = () => openTopic(target);
     }
   }
+  append("h3", details, "Search terms");
+  const searchTerms = append("ul", details);
+  for (const term of topic.searchTerms) append("li", searchTerms, term);
   append("h3", details, "Learning resources");
   for (const resource of topic.resources)
     if (resource.url.startsWith("https://")) link(resource.title, resource.url);
+  showMastery(details, topic);
   if (topic.projects?.length) section("Projects", topic.projects.join(", "));
   if (topic.notes)
     link(
@@ -250,65 +250,62 @@ let width,
   scale = 1;
 function layout() {
   svg.replaceChildren();
-  const narrow =
-    viewport.clientWidth < 680 || entries.some((e) => e.parent?.parent);
+  const narrow = viewport.clientWidth < 680;
   width = narrow ? 340 : 860;
   let top = 0;
   for (const stage of stages) {
     const sign = stage.stage % 2 ? -1 : 1;
-    const children = stage.children;
-    const rows = Math.max(1, Math.ceil(children.length / 2));
-    const y = top + (narrow ? 75 : Math.max(110, rows * 58 + 24));
-    const x = narrow ? 166 : 430 - sign * 42;
-    place(stage, x, y, narrow ? 215 : 224, 100);
-    let bottom = y + 50;
-    function branches(entry, depth) {
-      entry.children.forEach((child, i) => {
-        const side = i % 2 === 0 ? -sign : sign;
-        const cx = narrow ? 199 + Math.min(depth, 2) * 9 : x + side * 273;
-        const cy = narrow
-          ? bottom + 108
-          : y +
-            (Math.floor(i / 2) - (Math.ceil(children.length / 2) - 1) / 2) *
-              116;
-        place(child, cx, cy, narrow ? 214 : 204, 94);
-        if (narrow) {
+    const x = narrow ? 166 : width / 2 - sign * 25;
+    let bottom;
+    if (narrow) {
+      place(stage, x, top + 75, 215, 100);
+      bottom = stage.y + 50;
+      function placeChildren(entry, depth) {
+        for (const child of entry.children) {
+          const cx = 199 + Math.min(depth, 2) * 9;
+          const cy = bottom + 108;
           const elbow = 68 + Math.min(depth, 4) * 9;
-          line(
-            "M" +
-              entry.x +
-              " " +
-              entry.y +
-              " H" +
-              elbow +
-              " V" +
-              cy +
-              " H" +
-              cx,
-            true,
-          );
-        } else {
-          line(
-            "M" +
-              x +
-              " " +
-              y +
-              " Q" +
-              (x + side * 154) +
-              " " +
-              y +
-              " " +
-              cx +
-              " " +
-              cy,
-            true,
-          );
+          place(child, cx, cy, 214, 94);
+          line(`M${entry.x} ${entry.y} H${elbow} V${cy} H${cx}`, true);
+          bottom = cy + 47;
+          placeChildren(child, depth + 1);
         }
-        bottom = Math.max(bottom, cy + 47);
-        branches(child, depth + 1);
+      }
+      placeChildren(stage, 0);
+    } else {
+      const columns = [[], []];
+      function addBranch(column, entry, depth) {
+        column.push({ entry, depth });
+        for (const child of entry.children) addBranch(column, child, depth + 1);
+      }
+      stage.children.forEach((child, index) =>
+        addBranch(columns[index % 2], child, 0),
+      );
+      const rows = Math.max(...columns.map((column) => column.length), 1);
+      const rowHeight = 112;
+      const firstRow = top + 66;
+      place(stage, x, firstRow + ((rows - 1) * rowHeight) / 2, 224, 100);
+      bottom = Math.max(stage.y + 50, firstRow + (rows - 1) * rowHeight + 47);
+      columns.forEach((column, index) => {
+        const side = index === 0 ? -sign : sign;
+        column.forEach(({ entry, depth }, row) => {
+          const cx = x + side * (237 + Math.min(depth, 2) * 27);
+          const cy = firstRow + row * rowHeight;
+          place(entry, cx, cy, 204, 94);
+          const parent = entry.parent;
+          if (parent === stage) {
+            line(
+              `M${x} ${stage.y} Q${x + side * 154} ${stage.y} ${cx} ${cy}`,
+              true,
+            );
+          } else {
+            const elbow = parent.x - side * 115;
+            line(`M${parent.x} ${parent.y} H${elbow} V${cy} H${cx}`, true);
+          }
+        });
       });
     }
-    branches(stage, 0);
+    const y = stage.y;
     const prev = stages[stage.stage - 1];
     if (prev) {
       const end = y - 58;
